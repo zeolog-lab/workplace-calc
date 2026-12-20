@@ -2142,6 +2142,7 @@ body.easy-read .scenario-btn { font-size: .98rem; min-height: 46px; }
   width: min(760px, calc(100vw - 28px));
   max-height: min(74vh, 660px);
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 16px 16px 14px;
   border-radius: 18px;
   background: rgba(255, 255, 255, .985);
@@ -2168,11 +2169,11 @@ body.easy-read .scenario-btn { font-size: .98rem; min-height: 46px; }
 }
 .tool-map-close:hover { background: #f1f5fb; }
 .tool-map-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.tool-map-group { border: 1px solid #e2e9f5; border-radius: 14px; padding: 11px 11px 10px; background: #fafcff; min-width: 0; }
+.tool-map-group { border: 1px solid #e2e9f5; border-radius: 14px; padding: 11px 11px 10px; background: #fafcff; min-width: 0; overflow: hidden; }
 .tool-map-group h3 { display: flex; align-items: center; gap: 6px; font-size: .86rem; font-weight: 800; color: var(--navy); margin: 0 0 8px; }
 .tool-map-group h3 svg { width: 16px; height: 16px; color: var(--accent, #2563eb); flex: none; }
 .tool-map-group h3 small { font-size: .72rem; color: var(--muted); font-weight: 700; margin-left: auto; }
-.tool-map-list { display: grid; gap: 6px; }
+.tool-map-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .quick-nav .map-item {
   display: flex;
   align-items: center;
@@ -2198,7 +2199,7 @@ body.easy-read .scenario-btn { font-size: .98rem; min-height: 46px; }
 .quick-nav .map-item.is-current { border-color: var(--accent, #2563eb); background: var(--accent-soft, #eef4ff); }
 .map-item .map-ico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft, #eef4ff); color: var(--accent, #2563eb); flex: none; }
 .map-item .map-ico svg { width: 16px; height: 16px; }
-.map-item .map-txt { min-width: 0; }
+.map-item .map-txt { flex: 1 1 auto; min-width: 0; }
 .map-item b { display: block; font-size: .84rem; font-weight: 800; color: var(--navy); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .map-item small { display: block; font-size: .7rem; color: var(--muted); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -2363,3 +2364,5 @@ body.easy-read .scenario-btn { font-size: .98rem; min-height: 46px; }
 /* 브랜드 — 제오의 머니맵 (Zeo's MoneyMap) */
 .brand-mark--map svg { display: block; width: 22px; height: 22px; }
 .brand-en { font-style: normal; font-weight: 600; font-size: .7rem; color: #9dd0ff; letter-spacing: .01em; margin-left: 2px; }
+
+.hero h1 .hero-h-sub { display: block; margin-top: 4px; font-size: .58em; font-weight: 700; color: #b9cdf3; letter-spacing: -.01em; }
