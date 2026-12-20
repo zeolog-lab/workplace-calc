@@ -544,7 +544,7 @@
           title: '사적연금을 연 1,500만원 이하로 나눠 받으면 연 ' + won(r.savingToThreshold) + ' 절세',
           text: '지금 연 ' + won(r.privatePension) + '은 기준(1,500만원)보다 ' + won(r.privatePension - r.privateThreshold) +
             ' 많아 종합과세 또는 16.5% 분리과세 대상입니다. 초과분을 다음 해로 넘겨 받아 1,500만원 이하로 맞추면 연금소득세 ' +
-            pct(r.ageRate) + '로 분리과세로 끝납니다.' +
+            pct(r.ageRate) + '만 떼고 분리과세로 끝납니다.' +
             (r.yearsToThreshold ? ' 적립금 ' + won(r.accountBalance) + '을 연 1,500만원씩 받으면 약 ' + r.yearsToThreshold + '년이 걸립니다.' : '')
         });
       } else {
@@ -971,7 +971,7 @@
       '<span class="viz-badge' + (rd.isReduced ? ' is-due' : ' is-refund') + '">' + (rd.isReduced ? '월 ' + won(rd.monthlyReduction) + ' 감액' : (rd.nationalPension > 0 ? '감액 없음' : '국민연금 미입력')) + '</span></div>' +
       '<div class="viz-block">' +
       '<div class="viz-row-head"><span>월평균 소득금액</span><b>' + won(Math.round(rd.monthlyWorkIncome)) + '</b></div>' +
-      '<div class="viz-track"><span class="viz-fill" style="width:' + (viz.reduction.ratio * 100).toFixed(1) + '%;background:linear-gradient(90deg,' + (rd.isReduced ? '#b91c1c,#f87171' : '#0f766e,#2dd4bf') + ')"></span>' +
+      '<div class="viz-track viz-track--mark"><span class="viz-fill" style="width:' + (viz.reduction.ratio * 100).toFixed(1) + '%;background:linear-gradient(90deg,' + (rd.isReduced ? '#b91c1c,#f87171' : '#0f766e,#2dd4bf') + ')"></span>' +
       '<span class="viz-threshold-mark" style="left:' + (viz.reduction.thresholdRatio * 100).toFixed(1) + '%"></span></div>' +
       '<div class="viz-ticks"><span>0</span><span>기준선 ' + won(rd.threshold) + '</span></div>' +
       '<p class="viz-note">' + (rd.isReduced

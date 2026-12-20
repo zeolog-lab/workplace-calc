@@ -1917,6 +1917,7 @@ body.easy-read .flow-next { font-size: .92rem; }
 
 .seg-net { background: linear-gradient(90deg, #5b21b6, #a78bfa); }
 
+.viz-track--mark { position: relative; overflow: visible; }
 .viz-threshold-mark { position: absolute; top: -3px; bottom: -3px; width: 3px; border-radius: 2px; background: #b45309; }
 
 /* ---------- 정부기관 공식 조회 바로가기 (숫자 위치 1:1 안내) ---------- */
@@ -1992,4 +1993,10 @@ body.easy-read .scenario-btn { font-size: .98rem; min-height: 46px; }
 @media (max-width: 400px) {
   .qnav-group > summary { padding-left: 5px; padding-right: 5px; font-size: .8rem; gap: 3px; }
   .qnav-group > summary svg { width: 15px; height: 15px; }
+}
+
+@media (max-width: 900px) and (min-width: 641px) {
+  .qnav-group > summary { padding: 6px 9px; font-size: .78rem; }
+  .brand-text strong { font-size: .95rem; }
+  .quick-nav { gap: 4px; }
 }
