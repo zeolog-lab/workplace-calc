@@ -55,8 +55,16 @@
     growth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><rect x="6.5" y="13" width="3" height="6.5" rx="1"/><rect x="11.5" y="9.5" width="3" height="10" rx="1"/><path d="M4.5 11 9.5 6.5l4 2.5L19 4"/><path d="M15.5 4H19v3.5"/></svg>',
     loan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/><circle cx="17.5" cy="7" r="2.2"/><path d="M17.5 5.7v1.3l.8.6"/></svg>',
     globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg>',
-    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 19.5 6v6.2c0 4.2-3 7.3-7.5 8.6-4.5-1.3-7.5-4.4-7.5-8.6V6z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.4"/></svg>'
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 19.5 6v6.2c0 4.2-3 7.3-7.5 8.6-4.5-1.3-7.5-4.4-7.5-8.6V6z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.4"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5V5.8A2.3 2.3 0 0 1 6.8 3.5H20v14.2H6.8a2.3 2.3 0 0 0-2.3 2.3z"/><path d="M4.5 20a2.3 2.3 0 0 0 2.3 2.3H20v-4.6"/><path d="M8.6 7.6h7.2M8.6 11.2h5"/></svg>',
+    table: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9.5h18M3 14.5h18M9 4.5v15"/></svg>'
   };
+
+  /* 4대메뉴 아래 '가이드 · 기준' 섹션 — 계산기와 함께 보는 실전 정보 허브 2종 */
+  var GUIDE_PAGES = [
+    { id: 'guide', name: '실전 가이드 · 체크리스트', nav: '실전 가이드', line: '퇴사·연말정산·은퇴 5년 전 로드맵, 노무·세무 Q&A, 공식 기관 바로가기', href: 'guide', icon: 'book', accent: 'gold' },
+    { id: 'rates', name: '2026 공식 기준표', nav: '2026 기준표', line: '2025 대비 달라진 요율·한도 비교표, 1차 공식 출처, 사이트 운영 원칙', href: 'rates', icon: 'table', accent: 'gold' }
+  ];
 
   var GROUPS = [
     { id: 'workplace', name: '직장 근무 중', desc: '직장에 다니는 동안 받는 급여·4대보험·수당·연말정산·육아휴직·대출 상환', icon: 'briefcase', accent: 'blue' },
@@ -222,6 +230,10 @@
     for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].id === id) return GROUPS[i];
     return null;
   }
+  function getGuide(id) {
+    for (var i = 0; i < GUIDE_PAGES.length; i++) if (GUIDE_PAGES[i].id === id) return GUIDE_PAGES[i];
+    return null;
+  }
   function toolsInGroup(groupId) {
     return TOOLS.filter(function (t) { return t.group === groupId; });
   }
@@ -300,6 +312,15 @@
             }).join('') + '</div></section>';
         }).join('') +
       '</nav>' +
+      '<section class="side-guide-group" aria-label="가이드 · 기준">' +
+        '<h2 class="side-group-title side-guide-title">' + icon('book') + '<span>가이드 · 기준</span><small>' + GUIDE_PAGES.length + '</small></h2>' +
+        '<div class="side-list">' + GUIDE_PAGES.map(function (g) {
+          var on = !isHome && currentId === g.id;
+          return '<a class="side-link side-guide-link accent-' + esc(g.accent) + (on ? ' is-current' : '') + '" href="' + esc(g.href) + '" data-guide-link="' + esc(g.id) + '"' +
+            (on ? ' aria-current="page"' : '') + '>' +
+            '<span class="side-ico" aria-hidden="true">' + icon(g.icon) + '</span>' +
+            '<span class="side-name">' + esc(g.name) + '</span></a>';
+        }).join('') + '</div></section>' +
       '<div class="side-foot"><span>2026년 공식 기준 · 무료 15종</span><a href="privacy">개인정보처리방침</a></div>';
   }
 
@@ -329,6 +350,16 @@
                   '<span class="drawer-arrow" aria-hidden="true">' + (on ? '●' : '›') + '</span></a>';
               }).join('') + '</div></section>';
           }).join('') +
+          '<section class="drawer-guide-group" aria-label="가이드 · 기준">' +
+            '<h3 class="drawer-guide-title">' + icon('book') + '<span>가이드 · 기준</span><small>' + GUIDE_PAGES.length + '</small></h3>' +
+            '<div class="drawer-list">' + GUIDE_PAGES.map(function (g) {
+              var on = !isHome && currentId === g.id;
+              return '<a class="drawer-guide-item accent-' + esc(g.accent) + (on ? ' is-current' : '') + '" href="' + esc(g.href) + '" data-guide-link="' + esc(g.id) + '"' +
+                (on ? ' aria-current="page"' : '') + '>' +
+                '<span class="nav-ico" aria-hidden="true">' + icon(g.icon) + '</span>' +
+                '<span class="drawer-name">' + esc(g.name) + '</span>' +
+                '<span class="drawer-arrow" aria-hidden="true">' + (on ? '●' : '›') + '</span></a>';
+            }).join('') + '</div></section>' +
         '</div>' +
       '</aside>';
   }
@@ -447,6 +478,8 @@
       var g = getGroup(t.group);
       return g ? g.name : t.name;
     }
+    var gd = currentId ? getGuide(currentId) : null;
+    if (gd) return gd.nav;
     return '개인정보처리방침';
   }
 
@@ -500,8 +533,8 @@
   }
 
   var API = {
-    GROUPS: GROUPS, TOOLS: TOOLS, ICONS: ICONS, BOTTOM_TABS: BOTTOM_TABS,
-    getTool: getTool, getGroup: getGroup, toolsInGroup: toolsInGroup, relatedTools: relatedTools,
+    GROUPS: GROUPS, TOOLS: TOOLS, ICONS: ICONS, BOTTOM_TABS: BOTTOM_TABS, GUIDE_PAGES: GUIDE_PAGES,
+    getTool: getTool, getGroup: getGroup, getGuide: getGuide, toolsInGroup: toolsInGroup, relatedTools: relatedTools,
     sideNavHtml: sideNavHtml, drawerHtml: drawerHtml, sheetHtml: sheetHtml,
     bottomTabsHtml: bottomTabsHtml, mobileHereText: mobileHereText,
     stripToolsHtml: stripToolsHtml, stageStripHtml: stageStripHtml,
