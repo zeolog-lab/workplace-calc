@@ -1678,3 +1678,14 @@ input[type="date"]:focus { border-color: var(--blue); outline: none; box-shadow:
 @media print {
   .qnav-scroll, .related, .tool-directory { display: none !important; }
 }
+
+/* 2026-12-20 검수 보완 */
+.callout:empty { display: none; }
+.days-table td.is-picked { box-shadow: none; }
+@media (max-width: 640px) {
+  .days-table { font-size: .72rem; }
+  .days-table th, .days-table td { padding: 5px 4px; }
+  .days-table tbody th { white-space: normal; }
+  .days-table caption { font-size: .7rem; line-height: 1.45; }
+  .compare-head h3 { font-size: .86rem; }
+}

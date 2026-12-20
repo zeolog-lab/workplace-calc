@@ -596,7 +596,7 @@
     setText('ue-days-detail', res.over50
       ? '만 ' + res.age + '세(50세 이상) · ' + res.bracketLabel
       : '만 ' + res.age + '세(50세 미만) · ' + res.bracketLabel);
-    setText('ue-month30', res.dailyBenefit > 0 ? won(res.monthly30) + ' (30일 환산)' : '—');
+    setText('ue-month30', res.dailyBenefit > 0 ? won(res.monthly30) : '—');
 
     // 1일액 산정 경로
     var steps = [
