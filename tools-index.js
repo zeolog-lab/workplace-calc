@@ -57,13 +57,15 @@
     globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg>',
     shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 19.5 6v6.2c0 4.2-3 7.3-7.5 8.6-4.5-1.3-7.5-4.4-7.5-8.6V6z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.4"/></svg>',
     book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5V5.8A2.3 2.3 0 0 1 6.8 3.5H20v14.2H6.8a2.3 2.3 0 0 0-2.3 2.3z"/><path d="M4.5 20a2.3 2.3 0 0 0 2.3 2.3H20v-4.6"/><path d="M8.6 7.6h7.2M8.6 11.2h5"/></svg>',
-    table: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9.5h18M3 14.5h18M9 4.5v15"/></svg>'
+    table: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9.5h18M3 14.5h18M9 4.5v15"/></svg>',
+    summary: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1z"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>'
   };
 
-  /* 4대메뉴 아래 '가이드 · 기준' 섹션 — 계산기와 함께 보는 실전 정보 허브 2종 */
+  /* 4대메뉴 아래 '가이드 · 기준' 섹션 — 내 입력값 통합 요약 + 실전 정보 허브 2종 */
   var GUIDE_PAGES = [
+    { id: 'summary', name: '내 머니맵 통합 요약', nav: '통합 요약', line: '직장·퇴직·투자·노후 4단계를 내 숫자로 한 화면에 모아 보기', href: 'summary', icon: 'summary', accent: 'gold' },
     { id: 'guide', name: '실전 가이드 · 체크리스트', nav: '실전 가이드', line: '퇴사·연말정산·은퇴 5년 전 로드맵, 노무·세무 Q&A, 공식 기관 바로가기', href: 'guide', icon: 'book', accent: 'gold' },
-    { id: 'rates', name: '2026 공식 기준표', nav: '2026 기준표', line: '2025 대비 달라진 요율·한도 비교표, 1차 공식 출처, 사이트 운영 원칙', href: 'rates', icon: 'table', accent: 'gold' }
+    { id: 'rates', name: '2026~2027 공식 기준표', nav: '2026 기준표', line: '2025·2026·2027 3개년 요율·한도 비교표, 1차 공식 출처, 사이트 운영 원칙', href: 'rates', icon: 'table', accent: 'gold' }
   ];
 
   var GROUPS = [
@@ -538,7 +540,8 @@
     sideNavHtml: sideNavHtml, drawerHtml: drawerHtml, sheetHtml: sheetHtml,
     bottomTabsHtml: bottomTabsHtml, mobileHereText: mobileHereText,
     stripToolsHtml: stripToolsHtml, stageStripHtml: stageStripHtml,
-    formatNumberText: formatNumberText
+    formatNumberText: formatNumberText,
+    reformatNumberInput: reformatNumberInput
   };
   global.WorkplaceTools = API;
 
@@ -554,19 +557,28 @@
     var decimal = el.getAttribute('data-numfmt') === 'dec';
     var raw = el.value == null ? '' : String(el.value);
     var caret = (typeof el.selectionStart === 'number') ? el.selectionStart : null;
-    var digitsBefore = 0;
+    var sigBefore = 0;                    // 커서 앞의 숫자(소수 필드는 소수점 포함) 개수
     if (caret !== null) {
-      for (var i = 0; i < caret && i < raw.length; i++) if (/[0-9]/.test(raw.charAt(i))) digitsBefore++;
+      var upto = Math.min(caret, raw.length);
+      for (var i = 0; i < upto; i++) {
+        var ch = raw.charAt(i);
+        if (/[0-9]/.test(ch) || (decimal && ch === '.')) sigBefore++;
+      }
     }
     var formatted = formatNumberText(raw, decimal);
     if (el.value !== formatted) el.value = formatted;
     if (caret !== null && typeof el.setSelectionRange === 'function' && document.activeElement === el) {
-      var pos = 0, seen = 0;
-      if (digitsBefore > 0) {
-        while (pos < formatted.length) {
-          var ch = formatted.charAt(pos);
-          if (/[0-9]/.test(ch)) { seen++; pos++; if (seen === digitsBefore) break; }
-          else pos++;
+      var pos;
+      if (caret >= raw.length) {
+        /* 끝에서 입력 중이면 커서를 끝에 둡니다 — 소수점 뒤에 친 숫자가 소수점 앞으로 튀지 않게(예: 4. → 4.2) */
+        pos = formatted.length;
+      } else {
+        pos = 0;
+        var seen = 0;
+        while (pos < formatted.length && seen < sigBefore) {
+          var c = formatted.charAt(pos);
+          if (/[0-9]/.test(c) || (decimal && c === '.')) seen++;
+          pos++;
         }
       }
       try { el.setSelectionRange(pos, pos); } catch (err) {}
@@ -577,6 +589,51 @@
     if (!document.querySelectorAll) return;
     var list = document.querySelectorAll('input[data-numfmt]');
     Array.prototype.slice.call(list).forEach(function (el) { reformatNumberInput(el); });
+  }
+
+  /* ---------- 모바일 표 가로 스크롤 안내 (넘칠 때만 표시 · 동적 렌더 후에도 재적용) ---------- */
+  var __tsTimer = null;
+  function enhanceTableScroll() {
+    if (!document.querySelectorAll) return;
+    var list = document.querySelectorAll('.table-scroll');
+    Array.prototype.slice.call(list).forEach(function (box) {
+      if (!box) return;
+      var hint = (box.querySelector ? box.querySelector('.table-scroll-hint') : null);
+      if (!hint) {
+        if (!box.insertBefore || !document.createElement) return;
+        hint = document.createElement('span');
+        hint.className = 'table-scroll-hint';
+        hint.setAttribute('aria-hidden', 'true');
+        hint.textContent = '← 좌우로 밀어 전체 표 보기 →';
+        try { box.insertBefore(hint, box.firstChild); } catch (e) { return; }
+      }
+      if (!box.__tsSync) {
+        box.__tsSync = function () {
+          var h = box.querySelector ? box.querySelector('.table-scroll-hint') : hint;
+          var over = box.scrollWidth > box.clientWidth + 2;
+          if (h) h.hidden = !over;
+          if (box.classList) {
+            box.classList.toggle('is-scrollable', over);
+            box.classList.toggle('is-scroll-end', over && (box.scrollLeft + box.clientWidth) >= (box.scrollWidth - 2));
+          }
+        };
+        if (box.addEventListener) box.addEventListener('scroll', box.__tsSync);
+        if (global.addEventListener) global.addEventListener('resize', box.__tsSync);
+      }
+      box.setAttribute('data-scroll-hint', '1');
+      box.__tsSync();
+      if (typeof setTimeout === 'function') setTimeout(box.__tsSync, 120);
+    });
+  }
+  function watchTableScrollRerender() {
+    if (typeof MutationObserver !== 'function' || !document.body || document.body.nodeType !== 1) return;
+    try {
+      var obs = new MutationObserver(function () {
+        if (__tsTimer) return;
+        __tsTimer = setTimeout(function () { __tsTimer = null; enhanceTableScroll(); }, 80);
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
   }
 
   function setBodyLock(lock) {
@@ -759,6 +816,8 @@
     if (cnt) cnt.textContent = TOOLS.length + '개 · ' + GROUPS.length + '개 단계';
 
     formatAllNumberInputs();
+    enhanceTableScroll();
+    watchTableScrollRerender();
 
     if (document.addEventListener) {
       document.addEventListener('click', handleNavClick);
@@ -787,7 +846,26 @@
       });
       document.addEventListener('keydown', function (e) {
         var t = e.target;
-        if (e.key === 'Enter' && t && t.getAttribute && t.getAttribute('data-numfmt')) {
+        if (!t || !t.getAttribute || !t.getAttribute('data-numfmt')) return;
+        if (e.isComposing) return;
+        /* 콤마 바로 앞에서 Backspace → 콤마를 지우지 않고 그 앞 숫자를 지웁니다 */
+        if ((e.key === 'Backspace' || e.keyCode === 8) && typeof t.selectionStart === 'number' && t.selectionStart === t.selectionEnd && t.selectionStart > 0) {
+          var val = String(t.value || '');
+          var cpos = t.selectionStart;
+          if (val.charAt(cpos - 1) === ',') {
+            try {
+              t.value = val.slice(0, cpos - 2) + val.slice(cpos);
+              t.setSelectionRange(cpos - 2, cpos - 2);
+              reformatNumberInput(t);
+              if (typeof t.dispatchEvent === 'function' && typeof Event === 'function') {
+                t.dispatchEvent(new Event('input', { bubbles: true }));
+              }
+            } catch (err) {}
+            if (e.preventDefault) e.preventDefault();
+            return;
+          }
+        }
+        if (e.key === 'Enter') {
           e.preventDefault();
           if (t.blur) t.blur();   // enterkeyhint="done" — 키보드 내림
         }

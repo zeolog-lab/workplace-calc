@@ -682,6 +682,20 @@
 
   if ($('hi-mode')) {
     bind('hi-app', updateHealth);
+    /* 연간 총급여 ↔ 월 보수월액 전환 시 ÷12 / ×12 자동 환산 */
+    var hiModePrev = $('hi-mode').value;
+    $('hi-mode').addEventListener('change', function () {
+      var next = $('hi-mode').value;
+      if (next === hiModePrev) return;
+      var amt = $('hi-amount');
+      if (amt) {
+        var v = readNum('hi-amount', 0);
+        var conv = next === 'monthly' ? Math.round(v / 12) : Math.round(v * 12);
+        amt.value = (window.WorkplaceTools && WorkplaceTools.formatNumberText) ? WorkplaceTools.formatNumberText(String(conv), false) : String(conv);
+      }
+      hiModePrev = next;
+      updateHealth();
+    });
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateHealth);
     else updateHealth();
   }

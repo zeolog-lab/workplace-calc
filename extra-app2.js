@@ -959,6 +959,30 @@
   /* ============================================================
      5. 연말정산 환급금 계산기 UI
      ============================================================ */
+  /* ‘공제 항목 모두 0으로 비우기’ — 처음 채워진 예시 공제값을 0으로 되돌립니다(총급여·가족·자녀 유지) */
+  var YE_CLEAR_ZERO_IDS = [
+    'ye-elderly', 'ye-disabled', 'ye-savings', 'ye-irp',
+    'ye-card-credit', 'ye-card-check', 'ye-card-traditional', 'ye-card-transit', 'ye-card-culture',
+    'ye-life-insurance', 'ye-disabled-insurance',
+    'ye-medical-general', 'ye-medical-self', 'ye-medical-infertility',
+    'ye-edu-pre-amount', 'ye-edu-uni-amount', 'ye-edu-self',
+    'ye-donation', 'ye-rent', 'ye-mortgage', 'ye-other-deduction', 'ye-housing-savings'
+  ];
+  var YE_CLEAR_SELECT_IDS = [['ye-extra', 'none'], ['ye-birth', 'none'], ['ye-card-kids', '0'], ['ye-edu-pre-count', '0'], ['ye-edu-uni-count', '0']];
+
+  function clearYearEndDeductions() {
+    function apply(el, v) {
+      if (!el) return;
+      el.value = v;
+      try {
+        if (typeof el.dispatchEvent === 'function' && typeof Event === 'function') el.dispatchEvent(new Event('input', { bubbles: true }));
+      } catch (err) {}
+    }
+    YE_CLEAR_ZERO_IDS.forEach(function (id) { apply($(id), '0'); });
+    YE_CLEAR_SELECT_IDS.forEach(function (pair) { apply($(pair[0]), pair[1]); });
+    updateYearEnd();
+  }
+
   function updateYearEnd() {
     var res = calcYearEndTax({
       grossWon: toWon(readNum('ye-gross', 0)),
@@ -1231,12 +1255,18 @@
       insured180: !!($('pl-insured') && $('pl-insured').checked)
     });
 
+    var plUnmet = !res.insured180;
     setText('pl-total', won(res.total));
-    setText('pl-total-sub', res.monthlyWage > 0
-      ? '월 통상임금 ' + won(res.monthlyWage) + ' 기준 · ' + res.months + '개월 · 사후지급금 없이 매월 전액 지급 (세전)'
-      : '월 통상임금을 입력하면 월별 예상 급여가 계산됩니다.');
+    setText('pl-total-sub', plUnmet
+      ? '수급 요건 미충족(180일 미만) · 육아휴직 시작일 이전 고용보험 피보험 단위기간이 180일 이상이어야 급여를 받을 수 있습니다.'
+      : (res.monthlyWage > 0
+        ? '월 통상임금 ' + won(res.monthlyWage) + ' 기준 · ' + res.months + '개월 · 사후지급금 없이 매월 전액 지급 (세전)'
+        : '월 통상임금을 입력하면 월별 예상 급여가 계산됩니다.'));
     var badge = $('pl-badge');
-    if (badge) badge.textContent = res.appliedType === 'single' ? '한부모 특례' : (res.togetherApplied ? '부모함께육아휴직제' : '일반 육아휴직급여');
+    if (badge) {
+      badge.textContent = plUnmet ? '수급 요건 미충족(180일 미만)' : (res.appliedType === 'single' ? '한부모 특례' : (res.togetherApplied ? '부모함께육아휴직제' : '일반 육아휴직급여'));
+      if (badge.className !== undefined) badge.className = 'viz-badge' + (plUnmet ? ' is-due' : '');
+    }
 
     setText('pl-first-month', res.firstMonth > 0 ? won(res.firstMonth) : '—');
     setText('pl-peak-month', res.peakMonth > 0 ? won(res.peakMonth) : '—');
@@ -1479,11 +1509,33 @@
 
   if ($('ye-gross')) {
     bind('ye-app', updateYearEnd);
+    var yeClearAllBtn = $('ye-clear-all');
+    if (yeClearAllBtn) yeClearAllBtn.addEventListener('click', clearYearEndDeductions);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateYearEnd);
     else updateYearEnd();
   }
   if ($('ot-hourly')) {
     bind('ot-app', function () { updateOvertime(); });
+    /* 시급 ↔ 월 통상임금 모드 전환 시 ×209 / ÷209 자동 환산 */
+    if ($('ot-mode')) {
+      var otModePrev = $('ot-mode').value;
+      $('ot-mode').addEventListener('change', function () {
+        var next = $('ot-mode').value;
+        if (next === otModePrev) return;
+        var fmtConv = function (n) { return (window.WorkplaceTools && WorkplaceTools.formatNumberText) ? WorkplaceTools.formatNumberText(String(n), false) : String(n); };
+        if (next === 'monthly') {
+          var hourlyWon = Math.round(readNum('ot-hourly', 0));
+          var m = $('ot-monthly');
+          if (m && hourlyWon > 0) m.value = fmtConv(Math.round(hourlyWon * 209 / 10000));
+        } else {
+          var monthlyMan = readNum('ot-monthly', 0);
+          var h = $('ot-hourly');
+          if (h && monthlyMan > 0) h.value = fmtConv(Math.round(monthlyMan * 10000 / 209));
+        }
+        otModePrev = next;
+        updateOvertime();
+      });
+    }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateOvertime);
     else updateOvertime();
   }

@@ -79,6 +79,16 @@
 
   <main id="main" class="container">
 
+    <!-- 내 입력값 자동 이어쓰기 안내 (브라우저 localStorage 전용 · 서버 전송 없음) -->
+    <div class="sync-bar" id="sync-bar" role="note" aria-label="내 입력값 자동 이어쓰기">
+      <span class="sync-bar-state"><i class="sync-dot" aria-hidden="true"></i>내 입력값 자동 이어쓰기 중 · 브라우저에만 저장</span>
+      <span class="sync-bar-actions">
+        <a class="sync-bar-link" href="summary">내 머니맵 통합 요약 →</a>
+        <button type="button" class="sync-reset" id="sync-reset">저장값 초기화</button>
+      </span>
+    </div>
+
+
     <section class="page-head page-head--loan">
       <div class="page-head-copy">
         <p class="page-kicker">2026년 기준 · 대출 상환 방식 3가지 비교 · 거치기간 0~3년 · 월 실수령 대비 상환 비중</p>
@@ -381,7 +391,7 @@
           대출 계약·중도상환 등 중요한 의사결정 전에는 반드시 금융회사의 약정서와 공식 자료를 확인하시기 바랍니다.
           이 사이트는 금융회사·정부 기관과 무관하며, 계산 결과의 이용으로 발생한 손해에 대해 책임지지 않습니다.
         </p>
-        <p class="footer-privacy">입력한 금액·날짜는 브라우저에서만 계산되며 서버로 전송되거나 저장되지 않습니다. · <a href="privacy">개인정보처리방침</a></p>
+        <p class="footer-privacy">입력한 금액·날짜는 브라우저 안에서만 계산되고, 입력값 자동 이어쓰기 값은 이 브라우저에만 저장됩니다(서버 전송 없음). 저장값 초기화로 언제든 지울 수 있습니다. · <a href="privacy">개인정보처리방침</a></p>
       </div>
 
       <div class="footer-sources">
@@ -404,6 +414,7 @@
 
   <script src="rates-2026.js"></script>
   <script src="tools-index.js"></script>
+  <script src="profile-sync.js"></script>
   <script src="extra-app4.js"></script>
 </body>
 </html>
