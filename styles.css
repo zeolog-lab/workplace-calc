@@ -1893,3 +1893,103 @@ body.easy-read .flow-next { font-size: .92rem; }
 
 /* 2026-12-20 검수 보완 3: 월별 표 가로 넘침 방지 */
 .days-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ============================================================
+   2026-12-20 추가 4: 11번째 계산기 — 노후 연금 수령·절세 설계
+   · 4단계 생애 시기 그룹(직장 근무 중 · 퇴직·이직할 때 · 노후 준비 · 노후 수령) 색 토큰 포함
+   ============================================================ */
+.accent-violet { --accent: #5b21b6; --accent-soft: #f3efff; --accent-line: #d9ceff; }
+.theme-pensionplan { --accent: #5b21b6; --accent-soft: #f3efff; --accent-line: #d9ceff; }
+
+.page-head--pensionplan { background: linear-gradient(180deg, #f1ecff 0%, #f8f6ff 50%, #fff 82%); border-color: #d6cbff; }
+.rate-band--pensionplan { border-color: #2e1065; background: linear-gradient(120deg, #2e1065 0%, #4c1d95 55%, #6d28d9 100%); box-shadow: 0 16px 32px -22px rgba(46, 16, 101, .7); }
+.rate-band--pensionplan .rb-name, .rate-band--pensionplan small { color: #ddd0ff; }
+.grid-pensionplan { grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr); }
+
+.hero-pensionplan {
+  background: radial-gradient(360px 180px at 100% -10%, rgba(196, 181, 253, .34), transparent 65%), linear-gradient(135deg, #1e1045 0%, #3b1a80 58%, #5b21b6 100%);
+  box-shadow: 0 16px 32px -18px rgba(30, 16, 69, .6), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.hero-pensionplan .result-label { color: #ddd0ff; }
+.hero-pensionplan .result-label span { color: #b9a5f2; }
+.hero-pensionplan .result-sub { color: #e5dcff; }
+.hero-pensionplan .viz-badge { background: rgba(255, 255, 255, .16); color: #fff; border-color: rgba(255, 255, 255, .3); }
+
+.seg-net { background: linear-gradient(90deg, #5b21b6, #a78bfa); }
+
+.viz-threshold-mark { position: absolute; top: -3px; bottom: -3px; width: 3px; border-radius: 2px; background: #b45309; }
+
+/* ---------- 정부기관 공식 조회 바로가기 (숫자 위치 1:1 안내) ---------- */
+.lookup-box { margin: 16px 0 4px; padding: 16px 16px 14px; border-radius: 16px; border: 1px solid var(--accent-line, #d9ceff); background: linear-gradient(180deg, #faf8ff 0%, #fff 100%); }
+.lookup-head h2 { font-size: 1.02rem; font-weight: 800; color: var(--navy); letter-spacing: -.01em; }
+.lookup-head p { margin-top: 4px; font-size: .82rem; color: var(--muted); line-height: 1.6; }
+.lookup-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.lookup-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 12px 11px; border-radius: 13px; border: 1px solid #e1d9f7; background: #fff; text-decoration: none; color: inherit; min-width: 0; transition: box-shadow .15s ease, transform .15s ease; }
+.lookup-card:hover { box-shadow: 0 10px 22px -16px rgba(76, 29, 149, .55); transform: translateY(-1px); }
+.lookup-org { font-size: .7rem; font-weight: 800; color: var(--accent, #5b21b6); letter-spacing: .02em; }
+.lookup-name { font-size: .9rem; font-weight: 800; color: var(--navy); line-height: 1.35; }
+.lookup-what { font-size: .78rem; color: #3b4760; line-height: 1.5; }
+.lookup-what b { color: #334155; }
+.lookup-what em { font-style: normal; color: var(--accent, #5b21b6); font-weight: 700; }
+.lookup-where { font-size: .78rem; color: #3b4760; line-height: 1.5; padding: 6px 8px; border-radius: 8px; background: var(--accent-soft, #f3efff); }
+.lookup-where b { color: var(--navy); }
+.lookup-go { margin-top: auto; padding-top: 4px; font-size: .76rem; font-weight: 800; color: var(--accent, #5b21b6); }
+
+/* ---------- 시나리오 프리셋 ---------- */
+.scenario-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 2px; }
+.scenario-label { font-size: .82rem; font-weight: 800; color: var(--muted); margin-right: 2px; }
+.scenario-btn { min-height: 44px; padding: 10px 16px; border-radius: 12px; border: 1.5px solid var(--accent-line, #d9ceff); background: #fff; color: #2a2350; font-size: .92rem; font-weight: 700; cursor: pointer; }
+.scenario-btn:hover { background: var(--accent-soft, #f3efff); }
+.scenario-btn.is-active { background: var(--accent, #5b21b6); border-color: var(--accent, #5b21b6); color: #fff; }
+
+/* ---------- 절세 실천 가이드 ---------- */
+.guide-block { margin-top: 14px; }
+.guide-head { font-size: .98rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+.guide-list { display: flex; flex-direction: column; gap: 8px; }
+.guide-item { padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line); background: #fbfcff; }
+.guide-item .guide-title { display: block; font-size: .9rem; font-weight: 800; color: var(--navy); line-height: 1.45; }
+.guide-item .guide-text { display: block; margin-top: 3px; font-size: .82rem; color: #3b4760; line-height: 1.6; }
+.guide-item.guide-good { border-color: #bfe8cd; background: #f4fdf7; }
+.guide-item.guide-good .guide-title { color: #14532d; }
+.guide-item.guide-warn { border-color: #f3c1c1; background: #fff7f7; }
+.guide-item.guide-warn .guide-title { color: #991b1b; }
+.guide-item.guide-info { border-color: #d6cbff; background: #faf8ff; }
+.guide-item.guide-info .guide-title { color: #3b1a80; }
+body.easy-read .guide-item .guide-title { font-size: .96rem; }
+body.easy-read .guide-item .guide-text { font-size: .88rem; }
+
+/* ---------- 3열 건강보험 비교 카드 ---------- */
+.method-compare--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.method-card .mc-v small { font-size: .7rem; font-weight: 600; color: var(--muted); margin-left: 2px; }
+
+.breakdown-details { margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.breakdown-details > summary { cursor: pointer; padding: 12px 14px; font-weight: 800; color: var(--navy); font-size: .94rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.breakdown-details > summary::-webkit-details-marker { display: none; }
+.breakdown-details > summary::after { content: "+"; font-size: 1.2rem; color: var(--muted-light); }
+.breakdown-details[open] > summary::after { content: "−"; }
+.breakdown-details[open] > summary { border-bottom: 1px solid var(--line); }
+
+body.easy-read .lookup-head h2 { font-size: 1.08rem; }
+body.easy-read .lookup-name { font-size: .96rem; }
+body.easy-read .lookup-what, body.easy-read .lookup-where { font-size: .86rem; }
+body.easy-read .lookup-go { font-size: .84rem; }
+body.easy-read .scenario-btn { font-size: .98rem; min-height: 46px; }
+
+@media (max-width: 980px) {
+  .lookup-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .grid-pensionplan { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .lookup-grid { grid-template-columns: 1fr; }
+  .method-compare--3 { grid-template-columns: 1fr; }
+  .scenario-row { gap: 6px; }
+  .scenario-label { flex: 0 0 100%; }
+  .scenario-btn { flex: 1 1 calc(50% - 6px); padding: 10px 10px; font-size: .9rem; }
+  .qnav-group > summary { padding-left: 7px; padding-right: 7px; font-size: .84rem; }
+}
+@media (max-width: 400px) {
+  .qnav-group > summary { padding-left: 5px; padding-right: 5px; font-size: .8rem; gap: 3px; }
+  .qnav-group > summary svg { width: 15px; height: 15px; }
+}

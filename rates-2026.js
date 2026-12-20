@@ -161,6 +161,122 @@
     /* ---------- 중도퇴사 급여 ---------- */
     midResignation: {
       standardMonthlyHours: 209
+    },
+
+    /* ---------- 노후 연금 수령·절세 설계 (11번째 계산기, 2026년 기준) ----------
+     *  소득세법 제14조③9호·제20조의3·제47조·제47조의2·제50조·제64조의4·제115조·제129조
+     *  국민연금법 제63조의2(2026.6.17. 시행 개정) 및 보건복지부 2026년 A값 고시(3,193,511원)
+     *  국민건강보험법 제69조·제110조, 시행령 제41조·제42조·제44조·별표 4, 시행규칙 제44조
+     *  보건복지부 고시 제2025-221호(경감고시)·제2025-222호(상·하한) */
+    pensionPlan: {
+      // 사적연금(연금계좌 세액공제분·운용수익) 연 1,500만원 기준 — 소득세법 제14조③9호
+      privateThreshold: 15000000,
+      // 1,500만원 초과 시 선택 가능한 16.5% 분리과세 (소득세 15% + 지방세 1.5%) — 제64조의4
+      flatSeparateRate: 0.165,
+      // 연령별 사적연금 원천징수세율(지방소득세 포함) — 제129조①5호의2
+      ageRates: [
+        { upToAge: 69, rate: 0.055 },
+        { upToAge: 79, rate: 0.044 },
+        { upToAge: 999, rate: 0.033 }
+      ],
+      // 종신계약 연금 3% + 지방세 0.3% (2026.1.1. 연금수령분부터, 종전 4%) — 제129조①5호의2다목
+      lifetimeRate: 0.033,
+      // 연금소득공제(소득세법 제47조의2, 한도 900만원)
+      deduction: { first: 3500000, second: 7000000, third: 14000000, cap: 9000000 },
+      // 근로소득공제(소득세법 제47조) — 종합과세·국민연금 감액의 근로소득금액 계산용
+      earnedDeduction: {
+        brackets: [
+          { upTo: 5000000, base: 0, rate: 0.7 },
+          { upTo: 15000000, base: 3500000, rate: 0.4 },
+          { upTo: 45000000, base: 7500000, rate: 0.15 },
+          { upTo: 100000000, base: 12000000, rate: 0.05 },
+          { upTo: Infinity, base: 14750000, rate: 0.02 }
+        ],
+        cap: 20000000
+      },
+      // 금융소득 종합과세 문턱(2,000만원)과 분리과세 원천징수(15.4%)
+      financialThreshold: 20000000,
+      financialSeparateRate: 0.154,
+      basicDeductionPerPerson: 1500000,
+      standardTaxCredit: 130000,
+      localRate: 0.1,
+
+      // 국민연금 소득활동 감액 (국민연금법 제63조의2, 2026.6.17. 시행: 1·2구간 폐지)
+      publicPension: {
+        aValue: 3193511,          // 2026년 A값(전체 가입자 평균소득월액)
+        exemptExcess: 2000000,    // A값+200만원 미만 초과는 감액 없음
+        brackets: [
+          { minExcess: 2000000, maxExcess: 3000000, base: 150000, rate: 0.15 },
+          { minExcess: 3000000, maxExcess: 4000000, base: 300000, rate: 0.20 },
+          { minExcess: 4000000, maxExcess: Infinity, base: 500000, rate: 0.25 }
+        ],
+        maxYears: 5,
+        capRatio: 0.5             // 노령연금액의 1/2 한도
+      },
+
+      // 조기수령 감액(연 6%)·연기 가산(연 7.2%), 최대 5년 — 국민연금법 제62조·제63조의2
+      timing: { earlyRatePerYear: 0.06, lateRatePerYear: 0.072, maxYears: 5, normalAgeFrom1969: 65 },
+
+      // 연금계좌 연금수령한도 = 평가액 ÷ (11 − 연차) × 120%, 11년차부터 한도 없음 — 시행령 제40조의2③
+      withdrawalLimit: { baseYears: 11, multiplier: 1.2, noLimitFromYear: 11 },
+
+      // 이연퇴직소득 연금수령: 퇴직소득세의 70%(10년 이하)·60%(20년 이하)·50%(20년 초과) — 제129조①5호의3
+      deferredRetirement: {
+        rates: [
+          { maxYear: 10, factor: 0.7 },
+          { maxYear: 20, factor: 0.6 },
+          { maxYear: 999, factor: 0.5 }
+        ]
+      },
+
+      // 건강보험 지역가입자 (2026년: 보험료율 7.19%, 장기요양 0.9448%, 부과점수당 211.5원)
+      health: {
+        rate: 0.0719,
+        ltcRate: 0.009448,
+        ltcToHealth: 0.1314,
+        pointValue: 211.5,
+        incomeEval: { publicPension: 0.5, earned: 0.5, business: 1, rental: 1, other: 1, financial: 1 },
+        financialThreshold: 10000000,   // 이자·배당 연 1,000만원 초과 시 전액 반영
+        propertyDeduction: 100000000,   // 재산세 과세표준 1억원 기본공제
+        rentEval: { monthlyRentTimes: 40, rate: 0.3 }, // 전월세 평가 = (보증금 + 월세×40) × 30%
+        monthlyFloor: 20160,
+        monthlyCap: 4591740,
+        // 2026년 재산보험료부과점수 (시행령 별표 4, 60등급) — 1억원 공제 후 금액(만원) 기준
+        propertyGrades: [
+          { upTo: 450, points: 22 }, { upTo: 900, points: 44 }, { upTo: 1350, points: 66 }, { upTo: 1800, points: 97 },
+          { upTo: 2250, points: 122 }, { upTo: 2700, points: 146 }, { upTo: 3150, points: 171 }, { upTo: 3600, points: 195 },
+          { upTo: 4050, points: 219 }, { upTo: 4500, points: 244 }, { upTo: 5020, points: 268 }, { upTo: 5590, points: 294 },
+          { upTo: 6220, points: 320 }, { upTo: 6930, points: 344 }, { upTo: 7710, points: 365 }, { upTo: 8590, points: 386 },
+          { upTo: 9570, points: 412 }, { upTo: 10700, points: 439 }, { upTo: 11900, points: 465 }, { upTo: 13300, points: 490 },
+          { upTo: 14800, points: 516 }, { upTo: 16400, points: 535 }, { upTo: 18300, points: 559 }, { upTo: 20400, points: 586 },
+          { upTo: 22700, points: 611 }, { upTo: 25300, points: 637 }, { upTo: 28100, points: 659 }, { upTo: 31300, points: 681 },
+          { upTo: 34900, points: 706 }, { upTo: 38800, points: 731 }, { upTo: 43200, points: 757 }, { upTo: 48100, points: 785 },
+          { upTo: 53600, points: 812 }, { upTo: 59700, points: 841 }, { upTo: 66500, points: 881 }, { upTo: 74000, points: 921 },
+          { upTo: 82400, points: 961 }, { upTo: 91800, points: 1001 }, { upTo: 103000, points: 1041 }, { upTo: 114000, points: 1091 },
+          { upTo: 127000, points: 1141 }, { upTo: 142000, points: 1191 }, { upTo: 158000, points: 1241 }, { upTo: 176000, points: 1291 },
+          { upTo: 196000, points: 1341 }, { upTo: 218000, points: 1391 }, { upTo: 242000, points: 1451 }, { upTo: 270000, points: 1511 },
+          { upTo: 300000, points: 1571 }, { upTo: 330000, points: 1641 }, { upTo: 363000, points: 1711 }, { upTo: 399300, points: 1781 },
+          { upTo: 439230, points: 1851 }, { upTo: 483153, points: 1921 }, { upTo: 531468, points: 1991 }, { upTo: 584615, points: 2061 },
+          { upTo: 643077, points: 2131 }, { upTo: 707385, points: 2201 }, { upTo: 778124, points: 2271 }, { upTo: Infinity, points: 2341 }
+        ],
+        dependent: {
+          incomeLimit: 20000000,
+          incomeLimitHighProperty: 10000000,
+          propertyLimit: 540000000,
+          propertyHighLimit: 900000000,
+          businessIncomeLimit: 5000000
+        }
+      },
+
+      // 임의계속가입 (국민건강보험법 제110조, 시행령 제77조, 경감고시 제9조)
+      voluntary: {
+        discountRate: 0.5,
+        maxMonths: 36,
+        lookbackMonths: 18,
+        minInsuredMonths: 12,
+        otherIncomeThreshold: 20000000,
+        monthlyCap: 9183480
+      }
     }
   };
 

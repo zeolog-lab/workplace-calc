@@ -38,18 +38,20 @@
     refund: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-2.5-1.6L14 21l-2-1.5L10 21l-2.5-1.6L5 21z"/><path d="M9 8h6M9 12h3"/><path d="M15.5 14.5v4m0 0-1.7-1.7m1.7 1.7 1.7-1.7"/></svg>',
     clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 1.9"/><path d="M12 2.5v1.5M12 20v1.5"/></svg>',
     baby: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5a2.5 2.5 0 0 1 5 0"/><path d="M7 10h10l1.5 3.5V19a2 2 0 0 1-2 2H8.5a2 2 0 0 1-2-2v-5.5z"/><path d="M6.5 13h11"/><path d="M9.5 8.5V10M14.5 8.5V10"/><circle cx="12" cy="16" r="1.1" fill="currentColor" stroke="none"/></svg>',
-    box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 12 4l8.5 4.5v9L12 20l-8.5-2.5z"/><path d="M3.5 8.5 12 11l8.5-2.5M12 11v9"/><path d="M8 6.2 16.5 10"/></svg>'
+    box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 12 4l8.5 4.5v9L12 20l-8.5-2.5z"/><path d="M3.5 8.5 12 11l8.5-2.5M12 11v9"/><path d="M8 6.2 16.5 10"/></svg>',
+    bank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M4.5 10v8M9.5 10v8M14.5 10v8M19.5 10v8"/><path d="M3 20.5h18"/><path d="M12 7.5v1.5"/></svg>'
   };
 
   var GROUPS = [
-    { id: 'pay', name: '급여·수령액', desc: '세전 연봉에서 세금과 4대보험료를 빼고 실제로 받는 금액', icon: 'wallet', accent: 'blue' },
-    { id: 'tax', name: '세금·공제', desc: '절세 계좌로 돌려받는 세금과 투자 소득에 붙는 세금', icon: 'receipt', accent: 'teal' },
-    { id: 'work', name: '일·퇴직', desc: '연차수당·퇴직금, 육아휴직급여와 퇴사 후 받는 실업급여', icon: 'workbag', accent: 'indigo' }
+    { id: 'workplace', name: '직장 근무 중', desc: '직장에 다니는 동안 받는 급여·4대보험·수당·연말정산·육아휴직', icon: 'briefcase', accent: 'blue' },
+    { id: 'resignation', name: '퇴직·이직할 때', desc: '퇴직·이직할 때 정산하는 중도퇴사 급여·연차수당·퇴직금·실업급여', icon: 'box', accent: 'indigo' },
+    { id: 'pre-retire', name: '노후 준비', desc: '은퇴 전에 준비하는 연금계좌 절세와 배당소득세', icon: 'coins', accent: 'teal' },
+    { id: 'retirement', name: '노후 수령', desc: '은퇴 후 연금 수령·국민연금 감액·건강보험료·절세 설계', icon: 'bank', accent: 'violet' }
   ];
 
   var TOOLS = [
     {
-      id: 'salary', group: 'pay', name: '연봉 실수령액', nav: '실수령',
+      id: 'salary', group: 'workplace', name: '연봉 실수령액', nav: '실수령',
       line: '세전 연봉에서 4대보험료와 소득세를 뺀 월 실수령액',
       href: './#salary', tab: 'salary', bnav: 'salary',
       icon: 'card', image: 'assets/guide-salary.png', accent: 'teal',
@@ -57,7 +59,7 @@
       related: ['health-insurance', 'year-end-tax', 'pension']
     },
     {
-      id: 'health-insurance', group: 'pay', name: '건강보험료', nav: '건강보험',
+      id: 'health-insurance', group: 'workplace', name: '건강보험료', nav: '건강보험',
       line: '월급에서 빠지는 건강보험·장기요양·국민연금·고용보험 몫',
       href: 'health-insurance',
       icon: 'heart', image: 'assets/guide-health.png', accent: 'mint',
@@ -65,7 +67,7 @@
       related: ['salary', 'mid-resignation', 'year-end-tax']
     },
     {
-      id: 'overtime-pay', group: 'pay', name: '주휴·연장수당', nav: '주휴·연장',
+      id: 'overtime-pay', group: 'workplace', name: '주휴·연장수당', nav: '주휴·연장',
       line: '주휴수당과 연장·야간·휴일 가산수당을 시급·근로시간으로 계산',
       href: 'overtime-pay',
       icon: 'clock', image: 'assets/guide-overtime.png', accent: 'green',
@@ -73,23 +75,7 @@
       related: ['salary', 'mid-resignation', 'leave-severance']
     },
     {
-      id: 'mid-resignation', group: 'pay', name: '중도퇴사 급여', nav: '중도퇴사',
-      line: '월 중 입·퇴사 일할 급여와 4대보험 공제, 실수령액 계산',
-      href: 'mid-resignation',
-      icon: 'box', image: 'assets/guide-mid-resignation.png', accent: 'slate',
-      sample: '월 350만·12월 15일 퇴사 → 세전 1,693,548원',
-      related: ['leave-severance', 'unemployment', 'year-end-tax']
-    },
-    {
-      id: 'pension', group: 'tax', name: '연금저축·IRP 세액공제', nav: '연금',
-      line: '연금저축·IRP 납입액으로 돌려받는 세액공제 (16.5% / 13.2%)',
-      href: './#pension', tab: 'pension', bnav: 'pension',
-      icon: 'percent', image: 'assets/guide-pension.png', accent: 'blue',
-      sample: '납입 700만 → 환급 1,155,000원',
-      related: ['year-end-tax', 'salary', 'dividend-tax']
-    },
-    {
-      id: 'year-end-tax', group: 'tax', name: '연말정산 환급금', nav: '연말정산',
+      id: 'year-end-tax', group: 'workplace', name: '연말정산 환급금', nav: '연말정산',
       line: '총급여와 공제 항목을 넣어 예상 환급액·추가 납부액 계산',
       href: 'year-end-tax',
       icon: 'refund', image: 'assets/guide-year-end.png', accent: 'royal',
@@ -97,23 +83,7 @@
       related: ['pension', 'salary', 'mid-resignation']
     },
     {
-      id: 'dividend-tax', group: 'tax', name: '배당소득세', nav: '배당세금',
-      line: '국내 배당금 원천징수 15.4%, ISA·연금저축 세후 비교',
-      href: 'dividend-tax',
-      icon: 'coins', image: 'assets/guide-dividend.png', accent: 'gold',
-      sample: '배당 500만 → 세후 4,230,000원',
-      related: ['pension', 'year-end-tax', 'salary']
-    },
-    {
-      id: 'leave-severance', group: 'work', name: '연차수당·퇴직금', nav: '퇴직금',
-      line: '미사용 연차수당과 퇴직금을 통상임금·평균임금으로 계산',
-      href: './#work', tab: 'work', bnav: 'severance',
-      icon: 'calendar', image: 'assets/guide-severance.png', accent: 'indigo',
-      sample: '월 350만·7년 근속 → 퇴직금 23,986,152원',
-      related: ['mid-resignation', 'unemployment', 'salary']
-    },
-    {
-      id: 'parental-leave', group: 'work', name: '육아휴직급여', nav: '육아휴직',
+      id: 'parental-leave', group: 'workplace', name: '육아휴직급여', nav: '육아휴직',
       line: '2026년 월별 상한(250만→200만→160만)과 부모함께육아휴직제 계산',
       href: 'parental-leave',
       icon: 'baby', image: 'assets/guide-parental.png', accent: 'rose',
@@ -121,12 +91,52 @@
       related: ['leave-severance', 'mid-resignation', 'unemployment']
     },
     {
-      id: 'unemployment', group: 'work', name: '실업급여 (구직급여)', nav: '실업급여',
+      id: 'mid-resignation', group: 'resignation', name: '중도퇴사 급여', nav: '중도퇴사',
+      line: '월 중 입·퇴사 일할 급여와 4대보험 공제, 실수령액 계산',
+      href: 'mid-resignation',
+      icon: 'box', image: 'assets/guide-mid-resignation.png', accent: 'slate',
+      sample: '월 350만·12월 15일 퇴사 → 세전 1,693,548원',
+      related: ['leave-severance', 'unemployment', 'year-end-tax']
+    },
+    {
+      id: 'leave-severance', group: 'resignation', name: '연차수당·퇴직금', nav: '퇴직금',
+      line: '미사용 연차수당과 퇴직금을 통상임금·평균임금으로 계산',
+      href: './#work', tab: 'work', bnav: 'severance',
+      icon: 'calendar', image: 'assets/guide-severance.png', accent: 'indigo',
+      sample: '월 350만·7년 근속 → 퇴직금 23,986,152원',
+      related: ['mid-resignation', 'unemployment', 'salary']
+    },
+    {
+      id: 'unemployment', group: 'resignation', name: '실업급여 (구직급여)', nav: '실업급여',
       line: '2026년 상한 68,100원·하한 66,048원, 지급일수 120~270일',
       href: 'unemployment',
       icon: 'briefcase', image: 'assets/guide-unemployment.png', accent: 'amber',
       sample: '만 48세·3년 가입 → 180일 · 12,258,000원',
       related: ['leave-severance', 'mid-resignation', 'health-insurance']
+    },
+    {
+      id: 'pension', group: 'pre-retire', name: '연금저축·IRP 세액공제', nav: '연금',
+      line: '연금저축·IRP 납입액으로 돌려받는 세액공제 (16.5% / 13.2%)',
+      href: './#pension', tab: 'pension', bnav: 'pension',
+      icon: 'percent', image: 'assets/guide-pension.png', accent: 'blue',
+      sample: '납입 700만 → 환급 1,155,000원',
+      related: ['year-end-tax', 'salary', 'dividend-tax']
+    },
+    {
+      id: 'dividend-tax', group: 'pre-retire', name: '배당소득세', nav: '배당세금',
+      line: '국내 배당금 원천징수 15.4%, ISA·연금저축 세후 비교',
+      href: 'dividend-tax',
+      icon: 'coins', image: 'assets/guide-dividend.png', accent: 'gold',
+      sample: '배당 500만 → 세후 4,230,000원',
+      related: ['pension', 'year-end-tax', 'salary']
+    },
+    {
+      id: 'pension-plan', group: 'retirement', name: '노후 연금 수령·절세 설계', nav: '연금설계',
+      line: '국민연금·퇴직연금·개인연금과 은퇴 소득을 합쳐 연금세금·건보료·감액을 설계',
+      href: 'pension-plan',
+      icon: 'bank', image: 'assets/guide-pension-plan.png', accent: 'violet',
+      sample: '국민연금 2,100만·개인연금 1,800만 → 종합과세가 594,000원 유리',
+      related: ['pension', 'health-insurance', 'dividend-tax']
     }
   ];
 
