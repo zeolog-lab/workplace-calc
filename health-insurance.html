@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>건강보험료 계산기 | 2026년 직장가입자 4대보험 급여 공제 계산</title>
+  <meta name="description" content="2026년 직장가입자 건강보험료 3.595%, 장기요양보험료(건강보험료의 13.14%), 국민연금 4.75%, 고용보험 0.9%를 월급에서 얼마씩 빠지는지 계산합니다. 보수월액 상·하한과 회사 부담분까지 확인하세요.">
+  <meta name="keywords" content="건강보험료 계산기, 2026 건강보험료율, 장기요양보험료 계산, 4대보험 계산기, 직장가입자 보험료, 보수월액 상한, 국민연금 4.75%">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="VxrMy5hj2V1zw4_nA4YJ_HDNy-zOKI1tfYjXFeYPNVY" />
+  <meta name="naver-site-verification" content="de4b0902375b68c1137bc6b010c8275ec1c0f72b" />
+  <meta name="google-adsense-account" content="ca-pub-3348563419974336">
+  <meta name="theme-color" content="#0a1b3f">
+  <link rel="canonical" href="https://workplace-calc.pages.dev/health-insurance">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="직장인·투자자 실무 계산기">
+  <meta property="og:title" content="건강보험료 계산기 | 2026년 직장가입자 4대보험 공제">
+  <meta property="og:description" content="2026년 건강보험 7.19%, 장기요양 0.9448%, 국민연금 9.5%, 고용보험 1.8% 중 내 몫을 월급 기준으로 계산합니다.">
+  <meta property="og:url" content="https://workplace-calc.pages.dev/health-insurance">
+  <meta property="og:image" content="https://workplace-calc.pages.dev/assets/guide-health.png">
+  <meta property="og:image:width" content="640">
+  <meta property="og:image:height" content="400">
+  <meta property="og:image:alt" content="병원 건물과 진료비 영수증, 청진기를 찍은 점토 풍 3D 일러스트">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="건강보험료 계산기 (2026년 직장가입자)">
+  <meta name="twitter:description" content="급여에서 빠지는 건강보험료·장기요양·국민연금·고용보험을 2026년 요율로 계산합니다.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2a4a'/%3E%3Cpath d='M18 42V26h8v16zm10 0V18h8v24zm10 0V30h8v12z' fill='%2360a5fa'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "건강보험료 계산기 (직장가입자 4대보험)",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "2026년 직장가입자 요율로 건강보험료·장기요양보험료·국민연금·고용보험의 월 공제액과 회사 부담분을 계산합니다."
+  }
+  </script>
+</head>
+<body class="theme-health" data-tool="health-insurance">
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="직장인·투자자 실무 계산기 홈">
+        <span class="brand-mark" aria-hidden="true">₩</span>
+        <span class="brand-text">
+          <strong>직장인·투자자 실무 계산기</strong>
+          <span>2026년 공식 기준 · 무료</span>
+        </span>
+      </a>
+      <nav class="quick-nav" data-ia="quick-nav" aria-label="계산기 메뉴"></nav>
+    </div>
+    <div class="qnav-scroll" data-ia="mobile-chips" aria-label="계산기 바로가기"></div>
+  </header>
+
+  <div class="container">
+    <div class="ad-slot ad-top" data-ad-slot="top" aria-hidden="true" hidden>
+      <span>광고 영역</span>
+    </div>
+  </div>
+
+  <main id="main" class="container">
+
+    <section class="page-head page-head--health">
+      <div class="page-head-copy">
+        <p class="page-kicker">2026.1.1. 시행 요율 · 직장가입자</p>
+        <h1>건강보험료 계산기</h1>
+        <p class="page-lead">
+          월급 명세서에서 빠지는 <strong>건강보험료 3.595%</strong>, 장기요양보험료, <strong>국민연금 4.75%</strong>,
+          고용보험 0.9%를 한 화면에서 계산합니다. 2026년 요율은 이 사이트의 연봉 실수령액 계산기와 같은 값을 씁니다.
+          매년 1월 요율이 바뀌고 7월에는 국민연금 기준소득월액 상한이 조정되므로, 2026년 12월 기준 최신 고시를 반영했습니다.
+        </p>
+        <ul class="page-points">
+          <li>건강보험료는 회사와 절반씩, 국민연금도 절반씩 부담합니다.</li>
+          <li>보수월액이 상·하한에 걸리면 보험료가 더 오르지 않습니다.</li>
+          <li>65세 이상은 고용보험료(실업급여분)가 부과되지 않습니다.</li>
+        </ul>
+        <p class="page-sample"><span>예시</span>연봉 6,000만원 · 식대 20만원 · 만 40세 → <strong>매월 466,430원</strong>을 4대보험료로 냅니다(회사도 같은 금액).</p>
+      </div>
+      <figure class="page-figure">
+        <img src="assets/guide-health.png" alt="병원 건물, 진료비 영수증, 청진기와 캡슐을 찍은 점토 풍 3D 일러스트" width="640" height="400" fetchpriority="high" decoding="async">
+      </figure>
+    </section>
+
+    <div class="rate-band" role="group" aria-label="2026년 4대보험 요율 요약">
+      <div class="rate-band-item">
+        <span class="rb-name">건강보험</span>
+        <strong>7.19%</strong>
+        <small>본인 3.595% · 회사 3.595%</small>
+      </div>
+      <div class="rate-band-item">
+        <span class="rb-name">장기요양</span>
+        <strong>0.9448%</strong>
+        <small>건강보험료의 13.14% · 절반씩</small>
+      </div>
+      <div class="rate-band-item">
+        <span class="rb-name">국민연금</span>
+        <strong>9.5%</strong>
+        <small>본인 4.75% · 회사 4.75%</small>
+      </div>
+      <div class="rate-band-item">
+        <span class="rb-name">고용보험</span>
+        <strong>1.8%</strong>
+        <small>본인 0.9% · 65세 이상 제외</small>
+      </div>
+    </div>
+
+    <section id="hi-app" class="calc-grid grid-health" aria-label="건강보험료 계산">
+      <div class="card input-card">
+        <h2 class="card-title">급여 조건</h2>
+        <p class="card-sub">세전 급여와 비과세 식대를 넣으면 회사가 신고하는 보수월액 기준으로 계산합니다.</p>
+
+        <div class="field">
+          <label for="hi-mode">입력 기준</label>
+          <select id="hi-mode">
+            <option value="annual" selected>연간 총급여 (세전)</option>
+            <option value="monthly">월 보수월액 (세전 · 월급)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="hi-amount"><span id="hi-amount-label">연간 총급여 (세전)</span></label>
+          <div class="input-unit">
+            <input id="hi-amount" type="number" inputmode="decimal" min="0" step="100" value="6000" aria-describedby="hi-amount-hint">
+            <span class="unit">만원</span>
+          </div>
+          <p class="hint" id="hi-amount-hint">연간 총급여 ÷ 12개월로 월 보수월액을 환산합니다(원 단위 반올림). 실제 보수월액은 공단이 보수총액을 근무월수로 나누어 정합니다.</p>
+          <div class="preset-row" role="group" aria-label="급여 빠른 선택">
+            <span class="preset-row-label">빠른 선택</span>
+            <button type="button" class="preset-chip" data-preset-target="hi-amount" data-preset-value="3600" data-preset-monthly="300" data-label-annual="3,600만" data-label-monthly="300만" aria-pressed="false">3,600만</button>
+            <button type="button" class="preset-chip" data-preset-target="hi-amount" data-preset-value="4800" data-preset-monthly="400" data-label-annual="4,800만" data-label-monthly="400만" aria-pressed="false">4,800만</button>
+            <button type="button" class="preset-chip" data-preset-target="hi-amount" data-preset-value="6000" data-preset-monthly="500" data-label-annual="6,000만" data-label-monthly="500만" aria-pressed="false">6,000만</button>
+            <button type="button" class="preset-chip" data-preset-target="hi-amount" data-preset-value="9600" data-preset-monthly="800" data-label-annual="9,600만" data-label-monthly="800만" aria-pressed="false">9,600만</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="hi-meal">월 비과세 식대 <small>(없으면 0)</small></label>
+            <div class="input-unit">
+              <input id="hi-meal" type="number" inputmode="decimal" min="0" max="20" step="1" value="20">
+              <span class="unit">만원</span>
+            </div>
+            <p class="hint">월 20만원까지만 비과세입니다. 초과분은 보수월액에 포함합니다.</p>
+          </div>
+          <div class="field">
+            <label for="hi-age">만 나이 <small>(65세 이상 고용보험 제외)</small></label>
+            <div class="input-unit">
+              <input id="hi-age" type="number" inputmode="numeric" min="15" max="99" step="1" value="40">
+              <span class="unit">세</span>
+            </div>
+            <p class="hint">만 65세가 되는 날이 속하는 달부터 고용보험 0.9%가 빠지지 않습니다.</p>
+          </div>
+        </div>
+
+        <div class="card-foot">
+          <button type="button" class="btn-reset" data-reset="health">기본값으로</button>
+          <p class="mini-note">회사 규정·입사월·상여 지급월에 따라 고지 금액은 조금 달라질 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="card result-card" aria-live="polite">
+        <h2 class="card-title">이번 달 급여에서 빠지는 보험료</h2>
+        <div class="result-hero hero-health">
+          <p class="result-label">4대보험료 본인 부담 <span>(월 · 세전 급여 기준)</span></p>
+          <p class="result-big" id="hi-total">466,430원</p>
+          <p class="result-sub" id="hi-total-sub">월 급여 5,000,000원의 9.3% · 연간 5,597,160원 공제</p>
+        </div>
+
+        <div class="viz-card" id="hi-viz">
+          <div class="viz-head">
+            <span class="viz-title">본인 · 회사가 내는 보험료</span>
+            <span class="viz-badge" id="hi-bill-total">932,860원</span>
+          </div>
+          <p class="viz-note" id="hi-bill-sub">본인 466,430원 + 회사 466,430원 (월 기준)</p>
+          <div class="viz-stack split-stack" role="img" aria-label="본인 부담과 회사 부담 비율">
+            <span class="stack-seg seg-emp" id="hi-seg-emp" style="width:50%"></span>
+            <span class="stack-seg seg-er" id="hi-seg-er" style="width:50%"></span>
+          </div>
+          <ul class="viz-legend">
+            <li><i class="dot dot-emp"></i>본인 <b id="hi-emp-val">466,430원</b> <em id="hi-emp-pct">50.0%</em></li>
+            <li><i class="dot dot-er"></i>회사 <b id="hi-er-val">466,430원</b> <em id="hi-er-pct">50.0%</em></li>
+          </ul>
+
+          <div class="viz-block">
+            <div class="viz-row-head"><span>본인 부담 구성</span><b>월 기준</b></div>
+            <div class="viz-stack" role="img" aria-label="본인 부담 4대보험 구성 비율">
+              <span class="stack-seg seg-health" id="hi-part-health" style="width:37.0%"></span>
+              <span class="stack-seg seg-ltc" id="hi-part-ltc" style="width:4.9%"></span>
+              <span class="stack-seg seg-nps" id="hi-part-nps" style="width:48.9%"></span>
+              <span class="stack-seg seg-employment" id="hi-part-employment" style="width:9.3%"></span>
+            </div>
+            <ul class="viz-legend">
+              <li><i class="dot dot-health"></i>건강보험 <b id="hi-leg-health">172,560원 (37.0%)</b></li>
+              <li><i class="dot dot-ltc"></i>장기요양 <b id="hi-leg-ltc">22,670원 (4.9%)</b></li>
+              <li><i class="dot dot-nps"></i>국민연금 <b id="hi-leg-nps">228,000원 (48.9%)</b></li>
+              <li><i class="dot dot-employment"></i>고용보험 <b id="hi-leg-employment">43,200원 (9.3%)</b></li>
+            </ul>
+          </div>
+        </div>
+
+        <dl class="kv-list payslip" id="hi-payslip"></dl>
+
+        <div class="callout" id="hi-note"></div>
+        <div class="callout is-warn" id="hi-warning" hidden></div>
+
+        <details class="basis">
+          <summary>2026년 요율 · 계산 기준과 공제 방식</summary>
+          <div class="table-scroll">
+            <table class="rate-table detail-table">
+              <caption>2026년 직장가입자 보수월액 기준 월 보험료 (본인 · 회사 부담)</caption>
+              <thead>
+                <tr><th scope="col">보험</th><th scope="col">산정 기준</th><th scope="col">요율</th><th scope="col">본인 부담(월)</th><th scope="col">회사 부담(월)</th></tr>
+              </thead>
+              <tbody id="hi-detail-body">
+                <tr><td>건강보험</td><td>보수월액 4,800,000</td><td>3.595%</td><td>172,560원</td><td>172,560원</td></tr>
+                <tr><td>장기요양</td><td>건강보험료의 13.14%</td><td>0.9448%</td><td>22,670원</td><td>22,670원</td></tr>
+                <tr><td>국민연금</td><td>기준소득월액 4,800,000</td><td>4.75%</td><td>228,000원</td><td>228,000원</td></tr>
+                <tr><td>고용보험(실업급여분)</td><td>보수월액 4,800,000</td><td>0.9%</td><td>43,200원</td><td>43,200원</td></tr>
+                <tr class="is-total"><td>합계</td><td>월 기준</td><td>—</td><td>466,430원</td><td>466,430원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>연간 총급여 → 보수월액</strong> : 연간 총급여 ÷ 12개월(원 단위 반올림). 월급여를 직접 넣으면 그 금액이 보수월액이 됩니다.</li>
+            <li><strong>건강보험</strong> : 보수월액 × 7.19%, 가입자와 사용자가 각각 50%(3.595%)씩 부담합니다. 월 보수월액보험료 상한은 9,183,480원(본인 4,591,740원), 하한은 20,160원(본인 10,080원)이며, 보수월액 환산으로는 127,725,731원 ~ 280,667원입니다(보건복지부고시 제2025-222호).</li>
+            <li><strong>장기요양보험료</strong> : 건강보험료 × 0.9448% ÷ 7.19%(= 13.14%). 급여에 0.9448%를 곱하는 것이 아니라 건강보험료에 곱합니다.</li>
+            <li><strong>국민연금</strong> : 기준소득월액(천원 미만 절사) × 9.5%, 근로자 4.75%. 2026.7.1.~2027.6.30. 기준소득월액 하한 41만원·상한 659만원(보건복지부고시 제2026-31호). 상한 적용 시 본인 부담은 313,020원입니다.</li>
+            <li><strong>고용보험</strong> : 실업급여분 1.8% 중 근로자 0.9%. 만 65세 이상은 부과 대상에서 제외됩니다. 회사는 이밖에 고용안정·직업능력개발사업분(규모별 0.25% 등)을 더 부담합니다 — 위 표의 회사 부담에는 공통 요율분만 적었습니다.</li>
+            <li><strong>원천징수 단위</strong> : 각 보험료는 10원 미만 절사. 국민연금만 기준소득월액을 1,000원 단위로 절사한 뒤 계산합니다.</li>
+            <li>보수 외 소득(연 2,000만원 초과)에 따른 소득월액보험료, 지역가입자 보험료, 경감·면제는 반영하지 않았습니다.</li>
+          </ul>
+          <p class="src">출처: <a href="https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do" target="_blank" rel="noopener">국민건강보험공단 「2026년도 보험료율 인상 안내」</a>, <a href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulNm=%EC%9B%94%EB%B3%84+%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%A3%8C%EC%95%A1%EC%9D%98+%EC%83%81%ED%95%9C%EA%B3%BC+%ED%95%98%ED%95%9C%EC%97%90+%EA%B4%80%ED%95%9C+%EA%B3%A0%EC%8B%9C" target="_blank" rel="noopener">보건복지부고시 제2025-222호(월별 건강보험료액의 상한과 하한)</a>, <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do" target="_blank" rel="noopener">국민연금공단 「기준소득월액 상·하한액」</a>(보건복지부고시 제2026-31호), <a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000274228" target="_blank" rel="noopener">국민연금 기준소득월액 하한액과 상한액 고시</a></p>
+        </details>
+
+        <p class="disclaimer-inline">※ 실제 보험료는 회사의 보수총액 신고, 입사·퇴사일, 상여 지급월, 국민연금 기준소득월액 정기결정에 따라 달라질 수 있습니다. 급여명세서와 국민건강보험공단·4대사회보험 정보연계센터 고지액으로 확인하세요.</p>
+      </div>
+    </section>
+
+    <section class="related" data-ia="related" aria-label="함께 보면 좋은 계산기"></section>
+
+    <div class="ad-slot ad-bottom" data-ad-slot="bottom" aria-hidden="true" hidden>
+      <span>광고 영역</span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">직장인·투자자 실무 계산기</p>
+          <p class="footer-desc">연봉 실수령액 · 연금 세액공제 · 연차수당·퇴직금 · 건강보험료 · 실업급여 · 배당소득세를 2026년 공개 기준으로 계산하는 무료 도구입니다.</p>
+        </div>
+        <ul class="footer-meta">
+          <li><strong>기준일</strong> 2026년 12월 20일 최종 확인 (2026년 귀속 기준)</li>
+          <li><strong>적용 기준</strong> 소득세법·고용보험법·국민건강보험법 등 2026년 시행 법령, 2026년 4대보험 요율</li>
+        </ul>
+      </div>
+
+      <div class="footer-disclaimer">
+        <h2>면책 및 이용 안내</h2>
+        <p>
+          이 사이트의 모든 계산 결과는 입력값과 공개된 2026년 요율·세법을 바탕으로 한 <strong>참고용 추정치</strong>입니다.
+          실제 급여명세서, 고지액, 수급액은 회사의 신고 내용과 관할 기관(국민건강보험공단·국민연금공단·고용노동부·국세청)의 결정에 따라 달라질 수 있습니다.
+          제도와 요율은 개정될 수 있으므로, 계약·신고·정산 등 중요한 의사결정 전에는 반드시 공식 기관의 자료와 원문을 확인하시기 바랍니다.
+          이 사이트는 정부 기관 또는 공공기관과 무관하며, 계산 결과의 이용으로 발생한 손해에 대해 책임지지 않습니다.
+        </p>
+        <p class="footer-privacy">입력한 금액·날짜는 브라우저에서만 계산되며 서버로 전송되거나 저장되지 않습니다. · <a href="privacy">개인정보처리방침</a></p>
+      </div>
+
+      <div class="footer-sources">
+        <h2>공식 참고 자료</h2>
+        <ul>
+          <li><a href="https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do" target="_blank" rel="noopener">국민건강보험공단 — 2026년도 보험료율 인상 안내</a></li>
+          <li><a href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulNm=%EC%9B%94%EB%B3%84+%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%A3%8C%EC%95%A1%EC%9D%98+%EC%83%81%ED%95%9C%EA%B3%BC+%ED%95%98%ED%95%9C%EC%97%90+%EA%B4%80%ED%95%9C+%EA%B3%A0%EC%8B%9C" target="_blank" rel="noopener">국가법령정보센터 — 보건복지부고시 제2025-222호</a></li>
+          <li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do" target="_blank" rel="noopener">국민연금공단 — 기준소득월액과 보험료율</a></li>
+          <li><a href="https://www.4insure.or.kr/pbiz/ntcn/inscSmlCalcView.do" target="_blank" rel="noopener">4대사회보험 정보연계센터 — 4대보험료 모의계산</a></li>
+        </ul>
+      </div>
+
+      <p class="footer-copy">© 2026 직장인·투자자 실무 계산기. 무료 공개 도구.</p>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" data-ia="bottom-nav" aria-label="빠른 계산기 이동"></nav>
+
+  <script src="tools-index.js"></script>
+  <script src="extra-app.js"></script>
+</body>
+</html>

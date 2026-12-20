@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>실업급여 계산기 (구직급여) | 2026년 상한 68,100원·하한 66,048원·지급일수 120~270일</title>
+  <meta name="description" content="고용보험 가입기간·만 나이·월 평균임금·1일 소정근로시간을 넣으면 2026년 구직급여 1일액(평균임금의 60%, 상한 68,100원·하한 66,048원)과 지급일수(120~270일), 총 예상 수령액을 계산합니다.">
+  <meta name="keywords" content="실업급여 계산기, 구직급여 계산기, 2026 실업급여 상한액, 68100원, 66048원, 소정급여일수, 고용보험 가입기간 180일">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="VxrMy5hj2V1zw4_nA4YJ_HDNy-zOKI1tfYjXFeYPNVY" />
+  <meta name="naver-site-verification" content="de4b0902375b68c1137bc6b010c8275ec1c0f72b" />
+  <meta name="google-adsense-account" content="ca-pub-3348563419974336">
+  <meta name="theme-color" content="#0a1b3f">
+  <link rel="canonical" href="https://workplace-calc.pages.dev/unemployment">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="직장인·투자자 실무 계산기">
+  <meta property="og:title" content="실업급여 계산기 (구직급여) | 2026년 이직자 기준">
+  <meta property="og:description" content="평균임금의 60%에 상한 68,100원·하한 66,048원을 적용해 1일 구직급여와 지급일수(120~270일), 총 수령액을 계산합니다.">
+  <meta property="og:url" content="https://workplace-calc.pages.dev/unemployment">
+  <meta property="og:image" content="https://workplace-calc.pages.dev/assets/guide-unemployment.png">
+  <meta property="og:image:width" content="640">
+  <meta property="og:image:height" content="400">
+  <meta property="og:image:alt" content="고용센터 안내 창구와 서류함, 도장, 새싹을 찍은 점토 풍 3D 일러스트">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="실업급여(구직급여) 계산기 (2026년)">
+  <meta name="twitter:description" content="2026년 1월 1일 이후 이직자 기준 상한 68,100원·하한 66,048원, 지급일수 120~270일.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2a4a'/%3E%3Cpath d='M18 42V26h8v16zm10 0V18h8v24zm10 0V30h8v12z' fill='%2360a5fa'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "실업급여(구직급여) 계산기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "2026년 1월 1일 이후 이직자 기준으로 구직급여 1일액(상한 68,100원·하한 66,048원)과 소정급여일수, 총 예상 수령액을 계산합니다."
+  }
+  </script>
+</head>
+<body class="theme-unemployment" data-tool="unemployment">
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="직장인·투자자 실무 계산기 홈">
+        <span class="brand-mark" aria-hidden="true">₩</span>
+        <span class="brand-text">
+          <strong>직장인·투자자 실무 계산기</strong>
+          <span>2026년 공식 기준 · 무료</span>
+        </span>
+      </a>
+      <nav class="quick-nav" data-ia="quick-nav" aria-label="계산기 메뉴"></nav>
+    </div>
+    <div class="qnav-scroll" data-ia="mobile-chips" aria-label="계산기 바로가기"></div>
+  </header>
+
+  <div class="container">
+    <div class="ad-slot ad-top" data-ad-slot="top" aria-hidden="true" hidden>
+      <span>광고 영역</span>
+    </div>
+  </div>
+
+  <main id="main" class="container">
+
+    <section class="page-head page-head--unemployment">
+      <div class="page-head-copy">
+        <p class="page-kicker">2026.1.1. 이후 이직자 기준 · 고용보험법 제46조</p>
+        <h1>실업급여(구직급여) 계산기</h1>
+        <p class="page-lead">
+          퇴사 후 고용센터에서 받는 <strong>구직급여</strong>를 미리 가늠해 봅니다. 이직 전 평균임금의 60%에
+          2026년 상한 68,100원·하한 66,048원(8시간)을 적용하고, 만 나이와 고용보험 가입기간으로 지급일수(120~270일)를 정합니다.
+        </p>
+        <ul class="page-points">
+          <li>2019년부터 묶여 있던 상한이 6년 만에 68,100원으로 올랐습니다. 하한(66,048원)이 옛 상한을 넘어서서입니다.</li>
+          <li>그래서 2026년에는 상·하한 차이가 하루 2,052원뿐입니다. 총액 차이는 지급일수에서 갈립니다.</li>
+          <li>자발적 퇴사는 원칙적으로 수급 불가입니다(질병·임금체불·임신·계약만료·권고사직 등 예외).</li>
+        </ul>
+        <p class="page-sample"><span>예시</span>만 48세 · 고용보험 3년 · 월 평균임금 400만원 · 1일 8시간 → <strong>1일 68,100원 × 180일 = 12,258,000원</strong></p>
+      </div>
+      <figure class="page-figure">
+        <img src="assets/guide-unemployment.png" alt="주황 차양이 달린 고용센터 창구, 서류 묶음, 도장과 새싹을 찍은 점토 풍 3D 일러스트" width="640" height="400" fetchpriority="high" decoding="async">
+      </figure>
+    </section>
+
+    <div class="rate-band rate-band--unemployment" role="group" aria-label="2026년 구직급여 상·하한과 지급일수">
+      <div class="rate-band-item">
+        <span class="rb-name">1일 상한</span>
+        <strong>68,100원</strong>
+        <small>기초일액 상한 113,500원 × 60% (시행령 제68조)</small>
+      </div>
+      <div class="rate-band-item">
+        <span class="rb-name">1일 하한 (8시간)</span>
+        <strong>66,048원</strong>
+        <small>최저임금 10,320원 × 8시간 × 80% · 시간당 8,256원</small>
+      </div>
+      <div class="rate-band-item">
+        <span class="rb-name">지급일수</span>
+        <strong>120~270일</strong>
+        <small>이직일 만 나이(50세 기준) · 고용보험 피보험기간</small>
+      </div>
+      <div class="rate-band-item">
+        <span class="rb-name">대기기간</span>
+        <strong>7일</strong>
+        <small>실업 신고일부터 지급하지 않는 기간</small>
+      </div>
+    </div>
+
+    <section id="ue-app" class="calc-grid grid-unemployment" aria-label="실업급여 계산">
+      <div class="card input-card">
+        <h2 class="card-title">내 조건</h2>
+        <p class="card-sub">이직일(마지막 근무일) 기준 나이와 고용보험 가입기간, 퇴사 전 임금을 넣으세요.</p>
+
+        <div class="field">
+          <label for="ue-age">이직일 현재 만 나이 <small>(50세 기준 · 장애인은 50세 이상과 동일)</small></label>
+          <div class="input-unit">
+            <input id="ue-age" type="number" inputmode="numeric" min="15" max="90" step="1" value="48">
+            <span class="unit">세</span>
+          </div>
+          <p class="hint">50세 이상이면 같은 가입기간이라도 지급일수가 30일 더 깁니다.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ue-years">고용보험 가입기간 <small>(년)</small></label>
+            <div class="input-unit">
+              <input id="ue-years" type="number" inputmode="numeric" min="0" max="40" step="1" value="3">
+              <span class="unit">년</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="ue-months">가입기간 <small>(개월)</small></label>
+            <div class="input-unit">
+              <input id="ue-months" type="number" inputmode="numeric" min="0" max="11" step="1" value="0">
+              <span class="unit">개월</span>
+            </div>
+          </div>
+        </div>
+        <p class="hint">이직 전 18개월 동안 피보험 단위기간이 합계 180일 이상이어야 수급자격이 생깁니다. 이직일 전 3년 안에 공백이 없고 이전에 실업급여를 받지 않았다면 이전 가입기간도 합산됩니다.</p>
+
+        <div class="field">
+          <label for="ue-wage">이직 전 월 평균임금 <small>(세전 · 3개월 평균)</small></label>
+          <div class="input-unit">
+            <input id="ue-wage" type="number" inputmode="decimal" min="0" step="10" value="400">
+            <span class="unit">만원</span>
+          </div>
+          <p class="hint">퇴사 전 3개월 동안 받은 임금(기본급·수당·상여 일부 포함)의 월평균입니다. 1일 기초일액은 <strong>월 평균임금 ÷ 30일</strong>로 환산합니다(3개월 임금이 같다면 92일로 나눈 값과 2% 안팎 차이).</p>
+          <div class="preset-row" role="group" aria-label="월 평균임금 빠른 선택">
+            <span class="preset-row-label">빠른 선택</span>
+            <button type="button" class="preset-chip" data-preset-target="ue-wage" data-preset-value="250" aria-pressed="false">250만</button>
+            <button type="button" class="preset-chip" data-preset-target="ue-wage" data-preset-value="300" aria-pressed="false">300만</button>
+            <button type="button" class="preset-chip" data-preset-target="ue-wage" data-preset-value="350" aria-pressed="false">350만</button>
+            <button type="button" class="preset-chip" data-preset-target="ue-wage" data-preset-value="400" aria-pressed="false">400만</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ue-hours">1일 소정근로시간 <small>(마지막 직장 기준)</small></label>
+          <div class="input-unit">
+            <input id="ue-hours" type="number" inputmode="decimal" min="1" max="8" step="1" value="8">
+            <span class="unit">시간</span>
+          </div>
+          <p class="hint">주 40시간·주 5일 근무자는 1일 8시간입니다. 단시간 근로자는 하한액이 시간에 비례해 줄어듭니다(시간당 8,256원). 8시간을 넘겨 입력해도 8시간으로 계산합니다.</p>
+        </div>
+
+        <div class="card-foot">
+          <button type="button" class="btn-reset" data-reset="unemployment">기본값으로</button>
+          <p class="mini-note">실제 수급 자격과 지급액은 고용센터가 이직 사유·임금 자료를 확인해 결정합니다.</p>
+        </div>
+      </div>
+
+      <div class="card result-card" aria-live="polite">
+        <h2 class="card-title">예상 구직급여</h2>
+        <div class="result-hero hero-unemployment">
+          <p class="result-label">총 예상 구직급여 <span>(세전 · 대기 7일 제외)</span></p>
+          <p class="result-big" id="ue-total">12,258,000원</p>
+          <p class="result-sub" id="ue-total-sub">1일 68,100원 × 180일 · 이직 다음 날부터 12개월 안에 지급</p>
+        </div>
+
+        <div class="metric-row">
+          <div class="metric">
+            <span class="metric-k">1일 구직급여</span>
+            <b id="ue-daily">68,100원</b>
+            <em id="ue-daily-badge">상한 적용</em>
+          </div>
+          <div class="metric">
+            <span class="metric-k">지급일수</span>
+            <b id="ue-days">180일</b>
+            <em id="ue-days-detail">만 48세(50세 미만) · 3년 이상 ~ 5년 미만</em>
+          </div>
+          <div class="metric">
+            <span class="metric-k">30일 환산</span>
+            <b id="ue-month30">2,043,000원 (30일 환산)</b>
+            <em>한 달을 30일로 본 참고 금액</em>
+          </div>
+        </div>
+
+        <div class="viz-card" id="ue-viz">
+          <div class="viz-head">
+            <span class="viz-title">지급일수 눈금</span>
+            <span class="viz-badge" id="ue-days-badge">180일</span>
+          </div>
+          <div class="dayscale">
+            <div class="dayscale-track"><span class="dayscale-fill" id="ue-days-fill" style="width:40%"></span></div>
+            <div class="dayscale-ticks" aria-hidden="true">
+              <span>120일</span><span>150</span><span>180</span><span>210</span><span>240</span><span>270일</span>
+            </div>
+          </div>
+          <p class="viz-note" id="ue-days-note">120~270일 범위 중 180일 · 최대(240일)까지 60일 차이</p>
+        </div>
+
+        <ol class="steps" id="ue-steps" aria-label="1일 구직급여 산정 경로"></ol>
+
+        <div class="table-scroll days-table-wrap">
+          <table class="rate-table days-table">
+            <caption>소정급여일수 — 이직일 현재 만 나이와 고용보험 피보험기간 (고용보험법 별표 1)</caption>
+            <thead>
+              <tr><th scope="col">고용보험 가입기간</th><th scope="col">50세 미만</th><th scope="col">50세 이상 · 장애인</th></tr>
+            </thead>
+            <tbody id="ue-days-table">
+              <tr><th scope="row">1년 미만</th><td>120일</td><td>120일</td></tr>
+              <tr class="is-active-row"><th scope="row">1년 이상 ~ 3년 미만</th><td>150일</td><td>180일</td></tr>
+              <tr><th scope="row">3년 이상 ~ 5년 미만</th><td class="is-picked">180일</td><td>210일</td></tr>
+              <tr><th scope="row">5년 이상 ~ 10년 미만</th><td>210일</td><td>240일</td></tr>
+              <tr><th scope="row">10년 이상</th><td>240일</td><td>270일</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout" id="ue-note"></div>
+        <div class="callout is-warn" id="ue-warning" hidden></div>
+
+        <details class="basis">
+          <summary>계산 기준 · 가정과 한계</summary>
+          <ul>
+            <li><strong>구직급여일액</strong> = 기초일액(이직 전 3개월 평균임금) × 60%. 이직 전 1일 소정근로시간 기준의 최저구직급여일액(최저임금 × 80%)보다 낮으면 하한을 적용합니다 — 고용보험법 제46조.</li>
+            <li><strong>2026년 1월 1일 이후 이직자</strong>: 기초일액 상한 113,500원 → 1일 상한 <strong>68,100원</strong>(고용보험법 시행령 제68조, 2025.12.23. 개정). 하한은 2026년 최저임금 시간급 10,320원 × 1일 소정근로시간 × 80%로, 8시간이면 <strong>66,048원</strong>입니다(1시간 8,256원).</li>
+            <li><strong>2025년 12월 31일 이전 이직자</strong>는 종전 상한 66,000원(기초일액 110,000원)과 2025년 최저임금(10,030원)이 적용됩니다. 이 계산기는 2026년 이직자 기준입니다.</li>
+            <li><strong>소정급여일수</strong>: 1년 미만 120일, 1~3년 150일(50세 이상 180일), 3~5년 180일(210일), 5~10년 210일(240일), 10년 이상 240일(270일). 이직일 현재 만 나이와 피보험기간으로 정합니다 — 고용보험법 제50조·별표 1.</li>
+            <li><strong>1일 기초일액</strong>은 입력한 월 평균임금 ÷ 30일로 환산했습니다. 실제는 이직 전 3개월 임금총액 ÷ 그 기간의 총일수(89~92일)입니다. 상여금·연차수당·비과세 식대가 평균임금에 얼마나 들어가는지에 따라 달라집니다.</li>
+            <li><strong>수급 요건</strong>: 이직 전 18개월간 피보험 단위기간 180일 이상, 비자발적 이직(권고사직·계약만료·정리해고 등) 등. 자발적 퇴사라도 질병·임금체불·임신·출산·육아·통근 곤란 등 정당한 사유가 있으면 인정될 수 있습니다.</li>
+            <li><strong>대기기간</strong>: 실업 신고일부터 7일은 지급하지 않습니다(고용보험법 제49조). 수급기간은 이직일 다음 날부터 12개월입니다.</li>
+            <li>실제 수급은 고용센터의 심사(이직확인서, 임금 내역, 이직 사유)로 결정됩니다. 이 계산기는 참고용 추정치입니다.</li>
+          </ul>
+          <p class="src">출처: <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=004600&amp;lsClsCd=L&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 고용보험법 제46조(구직급여일액)</a>, <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=006800&amp;lsClsCd=L&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener">고용보험법 시행령 제68조(급여기초 임금일액의 상한액)</a>, <a href="https://www.minimumwage.go.kr/file/downloadSeq.do?bultnId=4657&amp;fileSeq=1" target="_blank" rel="noopener">고용노동부고시 제2025-47호(2026년 적용 최저임금)</a>, 고용노동부 고객상담센터 1350 답변(2026.7.10.·2026.9.16. 기준 상·하한 및 지급일수)</p>
+        </details>
+
+        <p class="disclaimer-inline">※ 실제 수급 자격과 지급액은 고용센터 심사로 결정됩니다. 위 금액은 세전 기준의 참고용 추정치이며, 이직 사유·평균임금 산정·피보험 단위기간에 따라 달라집니다.</p>
+      </div>
+    </section>
+
+    <section class="related" data-ia="related" aria-label="함께 보면 좋은 계산기"></section>
+
+    <div class="ad-slot ad-bottom" data-ad-slot="bottom" aria-hidden="true" hidden>
+      <span>광고 영역</span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">직장인·투자자 실무 계산기</p>
+          <p class="footer-desc">연봉 실수령액 · 연금 세액공제 · 연차수당·퇴직금 · 건강보험료 · 실업급여 · 배당소득세를 2026년 공개 기준으로 계산하는 무료 도구입니다.</p>
+        </div>
+        <ul class="footer-meta">
+          <li><strong>기준일</strong> 2026년 12월 20일 최종 확인 (2026년 귀속 기준)</li>
+          <li><strong>적용 기준</strong> 고용보험법·고용보험법 시행령(2026년 시행), 2026년 최저임금 고시</li>
+        </ul>
+      </div>
+
+      <div class="footer-disclaimer">
+        <h2>면책 및 이용 안내</h2>
+        <p>
+          이 사이트의 모든 계산 결과는 입력값과 공개된 2026년 요율·세법을 바탕으로 한 <strong>참고용 추정치</strong>입니다.
+          실제 급여명세서, 고지액, 수급액은 회사의 신고 내용과 관할 기관(국민건강보험공단·국민연금공단·고용노동부·국세청)의 결정에 따라 달라질 수 있습니다.
+          제도와 요율은 개정될 수 있으므로, 계약·신고·정산 등 중요한 의사결정 전에는 반드시 공식 기관의 자료와 원문을 확인하시기 바랍니다.
+          이 사이트는 정부 기관 또는 공공기관과 무관하며, 계산 결과의 이용으로 발생한 손해에 대해 책임지지 않습니다.
+        </p>
+        <p class="footer-privacy">입력한 금액·날짜는 브라우저에서만 계산되며 서버로 전송되거나 저장되지 않습니다. · <a href="privacy">개인정보처리방침</a></p>
+      </div>
+
+      <div class="footer-sources">
+        <h2>공식 참고 자료</h2>
+        <ul>
+          <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=004600&amp;lsClsCd=L&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 — 고용보험법 제46조 (구직급여일액)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=006800&amp;lsClsCd=L&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 — 고용보험법 시행령 제68조 (기초일액 상한 113,500원)</a></li>
+          <li><a href="https://www.minimumwage.go.kr/" target="_blank" rel="noopener">최저임금위원회 — 2026년 적용 최저임금 10,320원</a></li>
+          <li><a href="https://www.work24.go.kr/" target="_blank" rel="noopener">고용24 — 실업급여 모의계산 및 안내</a></li>
+        </ul>
+      </div>
+
+      <p class="footer-copy">© 2026 직장인·투자자 실무 계산기. 무료 공개 도구.</p>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" data-ia="bottom-nav" aria-label="빠른 계산기 이동"></nav>
+
+  <script src="tools-index.js"></script>
+  <script src="extra-app.js"></script>
+</body>
+</html>

@@ -901,8 +901,10 @@
   var mainTabs = Array.prototype.slice.call(document.querySelectorAll('.tabs .tab'));
   function syncBottomNav(name) {
     // 바텀 내비게이션은 '퇴직금' 항목이 연차·퇴직금(work) 탭 전체를 대표한다.
+    // 하단 탭바는 tools-index.js가 그리고, 이 화면의 탭 버튼에는 data-bnav가 붙는다.
+    // 다른 계산기 페이지로 이동하는 <a> 항목에는 data-bnav가 없으므로 건드리지 않는다.
     var key = name === 'work' ? 'severance' : name;
-    var items = document.querySelectorAll('.bnav-item');
+    var items = document.querySelectorAll('.bnav-item[data-bnav]');
     Array.prototype.slice.call(items).forEach(function (btn) {
       var on = btn.getAttribute('data-bnav') === key;
       btn.classList.toggle('is-active', on);
@@ -969,8 +971,8 @@
     });
   });
 
-  // 모바일 앱형 바텀 내비게이션 (연금 · 실수령 · 퇴직금)
-  Array.prototype.slice.call(document.querySelectorAll('.bnav-item')).forEach(function (btn) {
+  // 모바일 앱형 바텀 내비게이션 (이 화면의 탭 버튼만: 연금 · 실수령 · 퇴직금)
+  Array.prototype.slice.call(document.querySelectorAll('.bnav-item[data-bnav]')).forEach(function (btn) {
     btn.addEventListener('click', function () {
       var target = btn.getAttribute('data-bnav');
       var panelId;
