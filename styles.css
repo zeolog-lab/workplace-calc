@@ -2642,28 +2642,49 @@ a { color: #1c3866; }
 
 /* ---------- 모바일 하단 5탭 (홈 · 직장 · 퇴직 · 노후 · 전체) ---------- */
 @media (max-width: 860px) {
-  body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
   .bottom-tabs {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 86;
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
-    background: rgba(255, 255, 255, .97);
-    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-    border-top: 1px solid #e3e6ec;
-    box-shadow: 0 -12px 30px -22px rgba(11, 25, 51, .55);
+    padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, rgba(255, 255, 255, .9) 0%, rgba(251, 248, 240, .96) 100%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+    border-top: 1px solid rgba(212, 175, 55, .3);
+    box-shadow: 0 -14px 34px -20px rgba(11, 25, 51, .38), inset 0 1px 0 rgba(255, 255, 255, .85);
   }
   .btab {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    min-height: 52px; padding: 4px 2px 2px; border: 0; border-radius: 12px;
-    background: transparent; color: #6a768b;
-    font-family: inherit; font-size: .67rem; font-weight: 700; letter-spacing: -.01em;
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-height: 62px; padding: 8px 2px 7px; border: 0; border-radius: 14px;
+    background: transparent; color: #5f6e85;
+    font-family: inherit; font-size: .6875rem; font-weight: 600; letter-spacing: -.01em;
     text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: color .15s ease, transform .12s ease;
   }
-  .btab-ico { display: grid; place-items: center; width: 40px; height: 26px; border-radius: 999px; transition: background .15s ease, color .15s ease; }
-  .btab-ico svg { width: 20px; height: 20px; display: block; }
-  .btab.is-active { color: #0b1933; font-weight: 800; }
-  .btab.is-active .btab-ico { background: linear-gradient(180deg, #f8f1df 0%, #f0e3bd 100%); color: #8a6a1f; }
-  .btab:active { transform: scale(.96); }
+  .btab::before {
+    content: ''; position: absolute; top: -6px; left: 50%;
+    width: 26px; height: 3px; border-radius: 0 0 999px 999px;
+    transform: translateX(-50%) scaleX(0); transform-origin: center;
+    background: linear-gradient(90deg, #b8892a 0%, #e6c869 50%, #b8892a 100%);
+    opacity: 0; transition: transform .2s ease, opacity .2s ease;
+    box-shadow: 0 2px 8px rgba(212, 175, 55, .55);
+  }
+  .btab-ico {
+    display: grid; place-items: center; width: 44px; height: 30px; border-radius: 999px;
+    transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+  }
+  .btab-ico svg { width: 22px; height: 22px; display: block; }
+  .btab-txt { line-height: 1.2; letter-spacing: -.01em; }
+  .btab.is-active { color: #0b1933; font-weight: 700; }
+  .btab.is-active::before { transform: translateX(-50%) scaleX(1); opacity: 1; }
+  .btab.is-active .btab-ico {
+    background: linear-gradient(145deg, #162f59 0%, #0b1933 100%);
+    color: #f0d47f;
+    box-shadow: inset 0 0 0 1px rgba(212, 175, 55, .55), 0 6px 14px -6px rgba(11, 25, 51, .55);
+  }
+  .btab.is-active .btab-ico svg { stroke-width: 2.3; }
+  .btab:active { transform: scale(.95); }
+  .btab:focus-visible { outline: 2px solid #0b1933; outline-offset: -2px; border-radius: 12px; }
 }
 
 /* ---------- 모바일 전체 서랍 + 단계별 빠른 선택 시트 ---------- */
@@ -3040,14 +3061,14 @@ select, input[type="date"], input[type="month"] { border-radius: 12px; }
 /* ---------- 모바일 하단 5탭: 390px 안에 균등하게, 글자 잘림 없음 ---------- */
 @media (max-width: 860px) {
   .bottom-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding-left: 3px; padding-right: 3px; }
-  .btab { min-width: 0; overflow: hidden; padding: 4px 0 2px; }
+  .btab { min-width: 0; padding-left: 0; padding-right: 0; }
   .btab-ico { flex: none; }
-  .btab-txt { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; letter-spacing: -.02em; }
+  .btab-txt { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; letter-spacing: -.01em; }
 }
 @media (max-width: 360px) {
   .bottom-tabs { padding-left: 1px; padding-right: 1px; }
-  .btab { font-size: .63rem; }
-  .btab-ico { width: 36px; }
+  .btab { font-size: .65rem; }
+  .btab-ico { width: 40px; }
   .mobile-brand-name { font-size: .92rem; }
   .mobile-here { font-size: .66rem; padding: 3px 8px; }
 }
@@ -3227,10 +3248,19 @@ select, input[type="date"], input[type="month"] { border-radius: 12px; }
 
   /* 모바일 다크 크롬 */
   .mobile-topbar { background: linear-gradient(180deg, #0a1830 0%, #0c1d3a 100%); border-bottom-color: rgba(212, 175, 55, .26); }
-  .bottom-tabs { background: rgba(11, 22, 41, .97); border-top-color: rgba(212, 175, 55, .22); box-shadow: 0 -12px 30px -22px rgba(0, 0, 0, .8); }
-  .btab { color: #8fa1bd; }
+  .bottom-tabs {
+    background: linear-gradient(180deg, rgba(15, 31, 59, .9) 0%, rgba(8, 18, 33, .96) 100%);
+    border-top-color: rgba(226, 196, 111, .34);
+    box-shadow: 0 -14px 34px -22px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .05);
+  }
+  .btab { color: #93a6c4; }
   .btab.is-active { color: #f3e6bf; }
-  .btab.is-active .btab-ico { background: rgba(212, 175, 55, .2); color: #e6c869; }
+  .btab.is-active .btab-ico {
+    background: linear-gradient(145deg, #f6e7b8 0%, #d9b44a 55%, #c8a24b 100%);
+    color: #0b1933;
+    box-shadow: inset 0 0 0 1px rgba(255, 244, 214, .5), 0 6px 14px -6px rgba(0, 0, 0, .7);
+  }
+  .btab:focus-visible { outline-color: #e2c46f; }
   .nav-sheet-panel { background: #0f1f3b; border-top-color: rgba(212, 175, 55, .4); color: var(--text); }
   .sheet-head strong { color: #f3f7fe; }
   .nav-sheet .nav-close { background: #12233f; border-color: rgba(255, 255, 255, .14); color: #cfdaea; }
