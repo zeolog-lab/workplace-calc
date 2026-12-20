@@ -1885,3 +1885,11 @@ body.easy-read .st-body span { font-size: .8rem; }
 .flow-next strong { display: block; font-size: .78rem; letter-spacing: .03em; color: var(--accent, var(--blue-dark)); margin-bottom: 2px; }
 .flow-next a { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 body.easy-read .flow-next { font-size: .92rem; }
+
+/* 2026-12-20 검수 보완 2: 신규 4종 페이지 모바일 1열 배치 (860px 이하) */
+@media (max-width: 860px) {
+  .grid-yearend, .grid-overtime, .grid-parental, .grid-midresign { grid-template-columns: 1fr; }
+}
+
+/* 2026-12-20 검수 보완 3: 월별 표 가로 넘침 방지 */
+.days-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }

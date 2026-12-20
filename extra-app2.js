@@ -801,7 +801,7 @@
       togetherApplied: !!r.togetherApplied,
       compare: [
         { key: 'normal', label: '일반 육아휴직급여 (혼자 사용)', value: normalTotal, ratio: normalTotal / compareScale },
-        { key: 'plan', label: r.appliedType === 'single' ? '한부모 특례 적용' : (r.togetherApplied ? '부모함께육아휴직제 적용' : '일반 육아휴직급여'), value: total, ratio: total / compareScale }
+        { key: 'plan', label: r.appliedType === 'single' ? '한부모 특례 적용' : (r.togetherApplied ? '부모함께육아휴직제 적용' : '현재 선택 (일반)'), value: total, ratio: total / compareScale }
       ],
       coupleTotal: Math.max(0, safeNumber(r.coupleTotal, 0)),
       spouseTotal: Math.max(0, safeNumber(r.spouseTotal, 0))
@@ -1096,7 +1096,7 @@
       notes.push('특별세액공제·월세 세액공제 합계가 13만원보다 적어 유리한 <strong>표준세액공제 13만원</strong>을 적용했습니다.');
     }
     if (res.creditCard.totalUsage > 0 && res.creditCard.deduction > 0) {
-      notes.push('신용카드 등 소득공제는 기본한도 ' + won(res.creditCard.baseLimit) + '원(자녀 가산 포함)을 넘으면 전통시장·대중교통·문화체육 사용분을 추가로 최대 ' + won(res.creditCard.addLimit) + '원까지 공제했습니다.');
+      notes.push('신용카드 등 소득공제는 기본한도 ' + won(res.creditCard.baseLimit) + '(자녀 가산 포함)을 넘으면 전통시장·대중교통·문화체육 사용분을 추가로 최대 ' + won(res.creditCard.addLimit) + '까지 공제했습니다.');
     }
     if (res.pensionExcess > 0) {
       notes.push('연금계좌 한도(연금저축 600만 + IRP 합산 900만원)를 넘은 ' + won(res.pensionExcess) + '은 세액공제되지 않았습니다.');
@@ -1263,7 +1263,7 @@
         : '부모함께육아휴직제를 쓰면 부모가 각각 1개월 이상 쓸 때 첫 6개월 상한이 최대 450만원까지 올라갑니다.') + '</p>' +
       viz.compare.map(function (c) {
         return '<div class="cmp-row cmp-' + (c.key === 'plan' ? 'isa' : 'normal') + '"><div class="cmp-head">' +
-          '<span class="cmp-name">' + esc(c.label) + '</span><span class="cmp-note">' + c.value + '원</span></div>' +
+          '<span class="cmp-name">' + esc(c.label) + '</span><span class="cmp-note">' + won(c.value) + '</span></div>' +
           '<div class="cmp-track"><span class="cmp-fill" style="width:' + (c.ratio * 100).toFixed(1) + '%"></span></div></div>';
       }).join('') +
       '<p class="compare-foot">' + (res.togetherApplied ? '부부 합산(각자 육아휴직 사용 시): ' + won(res.coupleTotal) + ' (배우자 ' + won(res.spouseTotal) + ' 포함)' : '배우자도 육아휴직을 1개월 이상 쓰면 부모함께육아휴직제를 받을 수 있습니다.') + '</p>';
