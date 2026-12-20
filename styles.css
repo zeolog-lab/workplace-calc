@@ -1104,6 +1104,8 @@ input[type="date"]:focus { border-color: var(--blue); outline: none; box-shadow:
 .footer-disclaimer h2, .footer-sources h2 { font-size: .9rem; color: #fff; margin-bottom: 6px; }
 .footer-disclaimer p { color: #a9b9d6; line-height: 1.7; }
 .footer-privacy { margin-top: 8px; color: #8fd3c6 !important; font-weight: 600; }
+.footer-privacy a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+.footer-privacy a:hover { color: #d8f3ec; }
 .footer-sources { padding: 12px 0 4px; }
 .footer-sources ul {
   display: grid;

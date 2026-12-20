@@ -19,6 +19,9 @@
 | `app.js` | 계산 코어(순수 함수, `window.WorkplaceCalc`로 노출) + UI(탭 전환·즉시 계산·프리셋 칩·SVG 도넛 차트·비교 게이지·비율 바·바텀 내비게이션·렌더링) |
 | `assets/` | 3D 일러스트 이미지 4장 — `hero-finance.png`(840×472), `guide-pension.png`·`guide-salary.png`·`guide-severance.png`(640×400, 256색 최적화 PNG, 전체 약 620KB) |
 | `payroll-table-2026.js` | 2026년 근로소득 간이세액표 원문 데이터(646개 급여 구간 × 공제대상가족 1~11명 = 7,106개 값 + 10,000천원 초과 산식용 기준값) |
+| `privacy.html` | 개인정보처리방침 (로컬 계산·입력값 미수집, Google AdSense 광고 쿠키 안내, 문의처) |
+| `robots.txt` | 검색 로봇 크롤링 허용 및 sitemap.xml 위치 안내 |
+| `sitemap.xml` | 메인 페이지·privacy.html 사이트맵 |
 | `tests/test-calculations.py` | 계산 코어 검증 테스트 80여 항목 (quickjs로 app.js 실행) |
 | `tests/test-dom-smoke.py` | index.html의 id·기본값을 재현한 가짜 DOM으로 UI 렌더·이벤트·초기화·탭 전환 스모크 테스트 |
 | `tests/test-visual-charts.py` | 도넛 차트·게이지·연차/퇴직금 비율 바 데이터(순수 함수) 검증 테스트 |
@@ -35,21 +38,23 @@ python3 -m http.server 8000
 
 ## 무료 호스팅 배포
 
-GitHub Pages 주소(`https://zeolog-lab.github.io/workplace-calc/`)로 `index.html`의 `canonical`·`og:url`은 설정되어 있습니다.
-다른 주소로 배포한다면 `index.html`의 아래 값을 그 주소로 바꾸세요.
+**Cloudflare Pages 주소(`https://workplace-calc.pages.dev/`)** 로 `index.html`의 `canonical`·`og:url`·`og:image`와 `robots.txt`·`sitemap.xml`·`privacy.html`의 주소가 설정되어 있습니다.
+다른 주소로 배포한다면 아래 파일들의 주소를 그 주소로 바꾸세요.
 
-- `<link rel="canonical" href="https://zeolog-lab.github.io/workplace-calc/">`
-- `og:url`, (선택) `og:image` — 대표 이미지를 준비했다면 주석을 풀고 실제 이미지 경로 입력
+- `index.html`: `<link rel="canonical" href="https://workplace-calc.pages.dev/">`, `og:url`, `og:image`
+- `privacy.html`: `canonical`, `og:url`, `og:image`
+- `robots.txt`: `Sitemap: https://workplace-calc.pages.dev/sitemap.xml`
+- `sitemap.xml`: `<loc>` 주소 2건
 
 ### GitHub Pages
 1. GitHub에 새 저장소(Public)를 만들고 이 폴더의 파일(`index.html`, `styles.css`, `app.js`, `payroll-table-2026.js`, `assets/` 폴더)을 저장소 루트에 올립니다.
 2. 저장소 **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main / (root)** 저장.
 3. 잠시 후 `https://<아이디>.github.io/<저장소>/` 주소로 열립니다. (저장소 이름을 `<아이디>.github.io`로 하면 루트 주소)
 
-### Cloudflare Pages
-1. Cloudflare 대시보드 → **Workers & Pages → Create → Pages → Direct Upload**에서 이 폴더를 업로드하거나,
-   Git 저장소를 연결해 **Build command: (비움) / Build output directory: `web-tools/workplace-calc`** 로 지정합니다.
-2. `https://<프로젝트>.pages.dev` 주소가 바로 발급됩니다.
+### Cloudflare Pages (현재 운영)
+1. Cloudflare 대시보드 → **Compute → Workers & Pages → Create → Pages → Direct Upload** 에서 이 폴더(또는 `index.html`·`styles.css`·`app.js`·`payroll-table-2026.js`·`privacy.html`·`robots.txt`·`sitemap.xml`·`assets/` 가 루트에 오는 zip)를 업로드합니다.
+2. 프로젝트 이름 `workplace-calc` → `https://workplace-calc.pages.dev/` 주소가 발급되며, 재배포할 때마다 같은 주소에 반영됩니다.
+3. Git 저장소를 연결하려면 **Build command: (비움) / Build output directory: `web-tools/workplace-calc`** 로 지정합니다.
 
 ### 애드센스 광고 슬롯
 `index.html`에 준비된 위치 (CSS 여백 포함):

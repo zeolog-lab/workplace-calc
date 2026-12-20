@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://workplace-calc.pages.dev/sitemap.xml
