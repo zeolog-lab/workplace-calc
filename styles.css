@@ -1498,7 +1498,7 @@ input[type="date"]:focus { border-color: var(--blue); outline: none; box-shadow:
 .steps li.is-total { background: #fdf1dc; }
 .steps li.is-total em { color: #7c3d0a; }
 .days-table-wrap { margin-top: 14px; border: 1px solid #efe3cf; border-radius: 14px; background: #fffdf9; padding-bottom: 12px; }
-.days-table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.days-table { width: 100%; min-width: 0; border-collapse: collapse; font-size: .8rem; }
 .days-table caption { padding: 11px 14px 6px; }
 .days-table th, .days-table td { text-align: center; }
 .days-table thead th { background: #f6ecdb; }
