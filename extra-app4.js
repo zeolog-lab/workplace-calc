@@ -642,7 +642,7 @@
     var penSaving = res.accounts.pension.saving;
     if (res.account === 'general') {
       if (isaSaving > 0) {
-        g.push({ cls: 'guide-info', title: 'ISA로 굴리면 일반과세보다 ' + won(isaSaving) + ' 더 받습니다', text: 'ISA는 수익 200만원까지 비과세, 초과분만 9.9%로 떼 어 세후 ' + won(Math.round(res.isaNet)) + '이 됩니다. 연금계좌(과세이연)로 굴리면 세후 ' + won(Math.round(res.pensionNet)) + '입니다.' });
+        g.push({ cls: 'guide-info', title: 'ISA로 굴리면 일반과세보다 ' + won(isaSaving) + ' 더 받습니다', text: 'ISA는 수익 200만원까지 비과세, 초과분만 9.9%를 떼고 세후 ' + won(Math.round(res.isaNet)) + '이 됩니다. 연금계좌(과세이연)로 굴리면 세후 ' + won(Math.round(res.pensionNet)) + '입니다.' });
       } else {
         g.push({ cls: 'guide-info', title: '이 조건에서는 절세계좌와 일반과세 차이가 거의 없습니다', text: 'ISA 비과세 한도(200만원) 안이라면 ISA가 유리하고, 수익이 커질수록 절세계좌 효과가 커집니다.' });
       }
@@ -652,7 +652,7 @@
       g.push({ cls: 'guide-info', title: '연금계좌 세후 ' + won(Math.round(res.pensionNet)) + ' — 일반과세보다 ' + won(Math.max(0, penSaving)) + ' 절약', text: '운용 중 세금을 미뤄 복리로 키우고 연금으로 받을 때 운용수익에 연금소득세 5.5%(70세 미만)를 냅니다. 세액공제 받은 납입액은 원금도 과세 대상입니다.' });
     }
     if (res.inflation > 0) {
-      g.push({ cls: 'guide-info', title: '물가 ' + pct(res.inflation, 1) + '를 빼면 오늘 돈 가치로는 ' + won(Math.round(res.realValue)), text: '세후 ' + won(Math.round(res.netFinal)) + '원에서 물가 상승분 ' + won(Math.round(res.inflationLoss)) + '을(를) 빼면 오늘 기준 구매력은 약 ' + won(Math.round(res.realValue)) + '입니다.' });
+      g.push({ cls: 'guide-info', title: '물가 ' + pct(res.inflation, 1) + '를 빼면 오늘 돈 가치로는 ' + won(Math.round(res.realValue)), text: '세후 ' + won(Math.round(res.netFinal)) + '에서 물가 상승분 ' + won(Math.round(res.inflationLoss)) + '을 빼면 오늘 기준 구매력은 약 ' + won(Math.round(res.realValue)) + '입니다.' });
     } else {
       g.push({ cls: 'guide-info', title: '물가상승률 0% — 오늘 돈 가치와 같은 ' + won(Math.round(res.netFinal)), text: '물가상승률을 2.5% 등으로 넣으면 세후 금액이 오늘 돈 가치로 얼마인지 함께 보여 줍니다.' });
     }
@@ -873,7 +873,7 @@
       row('총 이자', function (m) { return '<b>' + won(m.totalInterest) + '</b>'; }) +
       row('총 상환액', function (m) { return won(m.totalPayment); }) +
       row('총 이자 차이 (가장 비싼 방식 대비)', function (m) { return m.interestDiffFromMax > 0 ? '−' + won(m.interestDiffFromMax) : '기준'; }, 'row-diff');
-    return '<div class="table-scroll"><table class="cmp-table"><caption>3가지 상환 방식 한눈에 비교</caption><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>';
+    return '<div class="table-scroll"><table class="cmp-table"><caption>월 납부액·총 이자 비교 (단위: 원)</caption><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>';
   }
 
   function renderLoanSchedule(res) {

@@ -2246,7 +2246,7 @@ body.easy-read .scenario-btn { font-size: .98rem; min-height: 46px; }
 .svg-chart-compound .svg-bar-principal { fill: #0f766e; }
 .svg-chart-compound .svg-bar-gain { fill: #f2b53b; }
 .svg-chart-compound .svg-line-simple { fill: none; stroke: #475569; stroke-width: 2.2; stroke-dasharray: 6 5; stroke-linecap: round; stroke-linejoin: round; }
-.svg-chart-loan .svg-line { fill: none; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.svg-chart .svg-line { fill: none; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
 .svg-line-annuity { stroke: #2563eb; }
 .svg-line-equal { stroke: #ea8a0b; }
 .svg-line-bullet { stroke: #64748b; stroke-dasharray: 6 5; }
@@ -2285,6 +2285,7 @@ body.easy-read .scenario-btn { font-size: .98rem; min-height: 46px; }
 .kpi-k { font-size: .76rem; font-weight: 800; color: var(--muted); display: flex; flex-direction: column; gap: 1px; }
 .kpi-k small { font-size: .68rem; font-weight: 600; color: var(--muted-light); }
 .kpi-v { font-size: 1.02rem; font-weight: 800; color: var(--navy); letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.3; overflow-wrap: anywhere; }
+.kpi-grid--3 .kpi-v { font-size: .88rem; letter-spacing: -.03em; }
 .kpi-sub { font-size: .72rem; color: var(--muted); line-height: 1.45; }
 .kpi-badge { align-self: flex-start; margin-top: 3px; font-size: .68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft, #eef4ff); color: var(--accent, #0f766e); }
 .kpi-card.is-picked .kpi-badge { background: var(--accent, #0f766e); color: #fff; }
@@ -2303,19 +2304,20 @@ body.easy-read .scenario-btn { font-size: .98rem; min-height: 46px; }
 
 /* ---------- 비교·스케줄 표 ---------- */
 .compare-block .table-scroll { padding: 0; margin-top: 8px; }
-.cmp-table, .sched-table { width: 100%; border-collapse: collapse; font-size: .8rem; min-width: 520px; }
-.cmp-table caption, .sched-table caption { text-align: left; font-weight: 800; color: var(--navy); padding-bottom: 8px; font-size: .86rem; }
-.cmp-table th, .cmp-table td, .sched-table th, .sched-table td { border: 1px solid #e2e9f4; padding: 8px 9px; text-align: right; vertical-align: middle; font-variant-numeric: tabular-nums; }
+.cmp-table, .sched-table { width: 100%; border-collapse: collapse; font-size: .74rem; min-width: 430px; }
+.cmp-table caption, .sched-table caption { text-align: left; font-weight: 800; color: var(--navy); padding-bottom: 8px; font-size: .84rem; }
+.cmp-table th, .cmp-table td, .sched-table th, .sched-table td { border: 1px solid #e2e9f4; padding: 7px 6px; text-align: right; vertical-align: middle; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cmp-table tbody th { white-space: normal; line-height: 1.35; }
 .cmp-table thead th:first-child, .cmp-table tbody th, .sched-table thead th:first-child, .sched-table td:first-child { text-align: left; }
 .cmp-table thead th { background: #f1f6fd; color: #334155; font-weight: 800; white-space: nowrap; }
 .cmp-table thead th.is-picked { background: var(--accent, #1d4ed8); color: #fff; }
 .cmp-table td.is-picked { background: var(--accent-soft, #eaf1ff); font-weight: 800; }
-.cmp-table tbody th { background: #fafcff; font-weight: 700; color: #475569; white-space: nowrap; }
+.cmp-table tbody th { background: #fafcff; font-weight: 700; color: #475569; }
 .cmp-table tr.row-diff td { color: #0f766e; font-weight: 800; }
 .pick-tag { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: rgba(255, 255, 255, .22); font-size: .62rem; font-weight: 800; }
 .sched-table thead th { background: #f1f6fd; color: #334155; font-weight: 800; white-space: nowrap; }
 .sched-table tbody tr:nth-child(even) td { background: #fafcff; }
-.sched-table td:first-child { font-weight: 700; color: #475569; }
+.sched-table td:first-child { font-weight: 700; color: #475569; text-align: left; }
 
 /* ---------- 월 실수령 대비 상환 비중 ---------- */
 .income-kpi { margin-top: 4px; }
@@ -2351,6 +2353,7 @@ body.easy-read .scenario-btn { font-size: .98rem; min-height: 46px; }
   .tool-map-grid { grid-template-columns: 1fr; }
   .quick-nav .map-item { min-height: 46px; }
   .kpi-grid--3, .kpi-grid--2 { grid-template-columns: 1fr; }
+  .kpi-grid--3 .kpi-v { font-size: 1.05rem; letter-spacing: -.02em; }
   .ratio-list { grid-template-columns: 1fr; }
   .donut-grid { grid-template-columns: 1fr; }
   .donut-grid .donut-svg { max-width: 190px; margin: 0 auto; }
