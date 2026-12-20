@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주휴·연장수당 계산기 | 2026년 최저시급 10,320원 주휴수당·야간·휴일 가산수당</title>
+  <meta name="description" content="2026년 최저시급 10,320원 기준으로 주휴수당, 연장근로수당(50%), 야간근로(50%), 휴일근로(8시간 이내 50%·초과 100%)를 한 번에 계산합니다. 주 15시간 이상·소정근로일 개근 등 주휴수당 조건과 5인 이상·미만 사업장 차이도 바로 확인하세요.">
+  <meta name="keywords" content="주휴수당 계산기, 연장수당 계산기, 야간수당, 휴일수당, 2026 최저임금, 10320원, 주휴수당 조건, 주 15시간, 시급 계산">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="VxrMy5hj2V1zw4_nA4YJ_HDNy-zOKI1tfYjXFeYPNVY" />
+  <meta name="naver-site-verification" content="de4b0902375b68c1137bc6b010c8275ec1c0f72b" />
+  <meta name="google-adsense-account" content="ca-pub-3348563419974336">
+  <meta name="theme-color" content="#0a1b3f">
+  <link rel="canonical" href="https://workplace-calc.pages.dev/overtime-pay">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="직장인·투자자 실무 계산기">
+  <meta property="og:title" content="주휴·연장수당 계산기 | 2026년 최저시급 기준">
+  <meta property="og:description" content="시급과 1주 근로시간을 넣으면 주휴수당과 연장·야간·휴일 가산수당을 바로 계산합니다.">
+  <meta property="og:url" content="https://workplace-calc.pages.dev/overtime-pay">
+  <meta property="og:image" content="https://workplace-calc.pages.dev/assets/guide-overtime.png">
+  <meta property="og:image:width" content="640">
+  <meta property="og:image:height" content="400">
+  <meta property="og:image:alt" content="알람시계, 달력, 동전, 사원증과 종이비행기를 찍은 점토 풍 3D 일러스트">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="주휴·연장수당 계산기 (2026년 최저시급 10,320원)">
+  <meta name="twitter:description" content="주휴수당과 연장·야간·휴일 가산수당을 시급·근로시간으로 계산합니다.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2a4a'/%3E%3Cpath d='M18 42V26h8v16zm10 0V18h8v24zm10 0V30h8v12z' fill='%2360a5fa'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "주휴·연장수당 계산기 (2026년 기준)",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "2026년 최저시급 10,320원과 근로기준법 제55조·제56조 기준으로 주휴수당, 연장·야간·휴일 가산수당을 계산합니다."
+  }
+  </script>
+</head>
+<body class="theme-overtime easy-read" data-tool="overtime-pay">
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="직장인·투자자 실무 계산기 홈">
+        <span class="brand-mark" aria-hidden="true">₩</span>
+        <span class="brand-text">
+          <strong>직장인·투자자 실무 계산기</strong>
+          <span>2026년 공식 기준 · 무료</span>
+        </span>
+      </a>
+      <nav class="quick-nav" data-ia="quick-nav" aria-label="계산기 메뉴"></nav>
+    </div>
+    <div class="qnav-scroll" data-ia="mobile-chips" aria-label="계산기 바로가기"></div>
+  </header>
+
+  <div class="container">
+    <div class="ad-slot ad-top" data-ad-slot="top" aria-hidden="true" hidden>
+      <span>광고 영역</span>
+    </div>
+  </div>
+
+  <main id="main" class="container">
+
+    <section class="page-head page-head--overtime">
+      <div class="page-head-copy">
+        <p class="page-kicker">2026년 최저임금 10,320원 · 근로기준법 제55조·제56조</p>
+        <h1>주휴·연장수당 계산기</h1>
+        <p class="page-lead">
+          시급(또는 월 통상임금)과 한 주 근로시간을 넣으면 <strong>주휴수당</strong>과
+          <strong>연장·야간·휴일 가산수당</strong>을 한 번에 계산합니다. 아르바이트·시급제부터 월급제까지 쓸 수 있고,
+          5명 이상·5명 미만 사업장을 골라 가산수당이 붙는지도 바로 확인할 수 있습니다.
+        </p>
+        <ul class="page-points">
+          <li>주휴수당은 <strong>1주 소정근로 15시간 이상</strong>이고 <strong>약속한 날 모두 출근</strong>하면 받습니다(5인 미만 사업장도 지급).</li>
+          <li>연장·야간근로는 50% 이상, 휴일근로는 8시간 이내 50%·8시간 초과 100%를 더 줍니다(5인 이상 사업장).</li>
+          <li>시급이 2026년 최저임금 10,320원보다 낮으면 바로 경고해 드립니다.</li>
+        </ul>
+        <p class="page-sample"><span>예시</span>시급 10,320원 · 주 40시간 · 연장 6시간 → <strong>주 588,240원</strong> (월 약 2,555,903원)</p>
+      </div>
+      <figure class="page-figure">
+        <img src="assets/guide-overtime.png" alt="알람시계, 달력, 동전, 사원증과 종이비행기를 찍은 점토 풍 3D 일러스트" width="640" height="400" fetchpriority="high" decoding="async">
+      </figure>
+    </section>
+
+    <div class="rate-band rate-band--overtime" role="group" aria-label="2026년 주휴·가산수당 핵심 기준">
+      <div class="rate-band-item">
+        <span class="rb-name">2026년 최저시급</span>
+        <strong>10,320원</strong>
+        <small>월 환산 2,156,880원 (209시간)</small>
+      </div>
+      <div class="rate-band-item">
+        <span class="rb-name">주휴수당 요건</span>
+        <strong>주 15시간 이상</strong>
+        <small>약속한 날 모두 출근(개근)</small>
+      </div>
+      <div class="rate-band-item">
+        <span class="rb-name">연장·야간 가산</span>
+        <strong>50%</strong>
+        <small>연장·야간이 겹치면 200%</small>
+      </div>
+      <div class="rate-band-item">
+        <span class="rb-name">휴일 가산</span>
+        <strong>50% / 100%</strong>
+        <small>8시간 이내 / 8시간 초과(연장 포함 250%)</small>
+      </div>
+    </div>
+
+    <section id="ot-app" class="calc-grid grid-overtime" aria-label="주휴·연장수당 계산">
+      <div class="card input-card">
+        <h2 class="card-title">시급·근로시간 입력</h2>
+        <p class="card-sub">시급과 한 주 근로시간만 넣어도 바로 계산됩니다. 시간은 <strong>휴게시간을 뺀 실제 일한 시간</strong>으로 적어 주세요.</p>
+
+        <div class="field">
+          <label for="ot-mode">어떻게 입력할까요?</label>
+          <select id="ot-mode">
+            <option value="hourly" selected>시급으로 입력 (아르바이트·시급제)</option>
+            <option value="monthly">월 통상임금으로 입력 (월급제)</option>
+          </select>
+        </div>
+
+        <div class="field" id="ot-hourly-field">
+          <label for="ot-hourly">시급</label>
+          <div class="input-unit">
+            <input id="ot-hourly" type="number" inputmode="numeric" min="0" step="10" value="10320">
+            <span class="unit">원</span>
+          </div>
+          <p class="hint">2026년 최저임금은 시간급 <strong>10,320원</strong>입니다. 이보다 낮으면 경고가 표시됩니다.</p>
+          <div class="preset-row" role="group" aria-label="시급 빠른 선택">
+            <span class="preset-row-label">빠른 선택</span>
+            <button type="button" class="preset-chip" data-preset-target="ot-hourly" data-preset-value="10320" aria-pressed="false">10,320원 (최저시급)</button>
+            <button type="button" class="preset-chip" data-preset-target="ot-hourly" data-preset-value="12000" aria-pressed="false">12,000원</button>
+            <button type="button" class="preset-chip" data-preset-target="ot-hourly" data-preset-value="15000" aria-pressed="false">15,000원</button>
+            <button type="button" class="preset-chip" data-preset-target="ot-hourly" data-preset-value="20000" aria-pressed="false">20,000원</button>
+          </div>
+        </div>
+
+        <div class="field" id="ot-monthly-field" hidden>
+          <label for="ot-monthly">월 통상임금 <small>(수당 계산 기준 월급)</small></label>
+          <div class="input-unit">
+            <input id="ot-monthly" type="number" inputmode="decimal" min="0" step="10" value="350">
+            <span class="unit">만원</span>
+          </div>
+          <p class="hint">기본급 + 매월 고정 수당. <strong>월 통상임금 ÷ 209시간 = 통상시급</strong>으로 바꿔 계산합니다.</p>
+          <div class="preset-row" role="group" aria-label="월 통상임금 빠른 선택">
+            <span class="preset-row-label">빠른 선택</span>
+            <button type="button" class="preset-chip" data-preset-target="ot-monthly" data-preset-value="250" aria-pressed="false">250만</button>
+            <button type="button" class="preset-chip" data-preset-target="ot-monthly" data-preset-value="300" aria-pressed="false">300만</button>
+            <button type="button" class="preset-chip" data-preset-target="ot-monthly" data-preset-value="350" aria-pressed="false">350만</button>
+            <button type="button" class="preset-chip" data-preset-target="ot-monthly" data-preset-value="400" aria-pressed="false">400만</button>
+            <button type="button" class="preset-chip" data-preset-target="ot-monthly" data-preset-value="500" aria-pressed="false">500만</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ot-weekly-hours">1주 소정근로시간 <small>(일하기로 약속한 시간, 휴게시간 제외)</small></label>
+          <div class="input-unit">
+            <input id="ot-weekly-hours" type="number" inputmode="decimal" min="0" max="168" step="1" value="40">
+            <span class="unit">시간</span>
+          </div>
+          <p class="hint">주 5일·하루 8시간이면 40시간입니다. <strong>15시간 이상</strong>이어야 주휴수당이 나오고, 주휴시간은 (1주 소정근로시간 ÷ 40) × 8시간(최대 8시간)입니다.</p>
+          <div class="preset-row" role="group" aria-label="1주 소정근로시간 빠른 선택">
+            <span class="preset-row-label">빠른 선택</span>
+            <button type="button" class="preset-chip" data-preset-target="ot-weekly-hours" data-preset-value="15" aria-pressed="false">15시간</button>
+            <button type="button" class="preset-chip" data-preset-target="ot-weekly-hours" data-preset-value="20" aria-pressed="false">20시간</button>
+            <button type="button" class="preset-chip" data-preset-target="ot-weekly-hours" data-preset-value="30" aria-pressed="false">30시간</button>
+            <button type="button" class="preset-chip" data-preset-target="ot-weekly-hours" data-preset-value="40" aria-pressed="false">40시간</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ot-size">사업장 근로자 수</label>
+            <select id="ot-size">
+              <option value="over5" selected>5명 이상 (가산수당 있음)</option>
+              <option value="under5">5명 미만 (가산수당 없음)</option>
+            </select>
+            <p class="hint">상시 5명 이상이면 연장·야간·휴일 가산수당과 주 12시간 연장 한도가 적용됩니다.</p>
+          </div>
+          <div class="field">
+            <label>이번 주 출근</label>
+            <label class="chk-line" for="ot-attend" style="margin-top:4px">
+              <input id="ot-attend" type="checkbox" checked>
+              <span>약속한 날 모두 출근했어요 <small>개근해야 주휴수당이 나옵니다</small></span>
+            </label>
+            <p class="hint">지각·조퇴·휴가는 결근으로 보지 않습니다.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ot-overtime">연장근로시간 <small>(1주 · 휴일 제외)</small></label>
+          <div class="input-unit">
+            <input id="ot-overtime" type="number" inputmode="decimal" min="0" step="1" value="6">
+            <span class="unit">시간</span>
+          </div>
+          <p class="hint"><strong>하루 8시간</strong> 또는 <strong>1주 40시간</strong>을 넘어 일한 시간입니다. 밤 10시 이후 연장도 여기에 적고, 아래 야간근로에도 같이 적어 주세요.</p>
+          <div class="preset-row" role="group" aria-label="연장근로시간 빠른 선택">
+            <span class="preset-row-label">빠른 선택</span>
+            <button type="button" class="preset-chip" data-preset-target="ot-overtime" data-preset-value="0" aria-pressed="false">0시간</button>
+            <button type="button" class="preset-chip" data-preset-target="ot-overtime" data-preset-value="4" aria-pressed="false">4시간</button>
+            <button type="button" class="preset-chip" data-preset-target="ot-overtime" data-preset-value="8" aria-pressed="false">8시간</button>
+            <button type="button" class="preset-chip" data-preset-target="ot-overtime" data-preset-value="12" aria-pressed="false">12시간</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ot-night">야간근로시간 <small>(1주 · 밤 10시~아침 6시)</small></label>
+            <div class="input-unit">
+              <input id="ot-night" type="number" inputmode="decimal" min="0" step="1" value="0">
+              <span class="unit">시간</span>
+            </div>
+            <div class="preset-row" role="group" aria-label="야간근로시간 빠른 선택">
+              <span class="preset-row-label">빠른 선택</span>
+              <button type="button" class="preset-chip" data-preset-target="ot-night" data-preset-value="0" aria-pressed="false">0시간</button>
+              <button type="button" class="preset-chip" data-preset-target="ot-night" data-preset-value="2" aria-pressed="false">2시간</button>
+              <button type="button" class="preset-chip" data-preset-target="ot-night" data-preset-value="4" aria-pressed="false">4시간</button>
+              <button type="button" class="preset-chip" data-preset-target="ot-night" data-preset-value="8" aria-pressed="false">8시간</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="ot-holiday">휴일근로시간 <small>(1주 · 쉬는 날 일한 시간)</small></label>
+            <div class="input-unit">
+              <input id="ot-holiday" type="number" inputmode="decimal" min="0" step="1" value="0">
+              <span class="unit">시간</span>
+            </div>
+            <div class="preset-row" role="group" aria-label="휴일근로시간 빠른 선택">
+              <span class="preset-row-label">빠른 선택</span>
+              <button type="button" class="preset-chip" data-preset-target="ot-holiday" data-preset-value="0" aria-pressed="false">0시간</button>
+              <button type="button" class="preset-chip" data-preset-target="ot-holiday" data-preset-value="4" aria-pressed="false">4시간</button>
+              <button type="button" class="preset-chip" data-preset-target="ot-holiday" data-preset-value="8" aria-pressed="false">8시간</button>
+              <button type="button" class="preset-chip" data-preset-target="ot-holiday" data-preset-value="12" aria-pressed="false">12시간</button>
+            </div>
+          </div>
+        </div>
+        <p class="hint">야간근로는 연장·휴일근로와 겹쳐도 양쪽에 모두 적습니다. 예를 들어 밤 10시~12시에 연장근로 2시간을 했다면 <strong>연장 2시간 + 야간 2시간</strong>으로 적으면 기본 100% + 연장 50% + 야간 50% = 200%가 계산됩니다.</p>
+
+        <div class="card-foot">
+          <button type="button" class="btn-reset" data-reset="overtime">기본값으로</button>
+          <p class="mini-note">2026년 최저임금 10,320원 · 주휴수당은 5인 미만 사업장에도 적용됩니다.</p>
+        </div>
+      </div>
+
+      <div class="card result-card" aria-live="polite">
+        <h2 class="card-title">이번 주 예상 급여</h2>
+        <div class="result-hero hero-overtime">
+          <p class="result-label">이번 주 예상 급여 <span>(세전 · 주휴·가산수당 포함)</span></p>
+          <p class="result-big" id="ot-total">588,240원</p>
+          <p class="result-sub" id="ot-total-sub">시급 10,320원 기준 · 주 46시간 근무 · 월 약 2,555,903원 (월 환산 4.345주)</p>
+          <span class="viz-badge" id="ot-badge" style="display:inline-block;margin-top:8px">5인 이상 사업장</span>
+        </div>
+
+        <div class="snapshot" id="ot-snapshot"></div>
+
+        <div class="viz-card" id="ot-viz">
+          <div class="viz-head">
+            <span class="viz-title">주간 급여 구성</span>
+            <span class="viz-badge">주휴·가산수당 포함</span>
+          </div>
+          <div class="viz-block">
+            <div class="viz-stack" role="img" aria-label="주간 급여에서 소정근로 급여, 주휴수당, 연장근로수당, 야간가산, 휴일근로수당이 차지하는 비율">
+              <span class="stack-seg seg-base" id="ot-seg-base" style="width:70.2%"></span>
+              <span class="stack-seg seg-weekholiday" id="ot-seg-weekholiday" style="width:14.0%"></span>
+              <span class="stack-seg seg-overtime" id="ot-seg-overtime" style="width:15.8%"></span>
+              <span class="stack-seg seg-night" id="ot-seg-night" style="width:0%"></span>
+              <span class="stack-seg seg-holidaywork" id="ot-seg-holidaywork" style="width:0%"></span>
+            </div>
+            <ul class="viz-legend" id="ot-legend"></ul>
+          </div>
+          <div class="viz-block">
+            <div class="viz-row-head"><span>일한 시간에 따른 배율 (시급 대비)</span><b>시급 10,320원 기준</b></div>
+            <div class="mini-bars" id="ot-rate-rows"></div>
+            <p class="viz-note">흐리게 보이는 배율은 지금 입력한 근로시간에 해당하지 않는 경우입니다.</p>
+          </div>
+        </div>
+
+        <dl class="kv-list" id="ot-breakdown"></dl>
+
+        <div class="callout" id="ot-note"></div>
+        <div class="callout is-warn" id="ot-warning" hidden></div>
+
+        <div class="flow-next">
+          <strong>다음 단계</strong>
+          <p>월급으로 받을 때 실제 통장에 들어오는 돈은 <a href="salary">연봉 실수령액 계산기</a>, 퇴사 달 급여 정산은 <a href="mid-resignation">중도퇴사 급여 계산기</a>, 남은 연차와 퇴직금은 <a href="./#work">연차수당·퇴직금 계산기</a>에서 이어서 확인하세요.</p>
+        </div>
+
+        <details class="basis">
+          <summary>계산 기준 · 출처 보기 (2026년)</summary>
+          <ul>
+            <li><strong>2026년 최저임금</strong> — 시간급 10,320원, 월 환산 2,156,880원(주 40시간·월 209시간 기준). 고용노동부 고시 제2025-47호. 2026.1.1.~12.31. 적용.</li>
+            <li><strong>주휴수당</strong> — 사용자는 1주에 평균 1회 이상 유급휴일을 주어야 하고(근로기준법 제55조 제1항), 1주 동안의 소정근로일을 개근한 근로자에게 주휴일을 주어야 합니다(같은 법 시행령 제30조 제1항). 4주 평균 1주 소정근로시간이 15시간 미만이면 주휴일을 주지 않아도 됩니다(근로기준법 제18조 제3항). 상시 4명 이하 사업장에도 적용됩니다(시행령 별표 1).</li>
+            <li><strong>주휴수당 계산</strong> — 1주 주휴수당 = (1주 소정근로시간 ÷ 40시간) × 8시간 × 시급. 40시간을 넘겨도 주휴시간은 최대 8시간입니다(고용노동부 행정해석). 월 환산은 4.345주, 연 환산은 52.14주를 곱했습니다.</li>
+            <li><strong>소정근로시간</strong> — 연장·야간·휴일근로를 뺀, 근로계약으로 정한 시간입니다. 휴게시간은 근로시간에 넣지 않습니다(근로기준법 제50조·제54조).</li>
+            <li><strong>연장근로 가산</strong> — 연장근로에 통상임금의 100분의 50 이상 가산(근로기준법 제56조 제1항). 연장근로는 1일 8시간 또는 1주 40시간을 넘은 시간이고, 5인 이상 사업장은 근로자와 합의해도 1주 12시간을 넘길 수 없습니다(제50조·제53조). 12시간 한도는 1주 40시간을 넘은 시간을 기준으로 셉니다(대법원 2023.12.7. 선고 2020도15393).</li>
+            <li><strong>야간근로 가산</strong> — 밤 10시부터 다음 날 아침 6시 사이의 근로에 통상임금의 100분의 50 이상 가산(제56조 제3항). 연장·휴일근로와 겹치면 각 가산을 더합니다(예: 야간 연장 = 100% + 50% + 50% = 200%).</li>
+            <li><strong>휴일근로 가산</strong> — 8시간 이내는 통상임금의 100분의 50, 8시간을 초과한 휴일근로는 100분의 100 가산(제56조 제2항). 8시간 초과분은 연장근로 가산 50%도 더해 통상 250%가 됩니다(고용노동부 1350 상담).</li>
+            <li><strong>5명 미만 사업장</strong> — 상시 4명 이하 사업장에는 근로기준법 제50조·제53조·제56조가 적용되지 않아 연장·야간·휴일 가산수당과 주 12시간 한도가 법으로는 없습니다(근로기준법 제11조, 시행령 별표 1). 근로계약에 가산 약정이 있으면 그 약정을 따릅니다. 주휴수당(제55조 제1항)은 적용됩니다.</li>
+            <li><strong>계산 가정</strong> — 소정근로시간 15시간 미만 여부는 원래 4주 평균으로 판단하지만 이 계산기는 입력한 1주 소정근로시간으로 판단했습니다. 통상임금에는 연장·야간·휴일근로수당, 성과급·인센티브를 넣지 않습니다. 각 수당은 원 단위로 반올림했고, 세금·4대보험 공제 전 금액(세전)입니다.</li>
+            <li>실제 지급액은 회사의 취업규칙·단체협약·근로계약, 상시 근로자 수 산정 결과(직전 1개월 연인원 ÷ 가동일수), 실제 근로시간 기록에 따라 달라질 수 있습니다.</li>
+          </ul>
+          <p class="src">출처: <a href="https://www.law.go.kr/법령/근로기준법/제56조" target="_blank" rel="noopener">국가법령정보센터 근로기준법 제53조·제55조·제56조</a>, <a href="https://www.law.go.kr/법령/근로기준법시행령/제30조" target="_blank" rel="noopener">근로기준법 시행령 제30조(주휴일)</a>, <a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20250800121" target="_blank" rel="noopener">고용노동부 「2026년 적용 최저임금 고시」(고용노동부고시 제2025-47호)</a>, <a href="https://1350.moel.go.kr/rtmview.do?id=1000317798" target="_blank" rel="noopener">고용노동부 1350 상담 (가산수당)</a>, <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202405141230547550474" target="_blank" rel="noopener">고용노동부 빠른상담 (주휴수당 계산)</a></p>
+        </details>
+
+        <p class="disclaimer-inline">※ 본 계산 결과는 2026년 최저임금과 근로기준법을 바탕으로 한 <strong>참고용 추정치</strong>입니다. 실제 임금은 근로계약·취업규칙·단체협약과 실제 근로시간에 따라 달라질 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="related" data-ia="related" aria-label="이어서 보면 좋은 계산기"></section>
+
+    <div class="ad-slot ad-bottom" data-ad-slot="bottom" aria-hidden="true" hidden>
+      <span>광고 영역</span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">직장인·투자자 실무 계산기</p>
+          <p class="footer-desc">연봉 실수령액 · 건강보험료 · 주휴·연장수당 · 중도퇴사 급여 · 연금 세액공제 · 연말정산 환급금 · 배당소득세 · 연차수당·퇴직금 · 육아휴직급여 · 실업급여를 2026년 공개 기준으로 계산하는 무료 도구입니다.</p>
+        </div>
+        <ul class="footer-meta">
+          <li><strong>기준일</strong> 2026년 12월 20일 최종 확인</li>
+          <li><strong>적용 기준</strong> 2026년 최저임금(고용노동부고시 제2025-47호), 근로기준법 제55조·제56조, 근로기준법 시행령 제30조</li>
+        </ul>
+      </div>
+
+      <div class="footer-disclaimer">
+        <h2>면책 및 이용 안내</h2>
+        <p>
+          이 사이트의 모든 계산 결과는 입력값과 공개된 2026년 요율·세법·간이세액표를 바탕으로 한 <strong>참고용 추정치</strong>입니다.
+          실제 급여명세서, 원천징수세액, 연말정산 환급·납부액, 연차수당·퇴직금 정산액은 회사의 규정·취업규칙·단체협약, 개인별 공제·감면 사항,
+          근무 형태와 관할 기관(국세청·국민건강보험공단·국민연금공단·고용노동부)의 판단에 따라 달라질 수 있습니다.
+          세법과 요율은 개정될 수 있으므로, 계약·신고·정산 등 중요한 의사결정 전에는 반드시 공식 기관의 자료와 원문을 확인하시기 바랍니다.
+          이 사이트는 정부 기관 또는 공공기관과 무관하며, 계산 결과의 이용으로 발생한 손해에 대해 책임지지 않습니다.
+        </p>
+        <p class="footer-privacy">입력한 금액·날짜는 브라우저에서만 계산되며 서버로 전송되거나 저장되지 않습니다. · <a href="privacy">개인정보처리방침</a></p>
+      </div>
+
+      <div class="footer-sources">
+        <h2>공식 참고 자료</h2>
+        <ul>
+          <li><a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20250800121" target="_blank" rel="noopener">고용노동부 — 2026년 적용 최저임금 고시 (10,320원)</a></li>
+          <li><a href="https://www.law.go.kr/법령/근로기준법/제56조" target="_blank" rel="noopener">국가법령정보센터 — 근로기준법 제56조 (연장·야간 및 휴일 근로)</a></li>
+          <li><a href="https://www.law.go.kr/법령/근로기준법/제55조" target="_blank" rel="noopener">국가법령정보센터 — 근로기준법 제55조 (휴일)</a></li>
+          <li><a href="https://www.law.go.kr/법령/근로기준법시행령/제30조" target="_blank" rel="noopener">국가법령정보센터 — 근로기준법 시행령 제30조 (주휴일)</a></li>
+          <li><a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202405141230547550474" target="_blank" rel="noopener">고용노동부 — 주휴수당 계산 방법 안내</a></li>
+        </ul>
+      </div>
+
+      <p class="footer-copy">© 2026 직장인·투자자 실무 계산기. 무료 공개 도구.</p>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" data-ia="bottom-nav" aria-label="빠른 계산기 이동"></nav>
+
+  <script src="rates-2026.js"></script>
+  <script src="tools-index.js"></script>
+  <script src="extra-app2.js"></script>
+</body>
+</html>

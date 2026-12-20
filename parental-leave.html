@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>육아휴직급여 계산기 | 2026년 월별 상한 250·200·160만원·부모함께육아휴직제(6+6)</title>
+  <meta name="description" content="2026년 기준 육아휴직급여를 월별로 계산합니다. 1~3개월 통상임금 100%(상한 250만원), 4~6개월 100%(200만원), 7개월부터 80%(160만원). 부모가 둘 다 쓰면 부모함께육아휴직제로 첫 6개월 상한이 최대 450만원까지 오르고, 사후지급금은 없어졌습니다.">
+  <meta name="keywords" content="육아휴직급여 계산기, 2026 육아휴직급여, 부모함께육아휴직제, 6+6 부모육아휴직제, 육아휴직 급여 상한, 사후지급금 폐지, 한부모 육아휴직, 육아휴직 250만원">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="VxrMy5hj2V1zw4_nA4YJ_HDNy-zOKI1tfYjXFeYPNVY" />
+  <meta name="naver-site-verification" content="de4b0902375b68c1137bc6b010c8275ec1c0f72b" />
+  <meta name="google-adsense-account" content="ca-pub-3348563419974336">
+  <meta name="theme-color" content="#0a1b3f">
+  <link rel="canonical" href="https://workplace-calc.pages.dev/parental-leave">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="직장인·투자자 실무 계산기">
+  <meta property="og:title" content="육아휴직급여 계산기 | 2026년 기준 월별 급여">
+  <meta property="og:description" content="월 통상임금과 휴직 기간을 넣으면 2026년 육아휴직급여와 부모함께육아휴직제 적용 금액을 월별로 계산합니다.">
+  <meta property="og:url" content="https://workplace-calc.pages.dev/parental-leave">
+  <meta property="og:image" content="https://workplace-calc.pages.dev/assets/guide-parental.png">
+  <meta property="og:image:width" content="640">
+  <meta property="og:image:height" content="400">
+  <meta property="og:image:alt" content="유모차, 젖병, 작은 집, 동전과 새싹을 찍은 점토 풍 3D 일러스트">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="육아휴직급여 계산기 (2026년 기준)">
+  <meta name="twitter:description" content="2026년 육아휴직급여 월별 상한과 부모함께육아휴직제를 계산합니다.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2a4a'/%3E%3Cpath d='M18 42V26h8v16zm10 0V18h8v24zm10 0V30h8v12z' fill='%2360a5fa'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "육아휴직급여 계산기 (2026년 기준)",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "2026년 고용보험법 시행령 제95조·제95조의3 기준으로 육아휴직급여와 부모함께육아휴직제 금액을 월별로 계산합니다."
+  }
+  </script>
+</head>
+<body class="theme-parental easy-read" data-tool="parental-leave">
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="직장인·투자자 실무 계산기 홈">
+        <span class="brand-mark" aria-hidden="true">₩</span>
+        <span class="brand-text">
+          <strong>직장인·투자자 실무 계산기</strong>
+          <span>2026년 공식 기준 · 무료</span>
+        </span>
+      </a>
+      <nav class="quick-nav" data-ia="quick-nav" aria-label="계산기 메뉴"></nav>
+    </div>
+    <div class="qnav-scroll" data-ia="mobile-chips" aria-label="계산기 바로가기"></div>
+  </header>
+
+  <div class="container">
+    <div class="ad-slot ad-top" data-ad-slot="top" aria-hidden="true" hidden>
+      <span>광고 영역</span>
+    </div>
+  </div>
+
+  <main id="main" class="container">
+
+    <section class="page-head page-head--parental">
+      <div class="page-head-copy">
+        <p class="page-kicker">2026년 고용보험법 시행령 제95조·제95조의3 · 2025년 개편 반영</p>
+        <h1>육아휴직급여 계산기</h1>
+        <p class="page-lead">
+          휴직을 시작한 날의 <strong>월 통상임금</strong>과 쓸 개월 수를 넣으면 2026년 기준 육아휴직급여를 월별로 계산합니다.
+          1~3개월은 통상임금 100%(상한 250만원), 4~6개월은 100%(상한 200만원), 7개월부터는 80%(상한 160만원)이고,
+          부모가 둘 다 쓰면 <strong>부모함께육아휴직제(옛 6+6)</strong>로 첫 6개월 상한이 최대 450만원까지 올라갑니다.
+          2025년부터 사후지급금은 없어져 <strong>매월 전액</strong> 받습니다.
+        </p>
+        <ul class="page-points">
+          <li>부모가 각각 1개월 이상 쓰면 첫 6개월 상한이 250 → 250 → 300 → 350 → 400 → 450만원으로 높아집니다.</li>
+          <li>상한은 천장일 뿐이고, 통상임금이 적으면 통상임금까지만 받되 최소 70만원은 받습니다.</li>
+          <li>한부모는 첫 3개월 상한이 300만원으로 더 높습니다.</li>
+        </ul>
+        <p class="page-sample"><span>예시</span>월 통상임금 350만원 · 12개월(혼자) → <strong>2,310만원</strong> / 부모 함께(배우자 6개월) → <strong>2,810만원</strong></p>
+      </div>
+      <figure class="page-figure">
+        <img src="assets/guide-parental.png" alt="유모차, 젖병, 작은 집, 동전과 새싹을 찍은 점토 풍 3D 일러스트" width="640" height="400" fetchpriority="high" decoding="async">
+      </figure>
+    </section>
+
+    <div class="rate-band rate-band--parental" role="group" aria-label="2026년 육아휴직급여 월별 상한">
+      <div class="rate-band-item">
+        <span class="rb-name">1~3개월</span>
+        <strong>250만원</strong>
+        <small>통상임금 100% · 하한 70만원</small>
+      </div>
+      <div class="rate-band-item">
+        <span class="rb-name">4~6개월</span>
+        <strong>200만원</strong>
+        <small>통상임금 100% · 하한 70만원</small>
+      </div>
+      <div class="rate-band-item">
+        <span class="rb-name">7개월 ~ 종료</span>
+        <strong>160만원</strong>
+        <small>통상임금 80% · 하한 70만원</small>
+      </div>
+      <div class="rate-band-item">
+        <span class="rb-name">부모함께육아휴직제</span>
+        <strong>최대 450만원</strong>
+        <small>부모가 각각 6개월 이상 쓸 때 6개월차 상한</small>
+      </div>
+    </div>
+
+    <section id="pl-app" class="calc-grid grid-parental" aria-label="육아휴직급여 계산">
+      <div class="card input-card">
+        <h2 class="card-title">휴직 조건 입력</h2>
+        <p class="card-sub">휴직을 <strong>시작한 날</strong> 기준의 월 통상임금을 넣어 주세요. 모든 금액은 <strong>만원</strong> 단위입니다.</p>
+
+        <div class="field">
+          <label for="pl-wage">월 통상임금 <small>(휴직 시작일 기준 · 기본급 + 매월 고정 수당)</small></label>
+          <div class="input-unit">
+            <input id="pl-wage" type="number" inputmode="decimal" min="0" step="10" value="350">
+            <span class="unit">만원</span>
+          </div>
+          <p class="hint">휴직 중에 월급이 올라도 <strong>시작일 기준</strong>으로 계산합니다. 매달 똑같이 나오는 수당만 넣고, 연장·야간·휴일수당과 성과급은 빼세요.</p>
+          <div class="preset-row" role="group" aria-label="월 통상임금 빠른 선택">
+            <span class="preset-row-label">빠른 선택</span>
+            <button type="button" class="preset-chip" data-preset-target="pl-wage" data-preset-value="200" aria-pressed="false">200만</button>
+            <button type="button" class="preset-chip" data-preset-target="pl-wage" data-preset-value="250" aria-pressed="false">250만</button>
+            <button type="button" class="preset-chip" data-preset-target="pl-wage" data-preset-value="300" aria-pressed="false">300만</button>
+            <button type="button" class="preset-chip" data-preset-target="pl-wage" data-preset-value="350" aria-pressed="false">350만</button>
+            <button type="button" class="preset-chip" data-preset-target="pl-wage" data-preset-value="400" aria-pressed="false">400만</button>
+            <button type="button" class="preset-chip" data-preset-target="pl-wage" data-preset-value="500" aria-pressed="false">500만</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pl-months">내 육아휴직 기간</label>
+          <select id="pl-months">
+            <option value="1">1개월</option>
+            <option value="2">2개월</option>
+            <option value="3">3개월</option>
+            <option value="4">4개월</option>
+            <option value="5">5개월</option>
+            <option value="6">6개월</option>
+            <option value="7">7개월</option>
+            <option value="8">8개월</option>
+            <option value="9">9개월</option>
+            <option value="10">10개월</option>
+            <option value="11">11개월</option>
+            <option value="12" selected>12개월 (1년)</option>
+          </select>
+          <p class="hint">보통 부모 각각 최대 1년(12개월)입니다. 나눠 쓰면 합산한 기간으로 계산합니다.</p>
+          <div class="preset-row" role="group" aria-label="휴직 기간 빠른 선택">
+            <span class="preset-row-label">빠른 선택</span>
+            <button type="button" class="preset-chip" data-preset-target="pl-months" data-preset-value="3" aria-pressed="false">3개월</button>
+            <button type="button" class="preset-chip" data-preset-target="pl-months" data-preset-value="6" aria-pressed="false">6개월</button>
+            <button type="button" class="preset-chip" data-preset-target="pl-months" data-preset-value="12" aria-pressed="false">12개월</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pl-case">누가 어떻게 쓰나요?</label>
+          <select id="pl-case">
+            <option value="normal" selected>혼자 사용 (일반 육아휴직급여)</option>
+            <option value="together">부모가 둘 다 사용 (부모함께육아휴직제)</option>
+            <option value="single">한부모 (한부모 특례)</option>
+          </select>
+          <p class="hint">부모함께육아휴직제는 <strong>같은 자녀</strong>에 대해 부모가 모두 육아휴직을 쓸 때 적용됩니다. 부모가 같이 쉬지 않고 차례로 써도 됩니다.</p>
+          <div class="preset-row" role="group" aria-label="사용 방식 빠른 선택">
+            <span class="preset-row-label">빠른 선택</span>
+            <button type="button" class="preset-chip" data-preset-target="pl-case" data-preset-value="normal" aria-pressed="false">혼자</button>
+            <button type="button" class="preset-chip" data-preset-target="pl-case" data-preset-value="together" aria-pressed="false">부모 함께</button>
+            <button type="button" class="preset-chip" data-preset-target="pl-case" data-preset-value="single" aria-pressed="false">한부모</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pl-spouse-months">배우자 육아휴직 기간 <small>(부모 함께일 때)</small></label>
+          <select id="pl-spouse-months">
+            <option value="0">0개월 (배우자는 안 씀)</option>
+            <option value="1">1개월</option>
+            <option value="2">2개월</option>
+            <option value="3">3개월</option>
+            <option value="4">4개월</option>
+            <option value="5">5개월</option>
+            <option value="6" selected>6개월</option>
+            <option value="7">7개월</option>
+            <option value="8">8개월</option>
+            <option value="9">9개월</option>
+            <option value="10">10개월</option>
+            <option value="11">11개월</option>
+            <option value="12">12개월</option>
+          </select>
+          <p class="hint">두 사람의 휴직 기간 중 <strong>공통으로 쓰는 기간</strong>만큼 첫 6개월 상한이 올라갑니다. 예: 나 12개월·배우자 3개월이면 두 사람 모두 1~3개월차까지만 상향.</p>
+          <div class="preset-row" role="group" aria-label="배우자 휴직 기간 빠른 선택">
+            <span class="preset-row-label">빠른 선택</span>
+            <button type="button" class="preset-chip" data-preset-target="pl-spouse-months" data-preset-value="1" aria-pressed="false">1개월</button>
+            <button type="button" class="preset-chip" data-preset-target="pl-spouse-months" data-preset-value="3" aria-pressed="false">3개월</button>
+            <button type="button" class="preset-chip" data-preset-target="pl-spouse-months" data-preset-value="6" aria-pressed="false">6개월</button>
+            <button type="button" class="preset-chip" data-preset-target="pl-spouse-months" data-preset-value="12" aria-pressed="false">12개월</button>
+          </div>
+        </div>
+
+        <label class="chk-line" for="pl-child-under18">
+          <input id="pl-child-under18" type="checkbox" checked>
+          <span>자녀가 생후 18개월 이내예요 <small>부모함께육아휴직제를 받으려면 휴직을 시작할 때 자녀가 생후 18개월이 되어야 합니다</small></span>
+        </label>
+
+        <label class="chk-line" for="pl-insured">
+          <input id="pl-insured" type="checkbox" checked>
+          <span>휴직 시작 전 고용보험 가입(보수를 받은 날)이 180일 이상이에요 <small>급여를 받기 위한 기본 요건</small></span>
+        </label>
+
+        <div class="card-foot">
+          <button type="button" class="btn-reset" data-reset="parental">기본값으로</button>
+          <p class="mini-note">2026년 고용보험법 시행령 제95조·제95조의3 (2026.9.18. 시행) · 세전 기준</p>
+        </div>
+      </div>
+
+      <div class="card result-card" aria-live="polite">
+        <h2 class="card-title">예상 육아휴직급여</h2>
+        <div class="result-hero hero-parental">
+          <p class="result-label">총 예상 육아휴직급여 <span>(세전 · 사후지급금 없이 매월 전액)</span></p>
+          <p class="result-big" id="pl-total">23,100,000원</p>
+          <p class="result-sub" id="pl-total-sub">월 통상임금 3,500,000원 기준 · 12개월 · 사후지급금 없이 매월 전액 지급 (세전)</p>
+          <span class="viz-badge" id="pl-badge" style="display:inline-block;margin-top:8px">일반 육아휴직급여</span>
+        </div>
+
+        <div class="metric-row">
+          <div class="metric">
+            <span class="metric-k">첫 달 예상 급여</span>
+            <b id="pl-first-month">2,500,000원</b>
+            <em>1~3개월 · 상한 250만원</em>
+          </div>
+          <div class="metric">
+            <span class="metric-k">가장 많은 달</span>
+            <b id="pl-peak-month">2,500,000원</b>
+            <em>월별 최고 지급액</em>
+          </div>
+          <div class="metric">
+            <span class="metric-k">월 평균 급여</span>
+            <b id="pl-avg-month">1,925,000원</b>
+            <em>총액 ÷ 휴직 개월 수</em>
+          </div>
+        </div>
+        <div class="snapshot">
+          <span>일반 기준 대비 <b id="pl-gain">0원</b></span>
+          <span>부부 합산 <b id="pl-couple-total">—</b></span>
+        </div>
+
+        <div class="viz-card" id="pl-viz">
+          <div class="viz-head">
+            <span class="viz-title">월별 예상 급여</span>
+            <span class="viz-badge">막대 높이: 최대 450만원 기준</span>
+          </div>
+          <div class="month-chart" id="pl-chart" role="img" aria-label="육아휴직 월별 예상 급여 막대 그래프"></div>
+          <div class="month-legend">
+            <span><i class="lg-special"></i>부모함께 상향 구간</span>
+            <span><i class="lg-normal"></i>일반 구간</span>
+            <span><i class="lg-cap"></i>상한 적용 (천장)</span>
+          </div>
+          <p class="viz-note" id="pl-chart-note"></p>
+        </div>
+
+        <div class="compare-block" id="pl-compare"></div>
+
+        <div class="days-table-wrap">
+          <table class="days-table">
+            <caption>월별 계산 내역 (상한은 천장, 하한은 70만원)</caption>
+            <thead>
+              <tr><th scope="col">기간</th><th scope="col">지급률</th><th scope="col">월 상한</th><th scope="col">받는 금액</th><th scope="col">비고</th></tr>
+            </thead>
+            <tbody id="pl-table-body"></tbody>
+          </table>
+        </div>
+
+        <dl class="kv-list" id="pl-breakdown"></dl>
+
+        <div class="callout" id="pl-note"></div>
+        <div class="callout is-warn" id="pl-warning" hidden></div>
+
+        <div class="flow-next">
+          <strong>다음 단계</strong>
+          <p>복직 후 남은 연차와 퇴직금은 <a href="./#work">연차수당·퇴직금 계산기</a>, 휴직 후 퇴사한다면 <a href="mid-resignation">중도퇴사 급여 계산기</a>, 퇴사 후에는 <a href="unemployment">실업급여(구직급여) 계산기</a>로 이어서 확인하세요.</p>
+        </div>
+
+        <details class="basis">
+          <summary>계산 기준 · 출처 보기 (2026년)</summary>
+          <ul>
+            <li><strong>일반 육아휴직급여</strong> — ① 1~3개월: 휴직 시작일 기준 월 통상임금 100%(상한 250만원, 하한 70만원) ② 4~6개월: 통상임금 100%(상한 200만원, 하한 70만원) ③ 7개월~종료: 통상임금 80%(상한 160만원, 하한 70만원). 고용보험법 시행령 제95조 제1항(2024.12.24. 개정, 2025.1.1. 시행, 현행 2026.9.18. 시행 대통령령 제36588호).</li>
+            <li><strong>부모함께육아휴직제(옛 6+6 부모육아휴직제)</strong> — 같은 자녀에 대해 자녀 출생 후 18개월이 될 때까지 피보험자인 부모가 모두 육아휴직을 하면(부모 휴직기간이 겹치지 않아도 됨), 부모가 각각 사용한 기간 중 공통 기간의 첫 6개월 상한이 1·2개월 250만원, 3개월 300만원, 4개월 350만원, 5개월 400만원, 6개월 450만원으로 오릅니다(하한은 부모 각각 70만원). 7개월째부터는 통상임금 80%(상한 160만원). 고용보험법 시행령 제95조의3 제1항. 먼저 쓴 부모의 올라간 금액은 두 번째 부모가 급여를 신청할 때 차액을 소급해 받습니다.</li>
+            <li><strong>한부모 특례</strong> — 「한부모가족지원법」 제4조 제1호의 모 또는 부인 피보험자는 1~3개월 상한 300만원, 4~6개월 상한 200만원(통상임금 100%), 7개월~종료는 통상임금 80%(상한 160만원). 고용보험법 시행령 제95조의3 제3항.</li>
+            <li><strong>사후지급금 폐지</strong> — 예전에는 급여의 25%를 복직 후 6개월 이상 근무해야 받았으나, 2025년 1월 1일 이후 육아휴직 기간부터 사후지급금 제도가 폐지되어 매월 전액 지급됩니다(고용보험법 시행령 제95조 제4항·제95조의2 제4항 삭제, 2024.12.24. 개정).</li>
+            <li><strong>받을 수 있는 조건</strong> — 만 8세 이하 또는 초등학교 2학년 이하 자녀를 위해 육아휴직을 30일 이상 사용한 고용보험 피보험자로서, 육아휴직을 시작한 날 이전 피보험 단위기간(보수를 받은 날)이 합산 180일 이상이어야 합니다. 고용보험법 제70조 제1항. 급여 신청은 휴직 시작일 이후 1개월부터 종료일 이후 12개월 이내입니다.</li>
+            <li><strong>2026년 개정</strong> — 2026.8.18. 고용보험법 시행령 개정(시행 2026.9.18.)으로 임신 중인 여성 근로자가 임신을 이유로 육아휴직을 하거나 남성 근로자가 임신 중인 배우자를 돌보기 위해 육아휴직을 하는 경우에도 임신 중인 태아를 자녀로 보아 부모함께육아휴직제를 적용합니다.</li>
+            <li><strong>계산 가정</strong> — 통상임금은 휴직 시작일 기준 월 통상임금(기본급 + 매월 고정 수당)으로 봤습니다. 한 달을 채우지 못한 달은 그 달 휴직일수 비례로 일할 계산하며(시행령 제95조 제3항), 이 계산기는 개월 단위로만 계산합니다. 분할 사용은 합산 기간으로 봤고, 육아기 근로시간 단축 급여·출산전후휴가급여·남녀고용평등법상 1주·2주 단위 육아휴직은 다루지 않았습니다. 세금·4대보험 공제 전 금액(세전)입니다.</li>
+            <li>실제 지급 여부와 금액은 관할 고용센터의 심사, 휴직 시작일의 통상임금, 부모의 휴직 기간·자녀 생년월일에 따라 달라질 수 있습니다.</li>
+          </ul>
+          <p class="src">출처: <a href="https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&amp;joLnkStr=%EC%A0%9C95%EC%A1%B0&amp;joNo=009500000&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=2&amp;print=print" target="_blank" rel="noopener">국가법령정보센터 고용보험법 시행령 제95조(육아휴직 급여)</a>, <a href="https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&amp;joLnkStr=%EC%A0%9C95%EC%A1%B0%EC%9D%983&amp;joNo=009503000&amp;lsId=002249&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=2" target="_blank" rel="noopener">제95조의3(출생 후 18개월 이내 자녀 특례)</a>, <a href="https://1350.moel.go.kr/rtmview.do?id=1000327340" target="_blank" rel="noopener">고용노동부 1350 상담 (2026.8.25., 부모함께육아휴직제)</a>, <a href="https://www.law.go.kr/법령/고용보험법/제70조" target="_blank" rel="noopener">고용보험법 제70조(육아휴직 급여)</a>, <a href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/999000000008?administOrgCd=ALL" target="_blank" rel="noopener">정부24 보조금24 (육아휴직급여 안내)</a></p>
+        </details>
+
+        <p class="disclaimer-inline">※ 본 계산 결과는 2026년 고용보험법 시행령을 바탕으로 한 <strong>참고용 추정치</strong>입니다. 실제 지급 여부와 금액은 고용센터 심사와 휴직 시작일 기준 통상임금에 따라 달라질 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="related" data-ia="related" aria-label="이어서 보면 좋은 계산기"></section>
+
+    <div class="ad-slot ad-bottom" data-ad-slot="bottom" aria-hidden="true" hidden>
+      <span>광고 영역</span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">직장인·투자자 실무 계산기</p>
+          <p class="footer-desc">연봉 실수령액 · 건강보험료 · 주휴·연장수당 · 중도퇴사 급여 · 연금 세액공제 · 연말정산 환급금 · 배당소득세 · 연차수당·퇴직금 · 육아휴직급여 · 실업급여를 2026년 공개 기준으로 계산하는 무료 도구입니다.</p>
+        </div>
+        <ul class="footer-meta">
+          <li><strong>기준일</strong> 2026년 12월 20일 최종 확인</li>
+          <li><strong>적용 기준</strong> 고용보험법 시행령 제95조·제95조의3 (2026.9.18. 시행, 대통령령 제36588호), 고용보험법 제70조</li>
+        </ul>
+      </div>
+
+      <div class="footer-disclaimer">
+        <h2>면책 및 이용 안내</h2>
+        <p>
+          이 사이트의 모든 계산 결과는 입력값과 공개된 2026년 요율·세법·간이세액표를 바탕으로 한 <strong>참고용 추정치</strong>입니다.
+          실제 급여명세서, 원천징수세액, 연말정산 환급·납부액, 연차수당·퇴직금 정산액은 회사의 규정·취업규칙·단체협약, 개인별 공제·감면 사항,
+          근무 형태와 관할 기관(국세청·국민건강보험공단·국민연금공단·고용노동부)의 판단에 따라 달라질 수 있습니다.
+          세법과 요율은 개정될 수 있으므로, 계약·신고·정산 등 중요한 의사결정 전에는 반드시 공식 기관의 자료와 원문을 확인하시기 바랍니다.
+          이 사이트는 정부 기관 또는 공공기관과 무관하며, 계산 결과의 이용으로 발생한 손해에 대해 책임지지 않습니다.
+        </p>
+        <p class="footer-privacy">입력한 금액·날짜는 브라우저에서만 계산되며 서버로 전송되거나 저장되지 않습니다. · <a href="privacy">개인정보처리방침</a></p>
+      </div>
+
+      <div class="footer-sources">
+        <h2>공식 참고 자료</h2>
+        <ul>
+          <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&amp;joLnkStr=%EC%A0%9C95%EC%A1%B0&amp;joNo=009500000&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=2&amp;print=print" target="_blank" rel="noopener">국가법령정보센터 — 고용보험법 시행령 제95조 (육아휴직 급여)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&amp;joLnkStr=%EC%A0%9C95%EC%A1%B0%EC%9D%983&amp;joNo=009503000&amp;lsId=002249&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=2" target="_blank" rel="noopener">국가법령정보센터 — 고용보험법 시행령 제95조의3 (부모함께육아휴직제)</a></li>
+          <li><a href="https://www.law.go.kr/법령/고용보험법/제70조" target="_blank" rel="noopener">국가법령정보센터 — 고용보험법 제70조 (육아휴직 급여)</a></li>
+          <li><a href="https://1350.moel.go.kr/rtmview.do?id=1000327340" target="_blank" rel="noopener">고용노동부 1350 상담 — 부모함께육아휴직제 상한 (2026.8.25.)</a></li>
+          <li><a href="https://www.moel.go.kr/faq/faqView.do?seqRepeat=26" target="_blank" rel="noopener">고용노동부 — 육아휴직급여 자주 하는 질문</a></li>
+        </ul>
+      </div>
+
+      <p class="footer-copy">© 2026 직장인·투자자 실무 계산기. 무료 공개 도구.</p>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" data-ia="bottom-nav" aria-label="빠른 계산기 이동"></nav>
+
+  <script src="rates-2026.js"></script>
+  <script src="tools-index.js"></script>
+  <script src="extra-app2.js"></script>
+</body>
+</html>

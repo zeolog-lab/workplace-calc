@@ -1689,3 +1689,199 @@ input[type="date"]:focus { border-color: var(--blue); outline: none; box-shadow:
   .days-table caption { font-size: .7rem; line-height: 1.45; }
   .compare-head h3 { font-size: .86rem; }
 }
+
+/* ============================================================
+   2026-12-20 추가 2: 계산기 4종(연말정산 환급금·주휴·연장수당·
+   육아휴직급여·중도퇴사 급여)와 '누구나 쉽게' 가독성 보강
+   ============================================================ */
+
+/* ---------- 강조 색 토큰 ---------- */
+.accent-royal { --accent: #3730a3; --accent-soft: #eef2ff; --accent-line: #cfd5ff; }
+.accent-green { --accent: #15803d; --accent-soft: #ecfdf3; --accent-line: #bfe8cd; }
+.accent-rose  { --accent: #be185d; --accent-soft: #fdf2f8; --accent-line: #f7cfe2; }
+.accent-slate { --accent: #475569; --accent-soft: #f1f5f9; --accent-line: #d7dee8; }
+
+.theme-yearend { --accent: #3730a3; --accent-soft: #eef2ff; --accent-line: #cfd5ff; }
+.theme-overtime { --accent: #15803d; --accent-soft: #ecfdf3; --accent-line: #bfe8cd; }
+.theme-parental { --accent: #be185d; --accent-soft: #fdf2f8; --accent-line: #f7cfe2; }
+.theme-midresign { --accent: #475569; --accent-soft: #f1f5f9; --accent-line: #d7dee8; }
+
+.page-head--yearend { background: linear-gradient(180deg, #eef2ff 0%, #f7f9ff 50%, #fff 82%); border-color: #cfd6f4; }
+.page-head--overtime { background: linear-gradient(180deg, #eefbf3 0%, #f7fdf9 50%, #fff 82%); border-color: #c5e8d1; }
+.page-head--parental { background: linear-gradient(180deg, #fdf1f7 0%, #fff7fb 50%, #fff 82%); border-color: #f2cfe0; }
+.page-head--midresign { background: linear-gradient(180deg, #eff3f8 0%, #f8fafc 50%, #fff 82%); border-color: #d3dbe6; }
+
+.rate-band--yearend { border-color: #1e1b63; background: linear-gradient(120deg, #1e1b63 0%, #2c2a86 55%, #3730a3 100%); box-shadow: 0 16px 32px -22px rgba(30, 27, 99, .7); }
+.rate-band--yearend .rb-name, .rate-band--yearend small { color: #cfd5ff; }
+.rate-band--overtime { border-color: #0c4a22; background: linear-gradient(120deg, #0c4a22 0%, #11663a 55%, #15803d 100%); box-shadow: 0 16px 32px -22px rgba(12, 74, 34, .7); }
+.rate-band--overtime .rb-name, .rate-band--overtime small { color: #c5efd2; }
+.rate-band--parental { border-color: #70103a; background: linear-gradient(120deg, #70103a 0%, #9a154f 55%, #be185d 100%); box-shadow: 0 16px 32px -22px rgba(112, 16, 58, .7); }
+.rate-band--parental .rb-name, .rate-band--parental small { color: #fbd3e3; }
+.rate-band--midresign { border-color: #263142; background: linear-gradient(120deg, #263142 0%, #364356 55%, #475569 100%); box-shadow: 0 16px 32px -22px rgba(38, 49, 66, .7); }
+.rate-band--midresign .rb-name, .rate-band--midresign small { color: #d3dbe6; }
+
+.grid-yearend, .grid-overtime, .grid-parental, .grid-midresign { grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr); }
+
+.hero-yearend {
+  background: radial-gradient(360px 180px at 100% -10%, rgba(165, 180, 252, .32), transparent 65%), linear-gradient(135deg, #1b1a5c 0%, #2b2a86 58%, #3730a3 100%);
+  box-shadow: 0 16px 32px -18px rgba(27, 26, 92, .6), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.hero-yearend .result-label { color: #cfd5ff; }
+.hero-yearend .result-label span { color: #a5b0f0; }
+.hero-yearend .result-sub { color: #daddff; }
+.hero-overtime {
+  background: radial-gradient(360px 180px at 100% -10%, rgba(134, 239, 172, .28), transparent 65%), linear-gradient(135deg, #0a3a1c 0%, #0f5c30 58%, #15803d 100%);
+  box-shadow: 0 16px 32px -18px rgba(10, 58, 28, .6), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.hero-overtime .result-label { color: #c5efd2; }
+.hero-overtime .result-label span { color: #95d6ab; }
+.hero-overtime .result-sub { color: #d6f3df; }
+.hero-parental {
+  background: radial-gradient(360px 180px at 100% -10%, rgba(249, 168, 212, .3), transparent 65%), linear-gradient(135deg, #5a0d2f 0%, #8a1347 58%, #be185d 100%);
+  box-shadow: 0 16px 32px -18px rgba(90, 13, 47, .6), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.hero-parental .result-label { color: #fbd3e3; }
+.hero-parental .result-label span { color: #f2aecb; }
+.hero-parental .result-sub { color: #fde0ec; }
+.hero-midresign {
+  background: radial-gradient(360px 180px at 100% -10%, rgba(148, 163, 184, .3), transparent 65%), linear-gradient(135deg, #1c2636 0%, #2f3c4f 58%, #475569 100%);
+  box-shadow: 0 16px 32px -18px rgba(28, 38, 54, .6), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.hero-midresign .result-label { color: #d3dbe6; }
+.hero-midresign .result-label span { color: #aebccd; }
+.hero-midresign .result-sub { color: #e2e8f0; }
+
+/* ---------- 시각화 조각 색 ---------- */
+.seg-earned { background: linear-gradient(90deg, #3730a3, #818cf8); }
+.seg-personal { background: linear-gradient(90deg, #1d4ed8, #60a5fa); }
+.seg-insurance { background: linear-gradient(90deg, #0f766e, #2dd4bf); }
+.seg-otherded { background: linear-gradient(90deg, #b45309, #fbbf24); }
+.seg-taxbase { background: linear-gradient(90deg, #64748b, #cbd5e1); }
+.seg-base { background: linear-gradient(90deg, #15803d, #4ade80); }
+.seg-weekholiday { background: linear-gradient(90deg, #0f766e, #2dd4bf); }
+.seg-overtime { background: linear-gradient(90deg, #ca8a04, #facc15); }
+.seg-night { background: linear-gradient(90deg, #1d4ed8, #60a5fa); }
+.seg-holidaywork { background: linear-gradient(90deg, #be185d, #f472b6); }
+.seg-netpay { background: linear-gradient(90deg, #475569, #94a3b8); }
+.seg-4ins { background: linear-gradient(90deg, #0f766e, #2dd4bf); }
+.seg-taxy { background: linear-gradient(90deg, #b45309, #fbbf24); }
+.viz-fill-credit { background: linear-gradient(90deg, #3730a3 0%, #818cf8 100%); }
+.viz-fill-nps { background: linear-gradient(90deg, #1d4ed8 0%, #60a5fa 100%); }
+.viz-fill-health { background: linear-gradient(90deg, #0f766e 0%, #2dd4bf 100%); }
+.viz-fill-ltc { background: linear-gradient(90deg, #b45309 0%, #fbbf24 100%); }
+.viz-fill-emp { background: linear-gradient(90deg, #4338ca 0%, #a78bfa 100%); }
+.viz-badge.is-refund { background: #e7f8ee; color: #166534; border-color: #bfe8cd; }
+.viz-badge.is-due { background: #fdecec; color: #b91c1c; border-color: #f3c1c1; }
+
+/* ---------- 쉬운 말 풀이 · 큰 글씨/큰 터치 (누구나 쉽게) ---------- */
+body.easy-read { font-size: 17px; --muted: #46536a; --muted-light: #5d6a7d; }
+body.easy-read .page-lead { font-size: 1rem; }
+body.easy-read .page-points li { font-size: .92rem; }
+body.easy-read .field label { font-size: .98rem; }
+body.easy-read .field label small { font-size: .84rem; color: var(--muted); }
+body.easy-read .hint { font-size: .88rem; line-height: 1.65; }
+body.easy-read .input-unit input { padding: 13px 14px; font-size: 1.16rem; }
+body.easy-read .unit { font-size: .95rem; padding: 0 14px; }
+body.easy-read select { padding: 13px 36px 13px 14px; font-size: 1rem; }
+body.easy-read input[type="month"], body.easy-read input[type="date"] { padding: 12px 14px; font-size: 1rem; }
+body.easy-read .preset-row { gap: 8px; margin-top: 9px; }
+body.easy-read .preset-row-label { font-size: .82rem; }
+body.easy-read .preset-chip { min-height: 42px; padding: 10px 16px; font-size: .92rem; border-radius: 12px; }
+body.easy-read .btn-reset { min-height: 44px; padding: 11px 20px; font-size: .94rem; }
+body.easy-read .kv-list .kv { font-size: .95rem; padding: 11px 4px; }
+body.easy-read .kv dd { font-size: 1.02rem; }
+body.easy-read .kv dt small { font-size: .8rem; }
+body.easy-read .kv.is-total dt, body.easy-read .kv.is-total dd { font-size: 1.04rem; }
+body.easy-read .metric b { font-size: 1.08rem; }
+body.easy-read .metric-k { font-size: .76rem; }
+body.easy-read .metric em { font-size: .76rem; }
+body.easy-read .viz-title { font-size: .92rem; }
+body.easy-read .viz-badge { font-size: .8rem; }
+body.easy-read .viz-note { font-size: .88rem; }
+body.easy-read .viz-legend { font-size: .86rem; gap: 7px 16px; }
+body.easy-read .compare-head h3 { font-size: 1rem; }
+body.easy-read .compare-badge { font-size: .78rem; }
+body.easy-read .compare-sub { font-size: .84rem; }
+body.easy-read .cmp-name { font-size: .9rem; }
+body.easy-read .cmp-note { font-size: .78rem; }
+body.easy-read .cmp-vals { font-size: .82rem; }
+body.easy-read .compare-foot { font-size: .8rem; }
+body.easy-read .mini-bar-label { font-size: .84rem; }
+body.easy-read .mini-bar-val { font-size: .86rem; }
+body.easy-read .mini-bar-row { grid-template-columns: 118px minmax(0, 1fr) 106px; gap: 8px; }
+body.easy-read .basis { font-size: .92rem; }
+body.easy-read .basis summary { font-size: .96rem; padding: 13px 15px; }
+body.easy-read .basis .src { font-size: .84rem; }
+body.easy-read .disclaimer-inline, body.easy-read .mini-note { font-size: .86rem; }
+body.easy-read .callout { font-size: .92rem; }
+body.easy-read .days-table { font-size: .9rem; }
+body.easy-read .step-body b, body.easy-read .st-body b { font-size: .9rem; }
+body.easy-read .st-body span { font-size: .8rem; }
+
+.plain-note { display: block; margin-top: 3px; font-size: .82rem; font-weight: 500; color: #46536a; line-height: 1.55; }
+.plain-note b { color: #1f2a44; font-weight: 800; }
+.subsec { border: 1px solid var(--line); border-radius: 14px; margin-top: 12px; background: #fbfcfe; }
+.subsec > summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 13px 15px; font-weight: 800; color: var(--navy); font-size: 1rem; line-height: 1.4;
+}
+.subsec > summary::-webkit-details-marker { display: none; }
+.subsec > summary::after { content: "+"; flex: none; font-size: 1.25rem; color: var(--muted-light); font-weight: 600; }
+.subsec[open] > summary::after { content: "−"; }
+.subsec[open] > summary { border-bottom: 1px solid var(--line); }
+.subsec > summary small { display: block; margin-top: 2px; font-weight: 500; color: var(--muted); font-size: .82rem; }
+.subsec-body { padding: 14px 15px 2px; }
+.chk-line { display: flex; align-items: flex-start; gap: 9px; font-size: .95rem; font-weight: 600; color: #2a3549; margin: 4px 0 14px; line-height: 1.55; cursor: pointer; }
+.chk-line input { flex: none; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--blue); }
+.chk-line small { display: block; font-weight: 500; font-size: .82rem; color: var(--muted); }
+
+/* ---------- 육아휴직: 월별 막대 ---------- */
+.month-chart { display: flex; align-items: flex-end; gap: 4px; height: 126px; margin-top: 12px; padding: 0 2px; }
+.month-col { flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; min-width: 0; height: 100%; }
+.month-bar { position: relative; width: 100%; max-width: 30px; min-height: 3px; border-radius: 7px 7px 3px 3px; background: linear-gradient(180deg, #f472b6 0%, #be185d 100%); transition: height .25s ease; }
+.month-col.is-normal .month-bar { background: linear-gradient(180deg, #c4b5fd, #7c3aed); }
+.month-col.is-cap .month-bar { background: linear-gradient(180deg, #fb7185, #be123c); }
+.month-label { font-size: .68rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.month-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 9px; font-size: .8rem; color: var(--muted); }
+.month-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.month-legend .lg-special { background: #be185d; }
+.month-legend .lg-normal { background: #7c3aed; }
+.month-legend .lg-cap { background: #be123c; }
+
+/* ---------- 연말정산: 세액공제 미니 막대·기납부 비교 ---------- */
+.ye-credit-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.ye-credit-row { display: grid; grid-template-columns: 132px minmax(0, 1fr) 98px; align-items: center; gap: 8px; font-size: .8rem; color: var(--muted); }
+.ye-credit-row b { color: var(--navy); font-weight: 700; }
+.ye-credit-row .ye-val { text-align: right; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ye-credit-row .viz-track { margin-top: 0; height: 10px; background: #e4e8fb; }
+.ye-credit-row .viz-fill { background: linear-gradient(90deg, #3730a3, #818cf8); }
+
+/* ---------- 중도퇴사: 계산 방식 비교 ---------- */
+.method-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.method-card { padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; min-width: 0; }
+.method-card.is-picked { border-color: var(--accent, #475569); box-shadow: 0 0 0 2px var(--accent-line, #d7dee8); background: var(--accent-soft, #f1f5f9); }
+.method-card .mc-k { font-size: .74rem; font-weight: 800; color: var(--muted); display: block; }
+.method-card .mc-v { display: block; margin-top: 2px; font-size: 1rem; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+.method-card .mc-sub { display: block; margin-top: 2px; font-size: .72rem; color: var(--muted); line-height: 1.45; }
+.method-card .mc-badge { display: inline-block; margin-top: 5px; font-size: .68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft, #f1f5f9); color: var(--accent, #475569); }
+
+@media (max-width: 640px) {
+  body.easy-read { font-size: 16.5px; }
+  body.easy-read .mini-bar-row { grid-template-columns: 92px minmax(0, 1fr) 92px; }
+  body.easy-read .preset-chip { padding: 10px 14px; font-size: .9rem; }
+  .ye-credit-row { grid-template-columns: 106px minmax(0, 1fr) 84px; font-size: .76rem; }
+  .method-compare { grid-template-columns: 1fr; }
+  .month-chart { height: 110px; gap: 3px; }
+  .month-label { font-size: .6rem; }
+}
+
+/* 2026-12-20 추가 3: 연계 흐름 안내 · 주택자금 조각 */
+.seg-housing { background: linear-gradient(90deg, #4f46e5, #a5b4fc); }
+.flow-next {
+  margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+  border: 1px dashed var(--accent-line, #c7d9ff);
+  background: #fbfcff; font-size: .88rem; line-height: 1.65; color: #334155;
+}
+.flow-next strong { display: block; font-size: .78rem; letter-spacing: .03em; color: var(--accent, var(--blue-dark)); margin-bottom: 2px; }
+.flow-next a { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+body.easy-read .flow-next { font-size: .92rem; }

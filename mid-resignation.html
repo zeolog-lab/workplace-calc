@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>중도퇴사 급여 계산기 | 월 중 퇴사 일할계산·4대보험·실수령액 (2026년)</title>
+  <meta name="description" content="월급 받는 직장인이 달 중간에 퇴사할 때 이번 달 급여를 계산합니다. 달력 날짜 기준·소정근로일 기준 일할계산을 비교하고, 국민연금·건강보험은 퇴사한 달까지 한 달치 전액, 고용보험은 실제 받는 급여의 0.9%로 공제한 실수령액을 보여 드립니다. 퇴사 시 연말정산 안내 포함.">
+  <meta name="keywords" content="중도퇴사 급여 계산기, 중도퇴사 일할계산, 월 중 퇴사 급여, 일할계산 방법, 중도퇴사 4대보험, 퇴사 달 건강보험료, 중도퇴사 연말정산, 2026 중도퇴사">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="VxrMy5hj2V1zw4_nA4YJ_HDNy-zOKI1tfYjXFeYPNVY" />
+  <meta name="naver-site-verification" content="de4b0902375b68c1137bc6b010c8275ec1c0f72b" />
+  <meta name="google-adsense-account" content="ca-pub-3348563419974336">
+  <meta name="theme-color" content="#0a1b3f">
+  <link rel="canonical" href="https://workplace-calc.pages.dev/mid-resignation">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="직장인·투자자 실무 계산기">
+  <meta property="og:title" content="중도퇴사 급여 계산기 | 월 중 퇴사 일할계산과 4대보험">
+  <meta property="og:description" content="퇴사한 달의 일할 급여, 4대보험 공제, 소득세를 계산해 이번 달 실수령액을 알려 드립니다.">
+  <meta property="og:url" content="https://workplace-calc.pages.dev/mid-resignation">
+  <meta property="og:image" content="https://workplace-calc.pages.dev/assets/guide-mid-resignation.png">
+  <meta property="og:image:width" content="640">
+  <meta property="og:image:height" content="400">
+  <meta property="og:image:alt" content="이사 상자, 화분, 달력, 지갑과 동전을 찍은 점토 풍 3D 일러스트">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="중도퇴사 급여 계산기 (2026년 기준)">
+  <meta name="twitter:description" content="월 중 퇴사 일할 급여와 4대보험·세금 공제 후 실수령액을 계산합니다.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2a4a'/%3E%3Cpath d='M18 42V26h8v16zm10 0V18h8v24zm10 0V30h8v12z' fill='%2360a5fa'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "중도퇴사 급여 계산기 (2026년 기준)",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "월 중 퇴사 시 일할계산 급여와 2026년 4대보험·간이세액표 공제를 반영한 실수령액을 계산합니다."
+  }
+  </script>
+</head>
+<body class="theme-midresign easy-read" data-tool="mid-resignation">
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="직장인·투자자 실무 계산기 홈">
+        <span class="brand-mark" aria-hidden="true">₩</span>
+        <span class="brand-text">
+          <strong>직장인·투자자 실무 계산기</strong>
+          <span>2026년 공식 기준 · 무료</span>
+        </span>
+      </a>
+      <nav class="quick-nav" data-ia="quick-nav" aria-label="계산기 메뉴"></nav>
+    </div>
+    <div class="qnav-scroll" data-ia="mobile-chips" aria-label="계산기 바로가기"></div>
+  </header>
+
+  <div class="container">
+    <div class="ad-slot ad-top" data-ad-slot="top" aria-hidden="true" hidden>
+      <span>광고 영역</span>
+    </div>
+  </div>
+
+  <main id="main" class="container">
+
+    <section class="page-head page-head--midresign">
+      <div class="page-head-copy">
+        <p class="page-kicker">2026년 4대보험·간이세액표 기준 · 월 중 퇴사 정산</p>
+        <h1>중도퇴사 급여 계산기</h1>
+        <p class="page-lead">
+          월급을 받는 직장인이 달 중간에 퇴사할 때 <strong>이번 달에 실제로 받는 돈(세후)</strong>을 계산합니다.
+          급여는 일한 날만큼 비율로 계산(일할계산)하고, <strong>국민연금·건강보험은 퇴사한 달까지 한 달치 전액</strong>이 빠지는 반면
+          <strong>고용보험은 실제 받는 급여만큼</strong>만 뗍니다. 달력 날짜 기준과 약속한 근무일 기준 두 가지를 나란히 비교해 보여 드립니다.
+        </p>
+        <ul class="page-points">
+          <li>퇴사한 달의 <strong>일할 급여</strong>를 두 가지 방식으로 비교해 어느 쪽이 얼마인지 바로 보입니다.</li>
+          <li>국민연금·건강보험(장기요양 포함)은 한 달치 전액, 고용보험은 실제 급여의 0.9%로 계산합니다.</li>
+          <li>퇴사할 때 회사가 하는 <strong>연말정산</strong>과 빠뜨린 공제를 5월에 돌려받는 방법도 함께 안내합니다.</li>
+        </ul>
+        <p class="page-sample"><span>예시</span>월 350만원 · 12월 15일까지 근무(달력 날짜 기준) → 세전 1,693,548원 · <strong>실수령 1,376,368원</strong></p>
+      </div>
+      <figure class="page-figure">
+        <img src="assets/guide-mid-resignation.png" alt="이사 상자, 화분, 달력, 지갑과 동전을 찍은 점토 풍 3D 일러스트" width="640" height="400" fetchpriority="high" decoding="async">
+      </figure>
+    </section>
+
+    <div class="rate-band rate-band--midresign" role="group" aria-label="중도퇴사 급여 핵심 기준">
+      <div class="rate-band-item">
+        <span class="rb-name">일할계산</span>
+        <strong>2가지 방식</strong>
+        <small>달력 날짜 기준 · 약속한 근무일 기준</small>
+      </div>
+      <div class="rate-band-item">
+        <span class="rb-name">국민연금·건강보험</span>
+        <strong>한 달치 전액</strong>
+        <small>퇴사한 달까지 부과 (날짜로 안 나눔)</small>
+      </div>
+      <div class="rate-band-item">
+        <span class="rb-name">고용보험</span>
+        <strong>실제 급여 × 0.9%</strong>
+        <small>일한 만큼 받는 급여 기준</small>
+      </div>
+      <div class="rate-band-item">
+        <span class="rb-name">급여 지급 기한</span>
+        <strong>퇴직 후 14일</strong>
+        <small>늦어지면 연 20% 지연이자</small>
+      </div>
+    </div>
+
+    <section id="mr-app" class="calc-grid grid-midresign" aria-label="중도퇴사 급여 계산">
+      <div class="card input-card">
+        <h2 class="card-title">퇴사 조건 입력</h2>
+        <p class="card-sub">퇴사한 달과 마지막 근무일, 월급을 넣으면 이번 달 급여를 계산합니다. 금액은 <strong>만원</strong> 단위입니다.</p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="mr-month">퇴사한 달</label>
+            <input id="mr-month" type="month" value="2026-12">
+            <p class="hint">월급이 계산되는 달(마지막으로 일한 달)입니다.</p>
+          </div>
+          <div class="field">
+            <label for="mr-last-day">마지막 근무일 <small>(그 달 며칠까지 일했나요?)</small></label>
+            <div class="input-unit">
+              <input id="mr-last-day" type="number" inputmode="numeric" min="1" max="31" step="1" value="15">
+              <span class="unit">일</span>
+            </div>
+            <div class="preset-row" role="group" aria-label="마지막 근무일 빠른 선택">
+              <span class="preset-row-label">빠른 선택</span>
+              <button type="button" class="preset-chip" data-preset-target="mr-last-day" data-preset-value="10" aria-pressed="false">10일</button>
+              <button type="button" class="preset-chip" data-preset-target="mr-last-day" data-preset-value="15" aria-pressed="false">15일</button>
+              <button type="button" class="preset-chip" data-preset-target="mr-last-day" data-preset-value="20" aria-pressed="false">20일</button>
+              <button type="button" class="preset-chip" data-preset-target="mr-last-day" data-preset-value="31" aria-pressed="false">말일</button>
+            </div>
+          </div>
+        </div>
+        <p class="hint">1일부터 마지막 근무일까지가 근무일수에 들어갑니다(15일까지 일하면 15일 근무). <strong>자격 상실일</strong>(보험 자격이 끝나는 날)은 마지막 근무일의 <strong>다음 날</strong>입니다.</p>
+
+        <div class="field">
+          <label for="mr-method">일할계산 방식 <small>(일한 날 비율로 급여 계산)</small></label>
+          <select id="mr-method">
+            <option value="calendar" selected>달력 날짜 기준 — 월급 ÷ 그 달 날짜 수 × 근무일수 (일반적)</option>
+            <option value="scheduled">약속한 근무일 기준 — 월급 ÷ 월 소정근로일 × 근무한 소정근로일</option>
+          </select>
+          <p class="hint">회사 취업규칙·근로계약에 정한 방식이 있으면 그것을 따릅니다. 정한 바가 없으면 <strong>달력 날짜 기준</strong>이 일반적이며, 두 방식 모두 아래 결과 카드에서 나란히 볼 수 있습니다.</p>
+          <div class="preset-row" role="group" aria-label="일할계산 방식 빠른 선택">
+            <span class="preset-row-label">빠른 선택</span>
+            <button type="button" class="preset-chip" data-preset-target="mr-method" data-preset-value="calendar" aria-pressed="false">달력 날짜 기준</button>
+            <button type="button" class="preset-chip" data-preset-target="mr-method" data-preset-value="scheduled" aria-pressed="false">약속한 근무일 기준</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="mr-salary">월 급여 <small>(세전)</small></label>
+            <div class="input-unit">
+              <input id="mr-salary" type="number" inputmode="decimal" min="0" step="10" value="350">
+              <span class="unit">만원</span>
+            </div>
+            <div class="preset-row" role="group" aria-label="월 급여 빠른 선택">
+              <span class="preset-row-label">빠른 선택</span>
+              <button type="button" class="preset-chip" data-preset-target="mr-salary" data-preset-value="250" aria-pressed="false">250만</button>
+              <button type="button" class="preset-chip" data-preset-target="mr-salary" data-preset-value="300" aria-pressed="false">300만</button>
+              <button type="button" class="preset-chip" data-preset-target="mr-salary" data-preset-value="350" aria-pressed="false">350만</button>
+              <button type="button" class="preset-chip" data-preset-target="mr-salary" data-preset-value="400" aria-pressed="false">400만</button>
+              <button type="button" class="preset-chip" data-preset-target="mr-salary" data-preset-value="500" aria-pressed="false">500만</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="mr-meal">월 비과세 식대 <small>(없으면 0)</small></label>
+            <div class="input-unit">
+              <input id="mr-meal" type="number" inputmode="decimal" min="0" max="20" step="1" value="20">
+              <span class="unit">만원</span>
+            </div>
+            <p class="hint">월 20만원까지만 비과세입니다. 근무 비율만큼 일할로 빼 줍니다.</p>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="mr-sched-total">월 소정근로일 수 <small>(일하기로 정한 날+유급휴일)</small></label>
+            <div class="input-unit">
+              <input id="mr-sched-total" type="number" inputmode="numeric" min="1" max="31" step="1" value="22">
+              <span class="unit">일</span>
+            </div>
+            <div class="preset-row" role="group" aria-label="월 소정근로일 빠른 선택">
+              <span class="preset-row-label">빠른 선택</span>
+              <button type="button" class="preset-chip" data-preset-target="mr-sched-total" data-preset-value="20" aria-pressed="false">20일</button>
+              <button type="button" class="preset-chip" data-preset-target="mr-sched-total" data-preset-value="22" aria-pressed="false">22일</button>
+              <button type="button" class="preset-chip" data-preset-target="mr-sched-total" data-preset-value="23" aria-pressed="false">23일</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="mr-sched-worked">그중 근무한 날 <small>(유급휴일 포함)</small></label>
+            <div class="input-unit">
+              <input id="mr-sched-worked" type="number" inputmode="numeric" min="0" max="31" step="1" value="11">
+              <span class="unit">일</span>
+            </div>
+            <p class="hint">마지막 근무일을 바꾸면 자동으로 채워집니다. 필요하면 직접 고쳐도 됩니다.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mr-from-first">이 달에 일하기 시작한 때</label>
+          <select id="mr-from-first">
+            <option value="first" selected>이 달 1일부터 계속 근무한 뒤 퇴사 (일반적)</option>
+            <option value="mid">이 달 중간에 입사해 같은 달에 퇴사</option>
+          </select>
+          <p class="hint">중간에 입사한 달에는 국민연금·건강보험이 다음 달부터 부과되어 이번 달에 빠지지 않습니다(1일 입사 제외).</p>
+          <div class="preset-row" role="group" aria-label="입사 시점 빠른 선택">
+            <span class="preset-row-label">빠른 선택</span>
+            <button type="button" class="preset-chip" data-preset-target="mr-from-first" data-preset-value="first" aria-pressed="false">1일부터 근무</button>
+            <button type="button" class="preset-chip" data-preset-target="mr-from-first" data-preset-value="mid" aria-pressed="false">중간 입사 후 퇴사</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="mr-age">만 나이 <small>(65세 이상은 고용보험 제외)</small></label>
+            <div class="input-unit">
+              <input id="mr-age" type="number" inputmode="numeric" min="15" max="99" step="1" value="40">
+              <span class="unit">세</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="mr-family">공제대상 가족 수 <small>(본인 포함)</small></label>
+            <select id="mr-family">
+              <option value="1" selected>1명 (본인만)</option>
+              <option value="2">2명</option>
+              <option value="3">3명</option>
+              <option value="4">4명</option>
+              <option value="5">5명</option>
+              <option value="6">6명</option>
+              <option value="7">7명</option>
+              <option value="8">8명</option>
+              <option value="9">9명</option>
+              <option value="10">10명</option>
+              <option value="11">11명</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="mr-children">9세 이상 자녀 수 <small>(이번 달 소득세 추정용)</small></label>
+          <select id="mr-children">
+            <option value="0" selected>0명</option>
+            <option value="1">1명</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명 이상</option>
+          </select>
+          <p class="hint">이번 달 급여에 매기는 소득세(간이세액표)를 추정할 때만 씁니다. 퇴사 때 하는 연말정산은 1월부터 퇴직일까지 소득을 모두 합산해 따로 정산합니다.</p>
+        </div>
+
+        <div class="card-foot">
+          <button type="button" class="btn-reset" data-reset="midresign">기본값으로</button>
+          <p class="mini-note">2026년 4대보험 요율 · 2026.2.27. 개정 간이세액표 · 입력값은 브라우저에서만 계산됩니다.</p>
+        </div>
+      </div>
+
+      <div class="card result-card" aria-live="polite">
+        <h2 class="card-title">이번 달 실수령액</h2>
+        <div class="result-hero hero-midresign">
+          <p class="result-label">이번 달에 받는 돈 <span>(세후 · 4대보험·세금 공제 후)</span></p>
+          <p class="result-big" id="mr-net">1,376,368원</p>
+          <p class="result-sub" id="mr-net-sub">세전 1,693,548원 − 4대보험 305,330원 − 세금 11,850원 · 실수령률 81.3%</p>
+          <span class="viz-badge" id="mr-badge" style="display:inline-block;margin-top:8px">12월 15일 근무 (한 달 31일)</span>
+        </div>
+
+        <div class="snapshot" id="mr-snapshot"></div>
+
+        <div class="viz-card" id="mr-viz">
+          <div class="viz-head">
+            <span class="viz-title">일할계산 두 가지 방식</span>
+            <span class="viz-badge">적용 중인 방식에 표시</span>
+          </div>
+          <div class="method-compare" id="mr-method-compare"></div>
+          <p class="viz-note">회사 규정(취업규칙·근로계약)에 정한 방식이 우선합니다. 정한 바가 없으면 일반적으로 달력 날짜 기준으로 계산합니다.</p>
+
+          <div class="viz-block">
+            <div class="viz-row-head"><span>이번 달 급여 구성</span><b>세전 일할 급여 기준</b></div>
+            <div class="viz-stack" role="img" aria-label="이번 달 세전 급여에서 실수령액, 4대보험, 세금이 차지하는 비율">
+              <span class="stack-seg seg-netpay" id="mr-seg-netpay" style="width:81.3%"></span>
+              <span class="stack-seg seg-4ins" id="mr-seg-4ins" style="width:18.0%"></span>
+              <span class="stack-seg seg-taxy" id="mr-seg-taxy" style="width:0.7%"></span>
+            </div>
+            <ul class="viz-legend" id="mr-legend"></ul>
+          </div>
+
+          <div class="viz-block">
+            <div class="viz-row-head"><span>4대보험 본인 부담 구성</span><b>한 달 기준</b></div>
+            <div class="mini-bars" id="mr-ins-rows"></div>
+          </div>
+        </div>
+
+        <dl class="kv-list" id="mr-breakdown"></dl>
+
+        <div class="callout" id="mr-note"></div>
+        <div class="callout is-warn" id="mr-warning" hidden></div>
+
+        <div class="callout">
+          <strong>퇴사할 때 하는 연말정산</strong> — 회사는 <strong>퇴직한 달의 급여를 지급할 때</strong> 1월 1일부터 퇴직일까지 받은 소득으로 연말정산을 합니다. 공제신고서를 내지 않으면 기본공제 중 <strong>본인분 150만원</strong>과 <strong>표준세액공제 13만원</strong>만 적용되니, 퇴직한 달 급여를 받기 전에 꼭 내세요. 빠뜨린 공제는 다음 해 5월 종합소득세 신고로 돌려받을 수 있고, 같은 해에 다시 취업하면 새 회사에서 합산해 정산합니다. <a href="year-end-tax">연말정산 환급금 계산기로 미리 계산해 보기 →</a>
+        </div>
+
+        <div class="flow-next">
+          <strong>다음 단계</strong>
+          <p>남은 연차수당과 퇴직금은 <a href="./#work">연차수당·퇴직금 계산기</a>, 퇴사 후 받는 구직급여는 <a href="unemployment">실업급여(구직급여) 계산기</a>, 1년치 세금 정산은 <a href="year-end-tax">연말정산 환급금 계산기</a>에서 이어서 확인하세요.</p>
+        </div>
+
+        <details class="basis">
+          <summary>계산 기준 · 출처 보기 (2026년)</summary>
+          <ul>
+            <li><strong>일할계산(일한 날 비율로 급여 계산)</strong> — 근로기준법 등 노동관계법에 정한 방식은 없고, 취업규칙·근로계약에 정한 바가 있으면 따릅니다. 정한 바가 없으면 ① 월급 ÷ 해당 월의 날짜 수 × 1개월 미만 근무일수(달력 날짜 기준, 일반적) 또는 ② 월급 ÷ 소정근로일(일하기로 정한 날 + 유급으로 처리되는 날) × 근무일수(같은 기준)가 쓰입니다. 고용노동부 행정해석(근기 1455-24422, 1981.8.11.)·1350 상담(2026.3.6., 2026.10.27.).</li>
+            <li><strong>국민연금</strong> — 가입기간은 자격을 취득한 날이 속한 달의 <strong>다음 달</strong>부터 자격을 상실한 날의 전날이 속한 달까지 월 단위로 계산합니다(국민연금법 제17조 제1항). 자격 취득일이 1일이면 그 달부터, 같은 달에 취득과 상실을 하면(1일 취득 포함) 그 달은 가입기간에 넣지 않습니다. 자격 상실일은 퇴직일(마지막 근무일)의 다음 날입니다(국민연금법 제12조). 근로자 부담 4.75%(2026년 총 9.5%), 기준소득월액 2026.7.1.~2027.6.30. 하한 41만원·상한 659만원.</li>
+            <li><strong>건강보험·장기요양보험</strong> — 보험료는 자격을 취득한 날이 속한 달의 <strong>다음 달</strong>부터 자격을 잃은 날의 전날이 속한 달까지 징수하며(국민건강보험법 제69조 제2항), 매월 1일에 취득한 경우에는 그 달부터 징수합니다. 보험료는 날짜로 나누지 않고 <strong>월 단위</strong>로 부과하므로, 달 중간에 퇴사해도 그 달 한 달치가 부과됩니다. 직장가입자 본인 부담은 보수월액의 3.595%(2026년 총 7.19%), 장기요양보험료는 건강보험료의 13.14%입니다. 보수월액 하한 280,667원·상한 127,725,731원.</li>
+            <li><strong>고용보험</strong> — 월별보험료는 2024년 1월 보험료부터 월 단위로 산정합니다(그 달 1일부터 근무하거나 그 달에 고용이 끝나면 그 달 부과). 근로자가 급여에서 부담하는 고용보험료(실업급여분 0.9%)는 실제 지급한 보수를 기준으로 원천공제하고, 퇴직정산(보수총액 신고)으로 최종 정산합니다. 만 65세 이상은 부과 대상에서 제외됩니다. 산재보험은 사업주가 전액 부담합니다.</li>
+            <li><strong>소득세</strong> — 이번 달에 실제로 받는 과세 급여(비과세 식대 제외)에 2026.2.27. 개정 근로소득 간이세액표를 적용했고, 지방소득세는 소득세의 10%(10원 미만 절사)입니다.</li>
+            <li><strong>중도퇴사 연말정산</strong> — 원천징수의무자는 퇴직자의 <strong>퇴직하는 달의 근로소득을 지급할 때</strong> 1월 1일부터 퇴직하는 날까지의 근로소득으로 연말정산합니다(소득세법 제134조 제2항 제2호·제137조 제1항). 공제신고서를 제출하지 않으면 기본공제 중 근로자 본인분(150만원)과 표준세액공제(13만원)만 적용합니다(제137조 제3항). 공제신고서는 퇴직한 달의 급여를 받기 전까지 내야 하고(제140조 제1항), 원천징수영수증은 퇴직한 달 급여의 지급일이 속한 달의 다음 달 말일까지 발급됩니다(제143조 제1항 단서). 퇴사 때 못 받은 공제는 다음 해 5월 1일~31일 종합소득세 확정신고로 반영할 수 있으며(제70조), 같은 해에 재취업하면 새 근무지에서 전 직장 소득을 합산해 연말정산합니다(제138조 제1항).</li>
+            <li><strong>급여 지급 기한</strong> — 사용자는 근로자가 퇴직하면 지급 사유가 생긴 때부터 <strong>14일 이내</strong>에 임금·보상금 등 모든 금품을 지급해야 하고(근로기준법 제36조), 늦어지면 다음 날부터 연 20%의 지연이자를 지급해야 합니다(제37조, 시행령 제17조). 퇴직금과 미사용 연차수당은 이 계산에 들어 있지 않으니 따로 챙기세요.</li>
+            <li><strong>계산 가정</strong> — 국민연금·건강보험·고용보험 요율과 기준소득월액·보수월액 상·하한은 2026년 사이트 공통 기준을 씁니다. 국민연금·건강보험은 그 달의 월급(비과세 식대 제외) 기준 한 달치로 추정했고, 실제 보수월액·기준소득월액은 전년도 소득과 회사 신고에 따라 다를 수 있습니다. 비과세 식대는 월 20만원 한도 안에서 근무 비율만큼 뺐습니다. 세금은 이번 달 급여분만 간이세액표로 추정했고, 퇴사 시 연말정산(1~퇴직일 합산) 결과에 따라 환급 또는 추가 납부가 따로 생깁니다.</li>
+            <li>실제 지급액은 회사의 급여 규정·취업규칙·근로계약, 보험 취득·상실 신고 내용, 연말정산 결과에 따라 달라질 수 있습니다.</li>
+          </ul>
+          <p class="src">출처: <a href="https://www.law.go.kr/법령/근로기준법/제36조" target="_blank" rel="noopener">국가법령정보센터 근로기준법 제36조·제37조</a>, <a href="https://www.law.go.kr/법령/국민연금법/제17조" target="_blank" rel="noopener">국민연금법 제17조(가입기간 계산)</a>, <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1030962687" target="_blank" rel="noopener">국민건강보험법 제69조(보험료)</a>, <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029626635" target="_blank" rel="noopener">소득세법 제137조(근로소득세액의 연말정산)</a>, <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0016M0.do?menuId=MN24001108" target="_blank" rel="noopener">국민연금공단 「취득 및 상실 신고·보험료 납부기간」</a>, <a href="https://www.4insure.or.kr/ptl/totalinfo/tab01/page05.html" target="_blank" rel="noopener">4대사회보험 정보연계센터 자주 묻는 질문</a>, <a href="https://1350.moel.go.kr/rtmview.do?id=1000332118" target="_blank" rel="noopener">고용노동부 1350 상담 (급여 일할계산, 2026.10.27.)</a></p>
+        </details>
+
+        <p class="disclaimer-inline">※ 본 계산 결과는 2026년 요율·간이세액표를 바탕으로 한 <strong>참고용 추정치</strong>입니다. 실제 지급액은 회사 규정·보험 신고·연말정산 결과에 따라 달라질 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="related" data-ia="related" aria-label="이어서 보면 좋은 계산기"></section>
+
+    <div class="ad-slot ad-bottom" data-ad-slot="bottom" aria-hidden="true" hidden>
+      <span>광고 영역</span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">직장인·투자자 실무 계산기</p>
+          <p class="footer-desc">연봉 실수령액 · 건강보험료 · 주휴·연장수당 · 중도퇴사 급여 · 연금 세액공제 · 연말정산 환급금 · 배당소득세 · 연차수당·퇴직금 · 육아휴직급여 · 실업급여를 2026년 공개 기준으로 계산하는 무료 도구입니다.</p>
+        </div>
+        <ul class="footer-meta">
+          <li><strong>기준일</strong> 2026년 12월 20일 최종 확인</li>
+          <li><strong>적용 기준</strong> 2026년 4대보험 요율, 근로기준법 제36조, 국민연금법 제17조, 국민건강보험법 제69조, 소득세법 제137조, 2026.2.27. 개정 간이세액표</li>
+        </ul>
+      </div>
+
+      <div class="footer-disclaimer">
+        <h2>면책 및 이용 안내</h2>
+        <p>
+          이 사이트의 모든 계산 결과는 입력값과 공개된 2026년 요율·세법·간이세액표를 바탕으로 한 <strong>참고용 추정치</strong>입니다.
+          실제 급여명세서, 원천징수세액, 연말정산 환급·납부액, 연차수당·퇴직금 정산액은 회사의 규정·취업규칙·단체협약, 개인별 공제·감면 사항,
+          근무 형태와 관할 기관(국세청·국민건강보험공단·국민연금공단·고용노동부)의 판단에 따라 달라질 수 있습니다.
+          세법과 요율은 개정될 수 있으므로, 계약·신고·정산 등 중요한 의사결정 전에는 반드시 공식 기관의 자료와 원문을 확인하시기 바랍니다.
+          이 사이트는 정부 기관 또는 공공기관과 무관하며, 계산 결과의 이용으로 발생한 손해에 대해 책임지지 않습니다.
+        </p>
+        <p class="footer-privacy">입력한 금액·날짜는 브라우저에서만 계산되며 서버로 전송되거나 저장되지 않습니다. · <a href="privacy">개인정보처리방침</a></p>
+      </div>
+
+      <div class="footer-sources">
+        <h2>공식 참고 자료</h2>
+        <ul>
+          <li><a href="https://www.law.go.kr/법령/근로기준법/제36조" target="_blank" rel="noopener">국가법령정보센터 — 근로기준법 제36조 (금품 청산)</a></li>
+          <li><a href="https://www.law.go.kr/법령/국민연금법/제17조" target="_blank" rel="noopener">국가법령정보센터 — 국민연금법 제17조 (가입기간 계산)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1030962687" target="_blank" rel="noopener">국가법령정보센터 — 국민건강보험법 제69조 (보험료)</a></li>
+          <li><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029626635" target="_blank" rel="noopener">국가법령정보센터 — 소득세법 제137조 (근로소득세액의 연말정산)</a></li>
+          <li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0016M0.do?menuId=MN24001108" target="_blank" rel="noopener">국민연금공단 — 취득·상실 신고와 보험료 납부기간</a></li>
+          <li><a href="https://www.4insure.or.kr/ptl/totalinfo/tab01/page05.html" target="_blank" rel="noopener">4대사회보험 정보연계센터 — 중도 입사 보험료 부과 안내</a></li>
+        </ul>
+      </div>
+
+      <p class="footer-copy">© 2026 직장인·투자자 실무 계산기. 무료 공개 도구.</p>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" data-ia="bottom-nav" aria-label="빠른 계산기 이동"></nav>
+
+  <script src="rates-2026.js"></script>
+  <script src="payroll-table-2026.js"></script>
+  <script src="tools-index.js"></script>
+  <script src="extra-app2.js"></script>
+</body>
+</html>
