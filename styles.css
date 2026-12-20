@@ -2366,3 +2366,11 @@ body.easy-read .scenario-btn { font-size: .98rem; min-height: 46px; }
 .brand-en { font-style: normal; font-weight: 600; font-size: .7rem; color: #9dd0ff; letter-spacing: .01em; margin-left: 2px; }
 
 .hero h1 .hero-h-sub { display: block; margin-top: 4px; font-size: .58em; font-weight: 700; color: #b9cdf3; letter-spacing: -.01em; }
+
+/* 모바일 헤더 한 줄 유지: 영문 부제 숨김 · 전체 보기 버튼 축소 */
+@media (max-width: 640px) {
+  .brand-en { display: none; }
+  .brand-text strong { font-size: .98rem; }
+  .nav-map-btn { padding: 8px 11px; font-size: .78rem; }
+  .stage-tabs { padding: 0 0 6px; }
+}
