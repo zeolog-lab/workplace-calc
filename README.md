@@ -1,10 +1,48 @@
-# 제오의 머니맵 (Zeo's MoneyMap) — 직장·투자·노후 실무 계산기 15종 + 실전 가이드·2026 기준표 (2026년 기준)
+# 제오의 머니맵 (Zeo's MoneyMap) — 직장·투자·노후 실무 계산기 15종 + 내 머니맵 통합 요약·실전 가이드·2026 기준표 (2026년 기준)
 
 > 2026-12-20 브랜드 리브랜딩: 사이트명 **제오의 머니맵**(영문 부제 `Zeo's MoneyMap · 2026 공식 기준`), 헤더 로고는 지도·경로 모양의 `M` SVG 심볼.
 
 빌드 도구 없이 바로 열리고 무료 정적 호스팅(GitHub Pages, Cloudflare Pages, Netlify, Vercel 등)에 그대로 올릴 수 있는
 순수 HTML/CSS/JavaScript 계산기 사이트입니다. 모든 계산기는 **`rates-2026.js`의 2026년 공통 기준** 하나를 함께 써서
 계산기 사이에 숫자가 어긋나지 않습니다.
+
+## 내 입력값 자동 이어쓰기 · 내 머니맵 통합 요약 (`/summary`) — 2026-12-21 추가
+
+- **`profile-sync.js`** — 계산기에서 입력한 핵심 공통값을 브라우저 **`localStorage`(`zeo_moneymap_profile_v1`)에만** 저장·복원합니다(서버 전송 없음).
+  - 공통값(만원 단위): `salary`(연봉) ↔ `monthly`(월급 = 연봉÷12, 월급 칸을 직접 고치면 그 값이 최신) · `family`(부양가족) · `children`(자녀) · `savings`(연금저축) · `irp`(IRP)
+  - 연결 칸(실제 HTML id): `sal-amount`·`sal-mode` · `pen-income` · `pen-savings` · `pen-irp` · `sal-family` · `sal-children` · `lv-wage` · `sv-3m`(최근 3개월 임금총액 = 연봉÷4) ↔ `ye-gross` · `ye-family` · `ye-children` · `ye-savings` · `ye-irp` ↔ `hi-amount`·`hi-mode` ↔ `mr-salary`·`mr-family`·`mr-children` ↔ `ue-wage` ↔ `pl-wage`
+  - 각 계산기의 모든 입력값(`fields` 맵)도 기기에 저장해 같은 계산기를 다시 열면 그대로 복원하고, `/summary`가 읽습니다.
+  - **`localStorage`가 비어 있으면 아무것도 바꾸지 않아** HTML 기본 예시값·기존 테스트가 그대로 유지됩니다.
+  - 계산기 13개 페이지 상단에 작은 안내 바 **`내 입력값 자동 이어쓰기 중 · 브라우저에만 저장`** + **`내 머니맵 통합 요약 →`** 링크 + 원클릭 **`저장값 초기화`**(저장값 삭제 후 새로고침 → 기본 예시값) 버튼을 둡니다.
+- **`summary.html` (`/summary`) · `summary.js`** — 내 입력값(없으면 각 계산기 기본 예시값)으로 생애 흐름 4단계를 한 화면에 모읍니다.
+  1. **직장 근무 중**: 예상 월 실수령액 · 연말정산 예상 환급/추가납부(연금저축·IRP 세액공제 반영) · 예상 4대보험료(본인 부담)
+  2. **퇴직·이직 시**: 예상 퇴직금 · 실업급여(구직급여) 총액
+  3. **투자·자산**: 투자 복리 예상 자산(세후) · 해외주식·ISA 예상 절세액
+  4. **노후·연금**: 예상 월 노후 연금(세후) · 지역건보료 변화 요약(직장 부담 → 피부양자/임의계속가입/지역가입자)
+  - 카드마다 **`이 숫자 고치러 가기 →`** 링크(계산기로 이동·수정 후 돌아오면 즉시 갱신), **`요약 텍스트 복사`**(카톡·메모장용 요약문 클립보드 복사), **`저장값 초기화`** 버튼.
+  - 내비게이션: `tools-index.js`의 `GUIDE_PAGES` 맨 앞에 **`내 머니맵 통합 요약`(summary)** 추가 → PC 좌측 사이드바·모바일 전체 서랍의 **`가이드 · 기준` 3종**(통합 요약·실전 가이드·2026 기준표). 모바일 상단 칩은 `통합 요약`.
+- **개인정보처리방침(`privacy.html`)**·모든 페이지 푸터를 갱신: 입력값은 브라우저 `localStorage`에만 저장되고 서버로 전송되지 않으며, `저장값 초기화`로 언제든 지울 수 있다고 명시했습니다.
+
+## 2027년 1월 1일 시행 기준 — 미리 보기 (`rates.html` · `guide.html` · `summary.html`) — 2026-12-21 추가
+
+- **`rates.html#changes-2027`** — ‘2027년 1월 1일 시행 · 달라지는 주요 기준(2026 vs 2027)’ 표 21행 + 미확정·확인 예정 6장 + 2027 공식 출처 카드.
+  - **확정**: 최저임금 10,700원(월 2,236,300원, 고용노동부고시 제2026-60호) · 국민연금 10.0%(본인 5.0%, 법률 제20903호 부칙 제4조) · 건강보험료율 7.19% 동결(건정심 2026.9.8.) · 실업급여 하한 68,480원(8시간·2027.1.1. 이후 이직자) · 배당가산율 11%(2027년 지급분) · 육아휴직급여 상한 변경 없음.
+  - **의결·입법예고·국회 통과(공포 전)**: 장기요양보험료율 0.9994%(13.90%, 장기요양위원회 2026.10.30.) · 2026.12.2. 국회 통과 세법(부양가족 300만/750만원, 월세 1,400만원, 대중교통 40% 우대 폐지, 출산·입양 세액공제 폐지, 주담대 본인 거주 요건, 생산적금융 ISA 신설, 청년 IRP 15%, ISA 전환공제 300만원 합산, 가상자산 2029년 유예).
+  - **미확정(추측하지 않고 표시)**: 2027년 건강보험료 상·하한 고시(12월 말 예정) · 국민연금 기준소득월액 2027년 7월 이후(2027년 3월 말 고시) · 실업급여 상한 103% 연동(입법예고·공포 전) · 고용보험료율 2.0%(시행령 개정 전).
+  - **계산기 전환 안내**: 계산기 15종·`/summary`는 2026년 기준(`rates-2026.js`)을 유지하고, 2027년 1월 초에 `rates-2027.js`로 일괄 전환 예정. 2027년 1~2월의 2026년 귀속 연말정산도 현행 2026년 기준 그대로.
+- **`guide.html#new-year-2027`** — ‘12월 연말 · 2027년 새해 전환기 실전 체크’ 6장(12/31 전 연금·해외주식·ISA 전환·혼인공제 / 1월 급여명세서 4대보험 / 퇴사·실업급여 시점 / 현행 유지 항목 / 2027년 소득분 세법 / 생산적금융 ISA·청년 IRP·배당가산율)과 이동 카드 2개(`rates#changes-2027`·`summary`).
+- **`summary.html`** — 상단에 2027년 시행 기준 요약 안내(2026년 기준 유지·2027년 1월 초 일괄 전환·`rates#changes-2027` 링크).
+- **`rates.html` 3개년 구성(2026-12-21 사용자 피드백 반영)** — 제목·설명을 `2026~2027 공식 기준표`로 확장하고, 히어로 요약 카드(SVG)를 `2025 → 2026 → 2027` 흐름으로 다시 그렸습니다. 메인 비교표는 **2025년 · 2026년 · 2027년(확정·시행 예정) · 근거** 5열(21행, 2027열 `.rate-next-cell` + 상태 배지)로 확장했습니다. `guide.html`에는 같은 2027 안내(로드맵 3곳·Q&A Q1/Q5/Q6/Q9·실수 예고 callout)를 연결했고, 홈·건강보험·실업급여·육아휴직·연말정산·중도퇴사·노후연금·ISA·배당세·주휴연장·해외주식 11개 페이지 상단에 `y27-calc-note` 2027 시행 기준 안내를 넣었습니다. 본문에 노출되던 내부 파일명(`rates-2026.js` 등)은 일반 방문자 눈높이의 `사이트 공통 공식 기준` 등으로 정리했습니다(스크립트 태그는 그대로).
+
+## 실사용자 QA 수정 (2026-12-21, P0·P1·P2)
+
+- **소수(`data-numfmt="dec"`) 키보드 입력·콤마 Backspace (`tools-index.js`)** — 커서 복원을 `digitsBefore`가 아니라 "숫자(+소수 필드는 소수점) 개수" 기준으로 바꾸고, 입력이 문자열 끝이면 커서를 끝에 둡니다. 그래서 `lr-rate`에 `4` → `.` → `2`를 순서대로 쳐도 `4.2`가 되고(월 상환액 1,467,052원), `4.` 상태에서 숫자를 쳐도 소수점 앞으로 튀지 않습니다. 콤마 바로 앞에서 Backspace를 누르면 콤마를 지우지 않고 콤마 앞 숫자를 지웁니다(`30,|000` → `3,000`). `WorkplaceTools.reformatNumberInput`으로 노출합니다.
+- **깨진 링크** — `overtime-pay.html`·`year-end-tax.html`의 `href="salary"` → `./#salary`.
+- **모바일 390px** — 연봉 실수령액 도넛 범례는 ≤480px에서 도넛 아래 전체 너비 한 열로 펼쳐 7자리 금액·% 겹침을 없앴고, `.mini-bar-val`은 줄바꿈을 허용해 396px 넘침을 막았습니다.
+- **표 가로 스크롤 안내** — `enhanceTableScroll()`이 `.table-scroll`이 실제로 넘치는 모바일 화면에서만 `← 좌우로 밀어 전체 표 보기 →`(sticky)와 우측 페이드(`is-scrollable`/`is-scroll-end`)를 표시합니다.
+- **연말정산 예시값 오해 방지** — 카드 상단에 "공제 금액은 예시" 안내를 추가하고, `공제 항목 모두 0으로 비우기`(`#ye-clear-all`) 버튼으로 총급여·가족·자녀는 두고 공제 항목만 0으로 되돌립니다(`extra-app2.js clearYearEndDeductions`).
+- **육아휴직 180일 요건** — `pl-insured` 미체크 시 배지·부제에 `수급 요건 미충족(180일 미만)`을 표시합니다.
+- **모드 전환 자동 환산** — 건강보험 연간↔월(÷12/×12), 주휴·연장 시급↔월급(×209/÷209) 전환 시 값을 자동 환산합니다.
 
 ## 계산기 15종
 
@@ -101,9 +139,11 @@
 | `payroll-table-2026.js` | 2026년 근로소득 간이세액표 원문 데이터(646개 구간 × 공제대상가족 1~11명 = 7,106개 값 + 10,000천원 초과 산식용 기준값) |
 | `privacy.html` | 개인정보처리방침 (로컬 계산·입력값 미수집, Google AdSense 광고 쿠키 안내, 문의처) — `/privacy` 주소로도 열림 |
 | `robots.txt` | 검색 로봇 크롤링 허용 및 sitemap.xml 위치 안내 |
-| `sitemap.xml` | 메인(`/`)·실전 가이드(`/guide`)·2026 기준표(`/rates`)·계산기 페이지 12종·개인정보처리방침(`/privacy`) 사이트맵 (**16개 URL**) |
-| `tests/test-calculations.py` | 계산 코어 검증 (rates-2026 공통 기준 일치·4대메뉴 15종+가이드 2종 IA·연계 흐름·연금 설계·해외주식 양도세·ISA 코어, `/guide`·`/rates` HTML 수치 일치 및 sitemap 16 URL 포함) |
-| `tests/test-dom-smoke.py` | HTML의 id·기본값·checked를 재현한 가짜 DOM으로 15종 페이지·`guide.html`·`rates.html` 렌더·이벤트·초기화·프리셋 칩·프리미엄 네비게이션(PC 사이드바·가이드·기준 섹션·모바일 5탭·서랍·시트·PWA)·IA 스모크 테스트 |
+| `profile-sync.js` | **내 입력값 자동 이어쓰기** — 공통값(연봉·월급·가족·자녀·연금저축·IRP)과 각 계산기 입력값을 브라우저 `localStorage`(`zeo_moneymap_profile_v1`)에만 저장·복원, 계산기 상단 안내 바·`저장값 초기화` 버튼 |
+| `summary.html` · `summary.js` | **내 머니맵 통합 요약 (`/summary`)** — 4단계 카드(직장·퇴직·투자·노후), `이 숫자 고치러 가기 →`, `요약 텍스트 복사`, `저장값 초기화`, 2027 전환 안내 |
+| `sitemap.xml` | 메인(`/`)·내 머니맵 통합 요약(`/summary`)·실전 가이드(`/guide`)·2026 기준표(`/rates`)·계산기 페이지 12종·개인정보처리방침(`/privacy`) 사이트맵 (**17개 URL**) |
+| `tests/test-calculations.py` | 계산 코어 검증 (rates-2026 공통 기준 일치·4대메뉴 15종+가이드 3종 IA·연계 흐름·연금 설계·해외주식 양도세·ISA 코어, `/guide`·`/rates` HTML 수치 일치, `profile-sync` 공통값 변환·`/summary` 통합 계산, 2027 시행 기준 섹션·3개년 비교표·전 페이지 2027 연계·QA 수정, sitemap 17 URL 포함 · 571 checks) |
+| `tests/test-dom-smoke.py` | HTML의 id·기본값·checked·data-numfmt를 재현한 가짜 DOM + 커서·`localStorage` 스텁으로 15종 페이지·`guide.html`·`rates.html`·`summary.html` 렌더·이벤트·초기화·프리셋 칩·프리미엄 네비게이션·연계 이어쓰기·소수점 입력/콤마 Backspace·연말정산 비우기·육아휴직 180일·모드 환산·IA 스모크 테스트 (580 checks) |
 | `tests/test-visual-charts.py` | 도넛·게이지·비율 바·SVG 비교 차트(14·15번째 포함) 시각화 데이터(순수 함수) 검증 |
 
 ### 스크립트 로드 순서 (모든 페이지 공통)
@@ -111,6 +151,7 @@
 <script src="rates-2026.js"></script>          <!-- 1. 2026년 공통 기준 (반드시 먼저) -->
 <script src="payroll-table-2026.js"></script>  <!-- 2. 간이세액표 (연봉·연말정산·중도퇴사 페이지) -->
 <script src="tools-index.js"></script>         <!-- 3. 메뉴·관련 링크 -->
+<script src="profile-sync.js"></script>        <!-- 3.5 내 입력값 자동 이어쓰기 (계산기 페이지·/summary) -->
 <script src="app.js"></script>                 <!-- 또는 extra-app.js / extra-app2.js -->
 ```
 `rates-2026.js` 없이 계산 스크립트를 부르면 "rates-2026.js를 먼저 불러와 주세요" 오류로 바로 알립니다.
@@ -130,7 +171,7 @@ python3 -m http.server 8000
 **Cloudflare Pages 주소(`https://workplace-calc.pages.dev/`)** 로 모든 페이지의 `canonical`·`og:url`·`og:image`와 `robots.txt`·`sitemap.xml`·`privacy.html`의 주소가 설정되어 있습니다.
 
 ### Cloudflare Pages (현재 운영)
-1. Cloudflare 대시보드 → **Compute → Workers & Pages → workplace-calc → Create deployment → Production** 에서 사이트 파일만 담은 zip(`uploads/workplace-calc-tools7.zip`: HTML(`guide.html`·`rates.html` 포함)·CSS·JS·`assets/`·`robots.txt`·`sitemap.xml`, README·tests 제외)을 업로드합니다.
+1. Cloudflare 대시보드 → **Compute → Workers & Pages → workplace-calc → Create deployment → Production** 에서 사이트 파일만 담은 zip(`uploads/workplace-calc-tools8.zip`: HTML(`summary.html`·`guide.html`·`rates.html` 포함)·CSS·JS(`profile-sync.js`·`summary.js` 포함)·`assets/`·`robots.txt`·`sitemap.xml`, README·tests 제외)을 업로드합니다.
 2. 프로젝트 이름 `workplace-calc` → `https://workplace-calc.pages.dev/` 주소에 반영됩니다.
 3. 저장소 동기화 사본은 `deploys/workplace-calc/` (GitHub `zeolog-lab/workplace-calc` `main`·`gh-pages` 브랜치).
 
@@ -148,6 +189,7 @@ python3 -m pip install quickjs
 python3 web-tools/workplace-calc/tests/test-calculations.py
 python3 web-tools/workplace-calc/tests/test-dom-smoke.py
 python3 web-tools/workplace-calc/tests/test-visual-charts.py
+# 2026-12-21 기준 전체 1,281 checks PASS / 0 FAIL
 ```
 
 ## 2026년 적용 기준 · 출처 (최종 확인 2026-12-20)
@@ -219,6 +261,8 @@ python3 web-tools/workplace-calc/tests/test-visual-charts.py
 - 출처: [국가법령정보센터 소득세법 제129조](https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20260101&joNo=012900&lsClsCd=L&lsId=prec20260101&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11), [소득세법 제47조의2](https://www.law.go.kr/LSW/lsLinkProc.do?joNo=004702&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11), [소득세법 제64조의4](https://www.law.go.kr/LSW/lsLinkProc.do?joNo=006404&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11), [국세청 연금소득](https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7889), [국민연금공단 노령연금·감액](https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do?menuId=MN24001118), [국민연금법 제63조의2](https://law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1028327819), [보건복지부 감액 기준 상향 보도자료(2026.6.16.)](https://www.korea.kr/news/policyNewsView.do?newsId=148966620), [보건복지부 2026년 A값 3,193,511원](https://kiri.or.kr/PDF/weeklytrend/20260202/trend20260202_6.pdf), [국민건강보험공단 지역가입자 부과체계](https://www.nhis.or.kr/nhis/policy/wbhada07910p01.do), [지역보험료 모의계산](https://www.nhis.or.kr/nhis/minwon/retrieveLocalCalcView.do), [피부양자 소득·재산요건](https://www.nhis.or.kr/nhis/policy/wbhada07400m01.do), [임의계속가입 안내](https://www.nhis.or.kr/nhis/policy/wbhada05100m01.do), [2026년도 보험료율 기준 안내](https://www.nhis.or.kr/nhis/together/wbhaea01000m01.do?articleNo=11008009&mode=view)
 
 ## 해마다 갱신할 곳 (2027년 기준으로 바꿀 때)
+
+> 2026-12-21 기준으로 2027년 확정치(최저임금 10,700원·국민연금 10.0%·건강보험 7.19% 동결·실업급여 하한 68,480원 등)와 확정 단계는 `rates.html#changes-2027`에 정리해 두었습니다. 미확정 항목(2027년 건강보험 상·하한 고시, 국민연금 7월 이후 상·하한, 실업급여 상한 103% 연동, 고용보험료율 2.0%)은 확정·공포 후에 반영합니다. 2027년 1월 초 전환 시 `rates-2026.js`를 `rates-2027.js`로 새로 만들고(2026년 귀속 연말정산·기존 테스트를 위해 2026 파일은 보존), 계산기 15종·`/summary`가 새 파일을 읽도록 바꿉니다.
 
 1. **`rates-2026.js` 한 파일**의 2026년 상수(4대보험 요율·최저임금·연금계좌 한도·연말정산 공제·주휴/연장·육아휴직·중도퇴사)를 새 해 기준으로 바꿉니다. `app.js`·`extra-app.js`·`extra-app2.js`에는 숫자를 따로 두지 않았습니다.
 2. `payroll-table-2026.js`(간이세액표)를 새 시행령 별표 2 값으로 교체합니다.

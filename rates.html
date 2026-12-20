@@ -78,20 +78,21 @@
 
     <section class="page-head page-head--rates">
       <div class="page-head-copy">
-        <p class="page-kicker">2026년 공식 기준표 · 2026년 12월 21일 최종 확인</p>
-        <h1>2026년 공식 기준표</h1>
+        <p class="page-kicker">2026~2027 공식 기준표 · 2026년 12월 21일 최종 확인</p>
+        <h1>2026~2027 공식 기준표</h1>
         <p class="page-lead">
-          이 사이트의 15종 계산기가 함께 쓰는 <strong>2026년 요율·한도·상수</strong>를 한 표로 모았습니다.
-          <strong>2025년과 달라진 점</strong>을 나란히 비교하고, 숫자마다 <strong>1차 공식 출처</strong>와 적용 시점을 밝혔습니다.
-          모든 수치는 사이트 공통 기준 파일 <code>rates-2026.js</code>와 100% 일치합니다.
+          이 사이트의 15종 계산기가 함께 쓰는 <strong>2026년 요율·한도·상수</strong>와, <strong>2027년 1월 1일 시행이 확정·의결된 기준</strong>을 한 표로 모았습니다.
+          <strong>2025년 · 2026년 · 2027년(확정·시행 예정)</strong>을 나란히 비교하고, 숫자마다 <strong>1차 공식 출처</strong>와 적용 시점을 밝혔습니다.
+          모든 수치는 사이트 공통 공식 기준과 100% 일치합니다.
         </p>
         <ul class="page-points">
-          <li>파란색·굵은 글씨가 <strong>2026년 적용값</strong>, 흐린 글씨가 2025년 값입니다.</li>
+          <li>흐린 글씨가 <strong>2025년</strong>, 파란색·굵은 글씨가 <strong>2026년 적용값</strong>, 초록·금색 표시가 <strong>2027년(확정·시행 예정)</strong> 값입니다.</li>
           <li>“변동 없음”으로 표시한 항목도 근거 법령과 한도는 그대로 확인할 수 있게 적었습니다.</li>
+          <li><strong>2027년 1월 1일 시행</strong> 기준은 3개년 비교표의 2027년 열과 아래 <a href="#changes-2027">2026 vs 2027 상세 비교표</a>에 상태(확정·의결·미확정)와 함께 정리했습니다. 계산기는 2027년 1월 초 일괄 전환 예정입니다.</li>
         </ul>
       </div>
       <figure class="hub-figure">
-        <svg viewBox="0 0 360 300" role="img" aria-label="2026년 핵심 요율 요약: 최저임금 10,320원, 국민연금 4.75%, 건강보험 3.595%, 실업급여 상한 68,100원">
+        <svg viewBox="0 0 360 300" role="img" aria-label="2025·2026·2027년 핵심 요율 비교: 최저임금 10,700원, 국민연금 5.0%, 실업급여 하한 68,480원, 장기요양 13.90%">
           <defs>
             <linearGradient id="hubBgRates" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stop-color="#13294e"/><stop offset="1" stop-color="#0b1933"/>
@@ -102,24 +103,28 @@
           </defs>
           <rect width="360" height="300" rx="20" fill="url(#hubBgRates)"/>
           <circle cx="326" cy="34" r="110" fill="#d4af37" opacity=".09"/>
-          <text x="24" y="34" font-size="12" font-weight="800" fill="#e6cf8a" letter-spacing="1">2026 vs 2025</text>
-          <text x="24" y="56" font-size="17" font-weight="800" fill="#f4f8ff">올해 달라진 핵심 숫자</text>
-          <rect x="24" y="76" width="312" height="44" rx="11" fill="#ffffff" opacity=".06" stroke="#d4af37" stroke-opacity=".26"/>
-          <text x="38" y="95" font-size="11" font-weight="700" fill="#c9d6ea">최저임금 시간급</text>
-          <text x="322" y="95" text-anchor="end" font-size="14" font-weight="800" fill="#e6c869">10,320원</text>
-          <text x="38" y="111" font-size="9.5" fill="#93a6c4">2025년 10,030원 → +290원</text>
-          <rect x="24" y="126" width="312" height="44" rx="11" fill="#ffffff" opacity=".06" stroke="#d4af37" stroke-opacity=".26"/>
-          <text x="38" y="145" font-size="11" font-weight="700" fill="#c9d6ea">국민연금 · 건강보험 (근로자)</text>
-          <text x="322" y="145" text-anchor="end" font-size="14" font-weight="800" fill="#e6c869">4.75% · 3.595%</text>
-          <text x="38" y="161" font-size="9.5" fill="#93a6c4">2025년 4.5% · 3.545% → 각각 인상</text>
-          <rect x="24" y="176" width="312" height="44" rx="11" fill="#ffffff" opacity=".06" stroke="#d4af37" stroke-opacity=".26"/>
-          <text x="38" y="195" font-size="11" font-weight="700" fill="#c9d6ea">실업급여 1일 상한 / 하한(8시간)</text>
-          <text x="322" y="195" text-anchor="end" font-size="14" font-weight="800" fill="#e6c869">68,100 · 66,048원</text>
-          <text x="38" y="211" font-size="9.5" fill="#93a6c4">2025년 66,000 · 64,192원</text>
-          <rect x="24" y="226" width="312" height="44" rx="11" fill="#ffffff" opacity=".06" stroke="#d4af37" stroke-opacity=".26"/>
-          <text x="38" y="245" font-size="11" font-weight="700" fill="#c9d6ea">장기요양보험료율 (건강보험 대비)</text>
-          <text x="322" y="245" text-anchor="end" font-size="14" font-weight="800" fill="#e6c869">13.14%</text>
-          <text x="38" y="261" font-size="9.5" fill="#93a6c4">2025년 12.95% → +0.19%p</text>
+          <text x="24" y="30" font-size="12" font-weight="800" fill="#e6cf8a" letter-spacing="1">2025 → 2026 → 2027</text>
+          <text x="24" y="52" font-size="16.5" font-weight="800" fill="#f4f8ff">올해와 내년, 달라지는 핵심 숫자</text>
+          <rect x="24" y="66" width="312" height="52" rx="11" fill="#ffffff" opacity=".06" stroke="#d4af37" stroke-opacity=".26"/>
+          <text x="38" y="84" font-size="10.5" font-weight="700" fill="#c9d6ea">최저임금 시간급</text>
+          <text x="322" y="84" text-anchor="end" font-size="13" font-weight="800" fill="#8fe0b0">10,700원 (확정)</text>
+          <text x="38" y="99" font-size="9.2" fill="#93a6c4">2025년 10,030 → 2026년 10,320 → 2027년 10,700원</text>
+          <text x="38" y="111" font-size="9.2" fill="#93a6c4">월 환산: 2,156,880 → 2,236,300원 (209시간)</text>
+          <rect x="24" y="124" width="312" height="52" rx="11" fill="#ffffff" opacity=".06" stroke="#d4af37" stroke-opacity=".26"/>
+          <text x="38" y="142" font-size="10.5" font-weight="700" fill="#c9d6ea">국민연금 · 건강보험 (근로자 본인)</text>
+          <text x="322" y="142" text-anchor="end" font-size="13" font-weight="800" fill="#8fe0b0">5.0% · 3.595% (확정)</text>
+          <text x="38" y="157" font-size="9.2" fill="#93a6c4">국민연금 4.5% → 4.75% → 5.0% (총 10.0%)</text>
+          <text x="38" y="169" font-size="9.2" fill="#93a6c4">건강보험 3.545% → 3.595% → 3.595% 동결 (총 7.19%)</text>
+          <rect x="24" y="182" width="312" height="52" rx="11" fill="#ffffff" opacity=".06" stroke="#d4af37" stroke-opacity=".26"/>
+          <text x="38" y="200" font-size="10.5" font-weight="700" fill="#c9d6ea">실업급여 1일 하한(8시간) · 상한</text>
+          <text x="322" y="200" text-anchor="end" font-size="13" font-weight="800" fill="#8fe0b0">68,480원 (확정)</text>
+          <text x="38" y="215" font-size="9.2" fill="#93a6c4">하한 64,192 → 66,048 → 68,480원 (2027년 이직자)</text>
+          <text x="38" y="227" font-size="9.2" fill="#93a6c4">상한 68,100원 유지 → 하한이 상한보다 높아짐(역전)</text>
+          <rect x="24" y="240" width="312" height="52" rx="11" fill="#ffffff" opacity=".06" stroke="#d4af37" stroke-opacity=".26"/>
+          <text x="38" y="258" font-size="10.5" font-weight="700" fill="#c9d6ea">장기요양보험료율 (건강보험 대비)</text>
+          <text x="322" y="258" text-anchor="end" font-size="13" font-weight="800" fill="#f0c975">13.90% (의결)</text>
+          <text x="38" y="273" font-size="9.2" fill="#93a6c4">2025년 12.95% → 2026년 13.14% → 2027년 13.90%</text>
+          <text x="38" y="285" font-size="9.2" fill="#93a6c4">소득 대비 0.9448% → 0.9994% · 시행령 개정 전</text>
         </svg>
       </figure>
     </section>
@@ -148,12 +153,13 @@
     </div>
 
     <nav class="hub-toc" aria-label="기준표 목차">
-      <a href="#changes"><span>01</span>2025→2026 비교표</a>
-      <a href="#more-changes"><span>02</span>그 밖의 변경점</a>
-      <a href="#sources"><span>03</span>1차 공식 출처</a>
-      <a href="#principles"><span>04</span>운영 원칙·면책</a>
-      <a href="#about"><span>05</span>머니맵 소개</a>
-      <a href="guide"><span>06</span>실전 가이드</a>
+      <a href="#changes"><span>01</span>2025→2027 비교표</a>
+      <a href="#changes-2027"><span>02</span>2027 변경점</a>
+      <a href="#more-changes"><span>03</span>그 밖의 변경점</a>
+      <a href="#sources"><span>04</span>1차 공식 출처</a>
+      <a href="#principles"><span>05</span>운영 원칙·면책</a>
+      <a href="#about"><span>06</span>머니맵 소개</a>
+      <a href="guide"><span>07</span>실전 가이드</a>
     </nav>
 
     <!-- ============================================================
@@ -163,155 +169,177 @@
       <header class="hub-sec-head">
         <span class="hub-sec-no">01</span>
         <div>
-          <h2 id="sec-changes-title">2025년 → 2026년 달라진 핵심 요율 비교표</h2>
-          <p>모든 2026년 값은 <code>rates-2026.js</code>와 같습니다. 표는 좌우로 밀어서 볼 수 있습니다.</p>
+          <h2 id="sec-changes-title">2025년 → 2027년 핵심 요율 3개년 비교표</h2>
+          <p><strong>2025년 · 2026년 · 2027년(확정·시행 예정)</strong>을 나란히 비교합니다. 2026년 값은 사이트 공통 공식 기준과 100% 일치하고, 2027년은 2026년 12월 21일 기준으로 <strong>확정·의결·입법예고된 내용만</strong> 상태 배지와 함께 담았습니다. 표는 좌우로 밀어서 볼 수 있습니다.</p>
         </div>
       </header>
 
       <div class="card hub-card">
         <div class="table-scroll">
           <table class="rate-table hub-rate-table">
-            <caption>2026년 요율·한도 비교 (2026.12.21. 최종 확인)</caption>
+            <caption>2025 → 2026 → 2027년 요율·한도 비교 (2026.12.21. 최종 확인)</caption>
             <thead>
               <tr>
                 <th scope="col">항목</th>
                 <th scope="col">2025년</th>
                 <th scope="col">2026년</th>
+                <th scope="col">2027년 (확정·시행 예정)</th>
                 <th scope="col">변화 · 적용 시점 · 근거</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="tr-group"><th colspan="4">최저임금 · 4대보험</th></tr>
+              <tr class="tr-group"><th colspan="5">최저임금 · 4대보험</th></tr>
               <tr>
                 <th scope="row">최저임금 (시간급)</th>
                 <td class="rate-old">10,030원</td>
                 <td class="rate-new">10,320원</td>
+                <td class="rate-next-cell"><span class="rate-next">10,700원</span><br><small>월 2,236,300원</small> <span class="y27-status is-ok">확정</span></td>
                 <td class="src-cell">+290원(+2.89%) · 2026.1.1. · 월 환산 2,156,880원(209시간) · 고용노동부 고시 제2025-47호</td>
               </tr>
               <tr>
                 <th scope="row">국민연금 보험료율 (근로자 본인)</th>
                 <td class="rate-old">4.5% (총 9%)</td>
                 <td class="rate-new">4.75% (총 9.5%)</td>
+                <td class="rate-next-cell"><span class="rate-next">5.0% (총 10.0%)</span> <span class="y27-status is-ok">확정</span></td>
                 <td class="src-cell">+0.25%p · 2026.1.1. · 2026년부터 매년 0.5%p씩 2033년 13%까지 인상 · 국민연금법 · 기준소득월액 41만~659만원(2026.7.~2027.6.)</td>
               </tr>
               <tr>
                 <th scope="row">건강보험료율 (근로자 본인)</th>
                 <td class="rate-old">3.545% (총 7.09%)</td>
                 <td class="rate-new">3.595% (총 7.19%)</td>
+                <td class="rate-next-cell"><span class="rate-next">3.595% (총 7.19%) 동결</span> <span class="y27-status is-ok">확정</span></td>
                 <td class="src-cell">+0.05%p(총 +0.1%p, +1.48%) · 2026.1.1. · 국민건강보험법 시행령 · 보수월액 280,667~127,725,731원</td>
               </tr>
               <tr>
                 <th scope="row">장기요양보험료율 (건강보험료 대비)</th>
                 <td class="rate-old">12.95% (0.9182%)</td>
                 <td class="rate-new">13.14% (0.9448%)</td>
+                <td class="rate-next-cell"><span class="rate-next">13.90% (0.9994%)</span> <span class="y27-status is-mid">의결·입법예고</span></td>
                 <td class="src-cell">+0.19%p(+2.90%) · 2026.1.1. · 보건복지부 2026년도 장기요양보험료율 의결(2025.11.4.)</td>
               </tr>
               <tr>
                 <th scope="row">고용보험 (실업급여분, 근로자)</th>
                 <td class="rate-old">0.9% (총 1.8%)</td>
                 <td class="rate-new">0.9% (총 1.8%)</td>
+                <td class="rate-next-cell"><span class="rate-next">1.0% (총 2.0%) 추진</span> <span class="y27-status is-no">미확정</span></td>
                 <td class="src-cell"><span class="rate-same">변동 없음</span> · 65세 이상 부과 제외 · 고용보험법 · 산재보험은 사업주 전액 부담</td>
               </tr>
               <tr>
                 <th scope="row">비과세 식대 · 보육수당</th>
                 <td class="rate-old">식대 월 20만원</td>
                 <td class="rate-new">식대 · 보육수당 자녀 1인당 월 20만원</td>
+                <td class="rate-next-cell"><span class="rate-next">동일</span> <span class="rate-same">현행 유지</span></td>
                 <td class="src-cell">2026.1.1. 보육수당 비과세가 근로자 1인당 → 자녀 1인당 월 20만원으로 확대 · 소득세법 제12조</td>
               </tr>
 
-              <tr class="tr-group"><th colspan="4">실업급여 · 국민연금</th></tr>
+              <tr class="tr-group"><th colspan="5">실업급여 · 국민연금</th></tr>
               <tr>
                 <th scope="row">실업급여 1일 상한액</th>
                 <td class="rate-old">66,000원</td>
                 <td class="rate-new">68,100원</td>
+                <td class="rate-next-cell"><span class="rate-next">68,100원 유지</span> <span class="y27-status is-no">개정안 70,568원 · 미확정</span></td>
                 <td class="src-cell">+2,100원 · 2026.1.1. 이후 이직자 · 기초일액 상한 110,000→113,500원 × 60% · 고용보험법 시행령 제68조</td>
               </tr>
               <tr>
                 <th scope="row">실업급여 1일 하한액 (8시간)</th>
                 <td class="rate-old">64,192원</td>
                 <td class="rate-new">66,048원</td>
+                <td class="rate-next-cell"><span class="rate-next">68,480원</span> <span class="y27-status is-ok">확정</span></td>
                 <td class="src-cell">+1,856원 · 최저임금 10,320원 × 80% × 8시간 · 2026.1.1. 이후 이직자 · 지급일수 120~270일</td>
               </tr>
               <tr>
                 <th scope="row">국민연금 A값</th>
                 <td class="rate-old">3,089,062원</td>
                 <td class="rate-new">3,193,511원</td>
+                <td class="rate-next-cell"><span class="rate-next">발표 전</span> <span class="y27-status is-no">미확정</span></td>
                 <td class="src-cell">+3.4% · 2026년 신규 수급자 기준 · 보건복지부 2026년 A값 고시</td>
               </tr>
               <tr>
                 <th scope="row">국민연금 소득활동 감액</th>
                 <td class="rate-old">5구간 (월 100만원 초과분부터 감액)</td>
                 <td class="rate-new">A값+200만원 초과분만 감액</td>
+                <td class="rate-next-cell"><span class="rate-next">현행 유지</span> <span class="y27-status is-no">추가 개정 미확인</span></td>
                 <td class="src-cell">2026.6.17. 시행 · 1·2구간 폐지, 15%·20%·25% 3구간 · 최대 5년, 노령연금의 1/2 한도 · 국민연금법 제63조의2</td>
               </tr>
               <tr>
                 <th scope="row">국민연금 조기·연기</th>
                 <td class="rate-old">조기 연 6% 감액 / 연기 연 7.2% 가산</td>
                 <td class="rate-new">동일</td>
+                <td class="rate-next-cell"><span class="rate-next">동일</span> <span class="rate-same">현행 유지</span></td>
                 <td class="src-cell"><span class="rate-same">변동 없음</span> · 최대 5년 · 1969년생 이후 65세 정상 수령 · 국민연금법 제62조·제63조의2</td>
               </tr>
 
-              <tr class="tr-group"><th colspan="4">연금계좌 · 해외주식 · ISA</th></tr>
+              <tr class="tr-group"><th colspan="5">연금계좌 · 해외주식 · ISA</th></tr>
               <tr>
                 <th scope="row">연금계좌 세액공제 한도</th>
                 <td class="rate-old">연금저축 600만 / 합산 900만원</td>
                 <td class="rate-new">연금저축 600만 / 합산 900만원</td>
+                <td class="rate-next-cell"><span class="rate-next">600만 / 900만원 유지 · 청년 IRP 15%</span> <span class="y27-status is-mid">국회 통과·공포 전</span></td>
                 <td class="src-cell"><span class="rate-same">변동 없음</span> · 공제율 16.5%(총급여 5,500만 이하)·13.2% · 최대 148.5만원 · 소득세법 제59조의3</td>
               </tr>
               <tr>
                 <th scope="row">사적연금 종신계약 원천징수세율</th>
                 <td class="rate-old">4% (지방세 포함 4.4%)</td>
                 <td class="rate-new">3% (지방세 포함 3.3%)</td>
+                <td class="rate-next-cell"><span class="rate-next">3% 유지</span> <span class="rate-same">현행 유지</span></td>
                 <td class="src-cell">2026.1.1. 이후 연금 수령분 · 소득세법 제129조①5호의2(2025.12.23. 개정)</td>
               </tr>
               <tr>
                 <th scope="row">이연퇴직소득 연금수령 감면</th>
                 <td class="rate-old">10년 이하 70% / 10년 초과 60%</td>
                 <td class="rate-new">10년 이하 70% / 10년 초과~20년 이하 60% / 20년 초과 50%</td>
+                <td class="rate-next-cell"><span class="rate-next">동일</span> <span class="rate-same">현행 유지</span></td>
                 <td class="src-cell">2026.1.1. 이후 연금 수령분 · 소득세법 제129조①5호의3</td>
               </tr>
               <tr>
                 <th scope="row">사적연금 분리과세 기준</th>
                 <td class="rate-old">연 1,500만원 이하 나이별 세율(5.5·4.4·3.3%)</td>
                 <td class="rate-new">동일</td>
+                <td class="rate-next-cell"><span class="rate-next">연 1,500만원 유지</span> <span class="rate-same">현행 유지</span></td>
                 <td class="src-cell"><span class="rate-same">변동 없음</span> · 초과 시 전액 종합과세 또는 16.5% 분리과세 선택 · 소득세법 제14조③9호·제64조의4</td>
               </tr>
               <tr>
                 <th scope="row">해외주식 양도소득 기본공제·세율</th>
                 <td class="rate-old">250만원 / 22%</td>
                 <td class="rate-new">250만원 / 22%</td>
+                <td class="rate-next-cell"><span class="rate-next">250만원 / 22% 유지</span> <span class="rate-same">현행 유지</span></td>
                 <td class="src-cell"><span class="rate-same">변동 없음</span> · 소득세 20%+지방세 2% · 같은 해 결제분 손익통산(이월 없음) · 다음 해 5.1.~5.31. 신고 · 소득세법 제103조·제104조</td>
               </tr>
               <tr>
                 <th scope="row">중개형 ISA 비과세·분리과세</th>
                 <td class="rate-old">일반 200만 / 서민·농어민 400만원, 초과 9.9%</td>
                 <td class="rate-new">일반 200만 / 서민·농어민 400만원, 초과 9.9%</td>
+                <td class="rate-next-cell"><span class="rate-next">기존 ISA 유지 + 생산적금융 ISA 신설</span> <span class="y27-status is-mid">국회 통과·공포 전</span></td>
                 <td class="src-cell"><span class="rate-same">변동 없음</span> · 일반 과세계좌 15.4%(소득세 14%+지방세 1.4%)와 비교 · 연 납입 2,000만원·총 1억원·의무 3년 · 만기 60일 내 연금 전환 시 10%(최대 300만원) 추가 세액공제 · 조세특례제한법 제91조의18</td>
               </tr>
 
-              <tr class="tr-group"><th colspan="4">육아휴직 · 연말정산</th></tr>
+              <tr class="tr-group"><th colspan="5">육아휴직 · 연말정산</th></tr>
               <tr>
                 <th scope="row">육아휴직급여 상한</th>
                 <td class="rate-old">1~3개월 250만 / 4~6개월 200만 / 7개월~ 160만원</td>
                 <td class="rate-new">1~3개월 250만 / 4~6개월 200만 / 7개월~ 160만원</td>
+                <td class="rate-next-cell"><span class="rate-next">동일 (변경 없음)</span> <span class="rate-same">확정된 개정 없음</span></td>
                 <td class="src-cell">상한 동일 · 2026.9.18. 시행 개정으로 임신 중인 여성·배우자 육아휴직도 부모함께육아휴직제 적용 · 사후지급금 폐지(2025.1.1. 이후 휴직기간부터) · 하한 70만원 · 고용보험법 시행령 제95조·제95조의3</td>
               </tr>
               <tr>
                 <th scope="row">자녀세액공제 대상 나이</th>
                 <td class="rate-old">8세 이상</td>
                 <td class="rate-new">9세 이상 (2017년생 제외)</td>
+                <td class="rate-next-cell"><span class="rate-next">9세 이상 유지 · 출산·입양 공제 폐지</span> <span class="y27-status is-mid">국회 통과·공포 전</span></td>
                 <td class="src-cell">2026년 귀속부터 9세 이상, 2017년생은 2030년 귀속부터 · 1명 25만·2명 55만·3명 이상 +40만원 · 소득세법 제59조의2(2026.4.21. 개정)</td>
               </tr>
               <tr>
                 <th scope="row">신용카드 등 소득공제 자녀 가산</th>
                 <td class="rate-old">기본한도 300만 / 250만원 (자녀 가산 없음)</td>
                 <td class="rate-new">20세 이하 자녀 1명 50만(7,000만 초과 25만), 최대 2명</td>
+                <td class="rate-next-cell"><span class="rate-next">자녀 가산 유지 · 대중교통 40% 우대 폐지</span> <span class="y27-status is-mid">국회 통과·공포 전</span></td>
                 <td class="src-cell">2026.1.1. 이후 사용분부터 · 기본한도 350만/400만원(7,000만 초과 275만/300만원) · 조세특례제한법 제126조의2</td>
               </tr>
               <tr>
                 <th scope="row">혼인세액공제</th>
                 <td class="rate-old">50만원 (2024~2026 혼인신고, 생애 1회)</td>
                 <td class="rate-new">50만원 (2026년이 마지막 해)</td>
+                <td class="rate-next-cell"><span class="rate-next">없음 (2026.12.31. 마지막)</span> <span class="rate-same">기한 연장 없음</span></td>
                 <td class="src-cell">2026.12.31.까지 혼인신고분 · 조세특례제한법 제92조</td>
               </tr>
             </tbody>
@@ -321,11 +349,225 @@
     </section>
 
     <!-- ============================================================
-         02. 2026년 그 밖에 달라진 제도
+         02. 2027년 1월 1일 시행 — 달라지는 주요 기준 (2026 vs 2027)
+         ============================================================ -->
+    <section class="hub-section" id="changes-2027" aria-labelledby="sec-changes-2027-title">
+      <header class="hub-sec-head">
+        <span class="hub-sec-no">02</span>
+        <div>
+          <h2 id="sec-changes-2027-title">2027년 1월 1일 시행 · 달라지는 주요 기준 (2026 vs 2027)</h2>
+          <p>2026년 12월 21일 기준 <strong>공식 고시·법령·의결</strong>로 확인된 2027년 기준만 담았습니다. 단계가 다른 항목은 ‘상태’ 열에 <span class="y27-status is-ok">확정</span>·<span class="y27-status is-mid">의결·입법예고</span>·<span class="y27-status is-no">미확정</span>으로 표시했습니다.</p>
+        </div>
+      </header>
+
+      <div class="callout is-warn hub-notice y27-notice">
+        <strong>계산기 전환 안내:</strong> 지금 계산기 15종과 <a href="summary">내 머니맵 통합 요약</a>은 <strong>2026년 공식 기준</strong>으로 동작합니다.
+        2027년 1월 초에 2027년 확정 기준을 반영해 계산기·요약을 <strong>일괄 전환</strong>할 예정이며,
+        그 전까지 2026년 귀속 급여·연말정산·퇴직·노후 계산 결과는 이 페이지의 2026년 값을 그대로 사용합니다.
+        2027년 1~2월에 하는 <strong>2026년 귀속 연말정산도 현행 2026년 기준</strong>입니다.
+      </div>
+
+      <div class="card hub-card y27-card">
+        <div class="table-scroll">
+          <table class="rate-table hub-rate-table y27-table">
+            <caption>2027년 시행 기준 비교 (2026.12.21. 확인 · 확정치만 사용)</caption>
+            <thead>
+              <tr>
+                <th scope="col">항목</th>
+                <th scope="col">2026년</th>
+                <th scope="col">2027년</th>
+                <th scope="col">상태 · 적용 시점 · 근거</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="tr-group"><th colspan="4">임금 · 4대보험</th></tr>
+              <tr>
+                <th scope="row">최저임금 (시간급)</th>
+                <td class="rate-old">10,320원</td>
+                <td class="rate-new">10,700원</td>
+                <td class="src-cell"><span class="y27-status is-ok">확정</span> +380원(+3.68%) · 2027.1.1.~12.31. · 월 환산 2,236,300원(209시간) · 고용노동부고시 제2026-60호(2026.8.5.)</td>
+              </tr>
+              <tr>
+                <th scope="row">국민연금 보험료율 (근로자 본인)</th>
+                <td class="rate-old">4.75% (총 9.5%)</td>
+                <td class="rate-new">5.0% (총 10.0%)</td>
+                <td class="src-cell"><span class="y27-status is-ok">확정</span> +0.25%p · 2027년 1월분부터 · 국민연금법(법률 제20903호) 부칙 제4조 · 2033년 총 13%(본인 6.5%)까지 매년 0.5%p 인상</td>
+              </tr>
+              <tr>
+                <th scope="row">국민연금 기준소득월액 상·하한</th>
+                <td class="rate-old">41만 ~ 659만원 (2026.7.~2027.6.)</td>
+                <td class="rate-new">2027년 1~6월 동일 · 7월 이후 미확정</td>
+                <td class="src-cell"><span class="y27-status is-no">미확정</span> 보건복지부고시 제2026-31호(2026.7.1.~2027.6.30.) · 2027년 7월분부터 적용할 새 상·하한은 2027년 3월 말까지 고시 예정</td>
+              </tr>
+              <tr>
+                <th scope="row">건강보험료율 (근로자 본인)</th>
+                <td class="rate-old">3.595% (총 7.19%)</td>
+                <td class="rate-new">3.595% (총 7.19%) 동결</td>
+                <td class="src-cell"><span class="y27-status is-ok">확정</span> 건강보험정책심의위원회 의결(2026.9.8.) · 지역가입자 재산보험료부과점수당 211.5원 유지 · 요율 그대로, 장기요양보험료만 인상</td>
+              </tr>
+              <tr>
+                <th scope="row">장기요양보험료율 (건강보험료 대비)</th>
+                <td class="rate-old">13.14% (0.9448%)</td>
+                <td class="rate-new">13.90% (0.9994%)</td>
+                <td class="src-cell"><span class="y27-status is-mid">의결 · 입법예고</span> 장기요양위원회 의결(2026.10.30.) · 시행령 개정안 입법예고(2026.11.10.~12.14.) 후 공포 전 · 세대당 월평균 19,029원 → 20,129원(+1,100원)</td>
+              </tr>
+              <tr>
+                <th scope="row">건강보험 보수월액보험료 상·하한</th>
+                <td class="rate-old">상한 9,183,480원 · 하한 20,160원 (노사 합산)</td>
+                <td class="rate-new">2027년분 미고시</td>
+                <td class="src-cell"><span class="y27-status is-no">미확정</span> 현행 보건복지부고시 제2025-222호(재검토기한 2026.12.31.) · 매년 12월 말 고시(2025년은 12.24.) · 근로자 본인 몫은 2026년 기준 상한 4,591,740원·하한 10,080원</td>
+              </tr>
+              <tr>
+                <th scope="row">고용보험 실업급여 보험료율</th>
+                <td class="rate-old">1.8% (근로자 0.9%)</td>
+                <td class="rate-new">2.0% (근로자 1.0%) 추진</td>
+                <td class="src-cell"><span class="y27-status is-no">미확정</span> 고용보험 제도개편 방안(2026.9.1.) · 시행령 개정 전이라 현행 조문은 1.8% 그대로 · 확정 전에는 급여명세서 0.9%가 기준</td>
+              </tr>
+
+              <tr class="tr-group"><th colspan="4">실업급여 · 육아휴직</th></tr>
+              <tr>
+                <th scope="row">실업급여(구직급여) 하한 (1일 · 8시간)</th>
+                <td class="rate-old">66,048원</td>
+                <td class="rate-new">68,480원</td>
+                <td class="src-cell"><span class="y27-status is-ok">확정 최저임금 기준</span> 10,700원 × 8시간 × 80% · <strong>이직일 기준</strong> 2027.1.1. 이후 이직자 · 고용보험법 제45조④·제46조① · 6시간 51,360원 · 4시간 34,240원</td>
+              </tr>
+              <tr>
+                <th scope="row">실업급여(구직급여) 상한 (1일)</th>
+                <td class="rate-old">68,100원</td>
+                <td class="rate-new">68,100원 유지 (개정안 약 70,568원)</td>
+                <td class="src-cell"><span class="y27-status is-no">미확정</span> 현행 고용보험법 시행령 제68조(기초일액 113,500원×60%) · 하한의 103% 연동 개정안은 입법예고(2026.9.22.) 후 공포 전 · 2027년에는 하한 68,480원이 상한보다 높아져 법 제46조②에 따라 하한 지급</td>
+              </tr>
+              <tr>
+                <th scope="row">육아휴직급여 월 상한</th>
+                <td class="rate-old">250 / 200 / 160만원 (하한 70만원)</td>
+                <td class="rate-new">변경 없음 (현행 유지)</td>
+                <td class="src-cell"><span class="y27-status is-ok">확정된 개정 없음</span> 고용보험법 시행령 제95조·제95조의3(2026.9.18. 시행) · 6+6 부모육아휴직제 250~450만원·한부모 300만원 유지 · 사후지급금 폐지 유지</td>
+              </tr>
+
+              <tr class="tr-group"><th colspan="4">2027년 시행 세법 개정 (2026.12.2. 국회 의결 · 공포 전)</th></tr>
+              <tr>
+                <th scope="row">부양가족 기본공제 소득요건</th>
+                <td class="rate-old">소득금액 100만원 (총급여 500만원)</td>
+                <td class="rate-new">소득금액 300만원 (총급여 750만원)</td>
+                <td class="src-cell"><span class="y27-status is-mid">국회 통과 · 공포 전</span> 2027년 과세기간부터(2028년 초 정산 반영) · 소득세법 제50조 · 2026년 귀속 연말정산에는 종전 기준</td>
+              </tr>
+              <tr>
+                <th scope="row">월세 세액공제 대상 월세 한도</th>
+                <td class="rate-old">연 1,000만원</td>
+                <td class="rate-new">연 1,400만원</td>
+                <td class="src-cell"><span class="y27-status is-mid">국회 통과 · 공포 전</span> 2027년분부터 · 공제율 15%(총급여 5,500만원 이하 17%) · 청년(15~34세) 17%는 2027~2029년 지급분 · 2028년 초 정산 반영</td>
+              </tr>
+              <tr>
+                <th scope="row">신용카드 등 소득공제</th>
+                <td class="rate-old">대중교통 40% 별도 공제</td>
+                <td class="rate-new">대중교통 별도 40% 공제 폐지 · 신용카드 15% · 체크·현금영수증 30%</td>
+                <td class="src-cell"><span class="y27-status is-mid">국회 통과 · 공포 전</span> 2027년 사용분부터(2028년 초 정산 반영) · 조세특례제한법 제126조의2</td>
+              </tr>
+              <tr>
+                <th scope="row">출산 · 입양 세액공제</th>
+                <td class="rate-old">첫째 30 · 둘째 50 · 셋째 이상 70만원</td>
+                <td class="rate-new">폐지 (2027.1.1. 전 출산·입양 신고분은 종전)</td>
+                <td class="src-cell"><span class="y27-status is-mid">국회 통과 · 공포 전</span> 소득세법 제59조의2 제3항 · 2028년 초 정산부터 미적용</td>
+              </tr>
+              <tr>
+                <th scope="row">혼인 세액공제</th>
+                <td class="rate-old">50만원 (2026.12.31.까지 혼인신고분)</td>
+                <td class="rate-new">기한 연장 없음 (2027년 신규 혼인신고분 없음)</td>
+                <td class="src-cell"><span class="y27-status is-mid">국회 통과</span> 조세특례제한법 제92조 · <strong>12월 31일 전 혼인신고</strong>를 마쳐야 2026년 귀속 공제 가능</td>
+              </tr>
+              <tr>
+                <th scope="row">주택담보대출 이자 소득공제</th>
+                <td class="rate-old">무주택 세대주 요건</td>
+                <td class="rate-new">대출받은 본인이 실제 거주해야 공제</td>
+                <td class="src-cell"><span class="y27-status is-mid">국회 통과 · 공포 전</span> 2027년 지급분부터 · 그 전 대출은 2029.12.31.까지 현행 · 취학·요양·근무 형편 등 예외</td>
+              </tr>
+              <tr>
+                <th scope="row">생산적금융 ISA (신설)</th>
+                <td class="rate-old">없음</td>
+                <td class="rate-new">이자·배당 전액 비과세 · 연 2,000만원 · 총 2억원 · 청년 납입액 10% 소득공제(연 200만원 한도)</td>
+                <td class="src-cell"><span class="y27-status is-mid">국회 통과 · 공포 전</span> 2027.1.1. 이후 가입분 · 3년 이상 유지 · 국내 상장주식·국내 주식형 펀드 등 국내 자산 · 청년은 15~34세·총급여 7,500만원(종합소득 6,300만원) 이하 · 계좌 출시는 2027년 하반기 예정 · 기존 ISA 조건은 현행 유지</td>
+              </tr>
+              <tr>
+                <th scope="row">청년 퇴직연금(IRP) 세액공제율</th>
+                <td class="rate-old">12% (총급여 5,500만원 이하 15%)</td>
+                <td class="rate-new">청년은 소득 수준과 무관하게 15%</td>
+                <td class="src-cell"><span class="y27-status is-mid">국회 통과 · 공포 전</span> 2027.1.1. 이후 퇴직연금계좌 납입분 · 소득세법 제59조의3 · 연금저축계좌·한도(연금저축 600만·합산 900만원)는 그대로</td>
+              </tr>
+              <tr>
+                <th scope="row">배당가산율 (Gross-up)</th>
+                <td class="rate-old">10%</td>
+                <td class="rate-new">11%</td>
+                <td class="src-cell"><span class="y27-status is-ok">확정</span> 2027.1.1. 이후 지급분 · 소득세법 제17조(2025.12.23. 개정) · 금융소득 2,000만원 초과 배당에 적용</td>
+              </tr>
+              <tr>
+                <th scope="row">ISA 만기 연금계좌 전환 추가 세액공제</th>
+                <td class="rate-old">기존 ISA 전환액 10% (최대 300만원)</td>
+                <td class="rate-new">생산적금융 ISA도 포함 · 직전 2개 과세기간 적용액과 합산해 300만원 한도</td>
+                <td class="src-cell"><span class="y27-status is-mid">국회 통과 · 공포 전</span> 2027.1.1. 이후 연금계좌 납입분 · 소득세법 제59조의3 제3항·제4항</td>
+              </tr>
+              <tr>
+                <th scope="row">가상자산 소득 과세</th>
+                <td class="rate-old">2027.1.1. 시행 예정</td>
+                <td class="rate-new">2년 추가 유예 (2029.1.1. 시행)</td>
+                <td class="src-cell"><span class="y27-status is-mid">국회 통과 · 공포 전</span> 소득세법 부칙 · 손실 3년 이월공제 신설</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="y27-foot">※ ‘국회 통과 · 공포 전’ 항목은 2026.12.2. 국회 본회의 의결 후 12.11. 정부 이송까지 마친 상태입니다. 공포·시행령으로 세부가 달라질 수 있어 중요한 결정 전에는 법령 원문과 국세청·공단 안내를 확인하세요.</p>
+      </div>
+
+      <div class="hub-sec-head y27-subhead">
+        <span class="hub-sec-no">+</span>
+        <div>
+          <h2>2027년 아직 확정되지 않은 항목 · 확인 예정</h2>
+          <p>공식 확인되지 않은 수치는 추측하지 않고 ‘미확정’으로 두었습니다. 확정·고시되는 대로 이 표와 계산기 기준을 갱신합니다.</p>
+        </div>
+      </div>
+      <div class="note-grid">
+        <article class="note-card">
+          <h3><span class="date-chip">12월 말 고시 예정</span>2027년 건강보험료 상·하한</h3>
+          <p>직장가입자 보수월액보험료 상한 9,183,480원·하한 20,160원(노사 합산)은 2026년 적용 고시(제2025-222호) 값입니다. 2027년분 고시는 아직 나오지 않았고, 현행 고시 재검토기한이 2026년 12월 31일입니다. 2025년에는 12월 24일 고시됐습니다.</p>
+        </article>
+        <article class="note-card">
+          <h3><span class="date-chip">2027년 3월 말 고시</span>국민연금 기준소득월액 2027년 7월 이후</h3>
+          <p>2026년 7월~2027년 6월분은 하한 41만원·상한 659만원(보건복지부고시 제2026-31호)으로 확정됐습니다. 2027년 7월분부터 적용할 새 상·하한은 2027년 3월 말까지 고시되며, 10% 요율은 그대로여도 고액·저액 구간은 7월에 보험료가 다시 달라질 수 있습니다.</p>
+        </article>
+        <article class="note-card">
+          <h3><span class="date-chip">입법예고 · 공포 전</span>실업급여 상한 103% 연동</h3>
+          <p>상한을 하한의 103%로 연동하는 고용보험법 시행령 개정안이 2026년 9월 22일 입법예고됐지만 12월 21일 현재 공포 전입니다. 개정안대로면 2027년 상한은 약 70,568원입니다. 현행 시행령만 보면 상한 68,100원이 하한 68,480원(8시간)보다 낮아 법 제46조②에 따라 하한을 지급합니다.</p>
+        </article>
+        <article class="note-card">
+          <h3><span class="date-chip">시행령 개정 전</span>고용보험료율 1.8% → 2.0%</h3>
+          <p>고용노동부 「고용보험 제도개편 방안」(2026.9.1.)은 2027년 실업급여 계정 보험료율을 1.8%에서 2.0%(근로자·사업주 각 0.9% → 1.0%)로 올리는 안을 담았습니다. 시행령 개정·공포 전이라 현행 법령은 1.8%(근로자 0.9%)입니다. 구직급여 주 6일 지급 방식 변경도 법률 개정이 남아 있습니다.</p>
+        </article>
+        <article class="note-card">
+          <h3><span class="date-chip">확정된 변경 없음</span>육아휴직급여 상한</h3>
+          <p>2027년 1월부터 육아휴직급여 상한(1~3개월 250만·4~6개월 200만·7개월~ 160만원, 하한 70만원)을 올린다는 확정 개정은 없습니다. 2026년 9월 1일 제도개편 방안에도 상한 변경은 없고, 고용보험 미가입 프리랜서 등의 육아수당 신설안은 별도 예산·국회 심의 사항입니다.</p>
+        </article>
+        <article class="note-card">
+          <h3><span class="date-chip">2026년 귀속 기준</span>2027년 1~2월 연말정산은 그대로</h3>
+          <p>2027년 초에 하는 2026년 귀속 연말정산은 현행 2026년 기준(자녀세액공제 9세 이상, 신용카드 자녀 가산, 혼인세액공제 2026년 혼인신고분)을 그대로 적용합니다. 이 표의 ‘2027년’ 세법 항목은 2027년 소득·사용·지급분부터 적용되어 2028년 초 정산에 처음 반영됩니다.</p>
+        </article>
+      </div>
+
+      <div class="hub-cta-row">
+        <a class="hub-cta" href="guide#new-year-2027">
+          <span>
+            <strong>12월 연말 · 2027년 새해 전환기 실전 체크 보기</strong>
+            <small>1월 급여명세서·퇴사·실업급여 시점·세법 변경 포인트를 순서대로</small>
+          </span>
+          <span class="hc-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03. 2026년 그 밖에 달라진 제도
          ============================================================ -->
     <section class="hub-section" id="more-changes" aria-labelledby="sec-more-title">
       <header class="hub-sec-head">
-        <span class="hub-sec-no">02</span>
+        <span class="hub-sec-no">03</span>
         <div>
           <h2 id="sec-more-title">2026년 그 밖에 달라진 제도</h2>
           <p>요율표에는 한 줄로 적었지만 실무에서 놓치기 쉬운 개정 사항입니다.</p>
@@ -377,11 +619,11 @@
     </section>
 
     <!-- ============================================================
-         03. 1차 공식 출처 아카이브
+         04. 1차 공식 출처 아카이브
          ============================================================ -->
     <section class="hub-section" id="sources" aria-labelledby="sec-sources-title">
       <header class="hub-sec-head">
-        <span class="hub-sec-no">03</span>
+        <span class="hub-sec-no">04</span>
         <div>
           <h2 id="sec-sources-title">1차 공식 출처 아카이브</h2>
           <p>숫자의 원문을 직접 확인할 수 있도록 기관별 공식 페이지와 법령 원문을 모았습니다. 링크는 새 창으로 열립니다.</p>
@@ -443,15 +685,29 @@
             <li><a href="https://www.law.go.kr/법령/근로기준법/제56조" target="_blank" rel="noopener">근로기준법 제56조 (연장·야간·휴일 가산수당)</a></li>
           </ul>
         </article>
+        <article class="source-card source-card--y27">
+          <h3>2027년 시행 기준 · 공식 출처 (2026.12.21. 확인)</h3>
+          <ul>
+            <li><a href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000283564" target="_blank" rel="noopener">고용노동부고시 제2026-60호 — 2027년 적용 최저임금 고시 (10,700원)</a></li>
+            <li><a href="https://www.law.go.kr/법령/국민연금법" target="_blank" rel="noopener">국민연금법(법률 제20903호) 부칙 제4조 — 2027년 보험료율 5.0%(총 10.0%)</a></li>
+            <li><a href="https://www.law.go.kr/법령/국민건강보험법시행령/제44조" target="_blank" rel="noopener">국민건강보험법 시행령 제44조 — 보험료율 7.19% 동결</a></li>
+            <li><a href="https://www.mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=380579&amp;mid=a10607030000" target="_blank" rel="noopener">보건복지부 — 2026년 제5차 장기요양위원회 (2027년 0.9994% · 13.90%)</a></li>
+            <li><a href="https://www.law.go.kr/admRulLsInfoR.do?admRulSeq=2100000274228" target="_blank" rel="noopener">보건복지부고시 제2026-31호 — 국민연금 기준소득월액 41만~659만원</a></li>
+            <li><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">고용보험법 제45조·제46조 — 구직급여 하한(2027년 68,480원)과 상한</a></li>
+            <li><a href="https://moel.go.kr/common/downloadFile.do?bbs_id=12&amp;bbs_seq=19866&amp;file_ext=pdf&amp;file_seq=20260900092" target="_blank" rel="noopener">고용노동부 — 고용보험 제도개편 방안 (2026.9.1.)</a></li>
+            <li><a href="https://likms.assembly.go.kr/bill/main.do" target="_blank" rel="noopener">국회 의안정보시스템 — 소득세법 대안(2223414)·조세특례제한법 대안(2223419), 2026.12.2. 의결</a></li>
+            <li><a href="https://down.kacpta.or.kr/PDF/%28Part%201%29%202027%20%EB%8B%AC%EB%9D%BC%EC%A7%80%EB%8A%94%20%EC%84%B8%EA%B8%88%EC%A0%9C%EB%8F%84.pdf" target="_blank" rel="noopener">한국세무사회 — 2027 달라지는 세금제도</a></li>
+          </ul>
+        </article>
       </div>
     </section>
 
     <!-- ============================================================
-         04. 사이트 운영 원칙 · 면책 고지
+         05. 사이트 운영 원칙 · 면책 고지
          ============================================================ -->
     <section class="hub-section" id="principles" aria-labelledby="sec-principles-title">
       <header class="hub-sec-head">
-        <span class="hub-sec-no">04</span>
+        <span class="hub-sec-no">05</span>
         <div>
           <h2 id="sec-principles-title">사이트 운영 원칙 · 면책 고지</h2>
           <p>제오의 머니맵이 어떤 기준으로 숫자를 관리하고, 무엇을 보장하지 않는지 밝힙니다.</p>
@@ -464,7 +720,7 @@
           <ul class="principle-list">
             <li><strong>무료 · 회원가입 없음</strong> — 모든 계산기와 가이드를 로그인 없이 무료로 이용할 수 있습니다.</li>
             <li><strong>입력값은 브라우저 안에서만</strong> — 급여·자산 등 입력값은 서버로 전송·저장되지 않으며, 계산은 기기 안에서 끝납니다.</li>
-            <li><strong>단일 기준 파일</strong> — 15종 계산기가 <code>rates-2026.js</code> 하나의 2026년 요율·한도·상수를 함께 사용해 계산기마다 숫자가 어긋나지 않습니다.</li>
+            <li><strong>하나의 공통 기준</strong> — 15종 계산기가 사이트 공통 공식 기준 하나(2026년 요율·한도·상수)를 함께 사용해 계산기마다 숫자가 어긋나지 않습니다.</li>
             <li><strong>1차 출처 표기</strong> — 각 계산기와 이 기준표에 법령 조문·기관 고시·공식 페이지를 함께 적습니다.</li>
             <li><strong>기준일과 갱신</strong> — 2026년 12월 21일 기준으로 최종 확인했으며, 법령·요율 개정이 확인되면 기준 파일과 기준표를 먼저 갱신합니다.</li>
             <li><strong>운영 비용</strong> — 사이트는 향후 Google AdSense 등 광고 수익으로 운영 비용을 충당할 수 있으며, 광고가 연결되기 전에는 광고 영역이 표시되지 않습니다.</li>
@@ -484,11 +740,11 @@
     </section>
 
     <!-- ============================================================
-         05. 제오의 머니맵 소개
+         06. 제오의 머니맵 소개
          ============================================================ -->
     <section class="hub-section" id="about" aria-labelledby="sec-about-title">
       <header class="hub-sec-head">
-        <span class="hub-sec-no">05</span>
+        <span class="hub-sec-no">06</span>
         <div>
           <h2 id="sec-about-title">제오의 머니맵 소개</h2>
           <p>직장인·퇴직자·노후 설계자를 위한 2026년 공식 기준 무료 실무 계산기 15종과 실전 정보 허브입니다.</p>
@@ -584,7 +840,7 @@
           세법과 요율은 개정될 수 있으므로, 계약·신고·정산 등 중요한 의사결정 전에는 반드시 공식 기관의 자료와 원문을 확인하시기 바랍니다.
           이 사이트는 정부 기관 또는 공공기관과 무관하며, 정보의 이용으로 발생한 손해에 대해 책임지지 않습니다.
         </p>
-        <p class="footer-privacy">입력한 금액·날짜는 브라우저에서만 계산되며 서버로 전송되거나 저장되지 않습니다. · <a href="privacy">개인정보처리방침</a></p>
+        <p class="footer-privacy">입력한 금액·날짜는 브라우저 안에서만 계산되고, 입력값 자동 이어쓰기 값은 이 브라우저에만 저장됩니다(서버 전송 없음). 저장값 초기화로 언제든 지울 수 있습니다. · <a href="privacy">개인정보처리방침</a></p>
       </div>
 
       <div class="footer-sources">
