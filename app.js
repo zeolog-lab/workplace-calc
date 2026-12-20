@@ -381,6 +381,85 @@
     };
   }
 
+  /* ---------- 3-7. 시각화 데이터 (순수 함수) ---------- */
+  function buildSalaryDonut(salaryResult) {
+    var gross = Math.max(0, safeNumber(salaryResult && salaryResult.monthlyGross, 0));
+    var net = Math.max(0, safeNumber(salaryResult && salaryResult.netMonthly, 0));
+    var ins = Math.max(0, safeNumber(salaryResult && salaryResult.ins && salaryResult.ins.total, 0));
+    var tax = Math.max(0, safeNumber(salaryResult && salaryResult.tax && salaryResult.tax.total, 0));
+    function ratio(v) { return gross > 0 ? Math.max(0, Math.min(1, v / gross)) : 0; }
+    return {
+      gross: gross,
+      takeHomeRatio: gross > 0 ? Math.max(0, Math.min(1, net / gross)) : 0,
+      segments: [
+        { key: 'net', label: '실수령', value: net, ratio: ratio(net) },
+        { key: 'ins', label: '4대보험', value: ins, ratio: ratio(ins) },
+        { key: 'tax', label: '세금', value: tax, ratio: ratio(tax) }
+      ]
+    };
+  }
+
+  function buildPensionGauge(pensionResult) {
+    var cap = RATES_2026.pension.totalCap; // 900만원
+    var contrib = Math.max(0, safeNumber(pensionResult && pensionResult.eligibleTotal, 0));
+    var credit = Math.max(0, safeNumber(pensionResult && pensionResult.credit, 0));
+    return {
+      scale: cap,
+      contrib: contrib,
+      credit: credit,
+      contribRatio: cap > 0 ? Math.min(contrib / cap, 1) : 0,
+      creditRatio: cap > 0 ? Math.min(credit / cap, 1) : 0,
+      refundRate: contrib > 0 ? credit / contrib : 0
+    };
+  }
+
+  function buildLeaveViz(leaveResult) {
+    var total = Math.max(0, safeNumber(leaveResult && leaveResult.totalDays, 0));
+    var rawUsed = Math.max(0, safeNumber(leaveResult && leaveResult.usedDays, 0));
+    var used = total > 0 ? Math.min(total, rawUsed) : rawUsed;
+    var unused = Math.max(0, safeNumber(leaveResult && leaveResult.unusedDays, 0));
+    var denom = total > 0 ? total : (used + unused);
+    return {
+      totalDays: total,
+      usedDays: used,
+      unusedDays: unused,
+      usedRatio: denom > 0 ? Math.min(1, used / denom) : 0,
+      unusedRatio: denom > 0 ? Math.min(1, unused / denom) : 0,
+      unusedShare: total > 0 ? Math.min(1, unused / total) : 0
+    };
+  }
+
+  function buildSeveranceViz(sevResult) {
+    var r = sevResult || {};
+    var pay3m = Math.max(0, safeNumber(r.pay3m, 0));
+    var bonus = Math.max(0, safeNumber(r.bonusAdded, 0));
+    var leave = Math.max(0, safeNumber(r.leaveAdded, 0));
+    var total = Math.max(0, safeNumber(r.threeMonthTotal, 0));
+    function ratio(v) { return total > 0 ? Math.max(0, Math.min(1, v / total)) : 0; }
+    var years = Math.max(0, safeNumber(r.years, 0));
+    var serviceScale = Math.max(10, Math.ceil(years / 5) * 5);
+    var dailyAvg = Math.max(0, safeNumber(r.dailyAvg, 0));
+    var dailyOrdinary = (r.dailyOrdinary === null || r.dailyOrdinary === undefined)
+      ? null : Math.max(0, safeNumber(r.dailyOrdinary, 0));
+    var wageScale = Math.max(dailyAvg, dailyOrdinary || 0, 1);
+    return {
+      years: years,
+      serviceScale: serviceScale,
+      serviceRatio: serviceScale > 0 ? Math.min(1, years / serviceScale) : 0,
+      total: total,
+      composition: [
+        { key: 'pay', label: '급여', value: pay3m, ratio: ratio(pay3m) },
+        { key: 'bonus', label: '상여금 가산', value: bonus, ratio: ratio(bonus) },
+        { key: 'leave', label: '연차수당 가산', value: leave, ratio: ratio(leave) }
+      ],
+      dailyAvg: dailyAvg,
+      dailyOrdinary: dailyOrdinary,
+      avgRatio: wageScale > 0 ? dailyAvg / wageScale : 0,
+      ordinaryRatio: dailyOrdinary !== null && wageScale > 0 ? dailyOrdinary / wageScale : 0,
+      appliedBy: r.appliedBy === 'ordinary' ? 'ordinary' : 'average'
+    };
+  }
+
   var Core = {
     RATES_2026: RATES_2026,
     floorTo: floorTo,
@@ -392,7 +471,11 @@
     calcWithholding: calcWithholding,
     calcSalary: calcSalary,
     calcAnnualLeave: calcAnnualLeave,
-    calcSeverance: calcSeverance
+    calcSeverance: calcSeverance,
+    buildSalaryDonut: buildSalaryDonut,
+    buildPensionGauge: buildPensionGauge,
+    buildLeaveViz: buildLeaveViz,
+    buildSeveranceViz: buildSeveranceViz
   };
   global.WorkplaceCalc = Core;
 
@@ -444,6 +527,99 @@
     if (raw === '') return null;
     var n = Number(raw);
     return isFinite(n) ? n : null;
+  }
+
+  /* ---------- 4-0. 차트 렌더 함수 ---------- */
+  var DONUT_R = 72;
+  function renderSalaryDonut(res) {
+    var data = buildSalaryDonut(res);
+    var C = 2 * Math.PI * DONUT_R;
+    var byKey = {};
+    data.segments.forEach(function (s) { byKey[s.key] = s; });
+    var offset = 0;
+    ['net', 'ins', 'tax'].forEach(function (key) {
+      var seg = byKey[key];
+      var len = Math.max(0, Math.min(1, seg.ratio)) * C;
+      var arc = $('sal-arc-' + key);
+      if (arc && arc.style) {
+        arc.style.strokeDasharray = len.toFixed(2) + ' ' + Math.max(0, C - len).toFixed(2);
+        arc.style.strokeDashoffset = (-offset).toFixed(2);
+      }
+      offset += len;
+    });
+    setText('sal-donut-pct', res.monthlyGross > 0 ? pct(data.takeHomeRatio, 1) : '0%');
+    $('sal-donut-legend').innerHTML = data.segments.map(function (s) {
+      return '<li><i class="dot dot-' + s.key + '"></i>' +
+        '<span class="dl-name">' + s.label + '</span>' +
+        '<b>' + won(s.value) + '</b>' +
+        '<em>' + pct(s.ratio, 1) + '</em></li>';
+    }).join('');
+  }
+
+  function renderPensionGauge(res) {
+    var g = buildPensionGauge(res);
+    var contribBar = $('pen-gauge-contrib-bar');
+    if (contribBar) contribBar.style.width = (g.contribRatio * 100).toFixed(1) + '%';
+    var creditBar = $('pen-gauge-credit-bar');
+    if (creditBar) creditBar.style.width = (g.creditRatio * 100).toFixed(1) + '%';
+    setText('pen-gauge-contrib-val', manLabel(g.contrib));
+    setText('pen-gauge-credit-val', won(g.credit));
+    setText('pen-gauge-rate', '환급률 ' + (res.lowBracket ? '16.5%' : '13.2%'));
+    var gaugeEl = $('pen-gauge');
+    if (gaugeEl) gaugeEl.classList.toggle('is-full', g.contribRatio >= 1);
+  }
+
+  function renderLeaveViz(res) {
+    var v = buildLeaveViz(res);
+    setText('lv-viz-badge', v.totalDays > 0 ? '미사용 ' + pct(v.unusedShare, 1) : '연차 없음');
+    setText('lv-viz-total', '발생 ' + formatDec(res.totalDays) + '일');
+    setText('lv-viz-used', '사용 ' + formatDec(v.usedDays) + '일');
+    setText('lv-viz-unused', '미사용 ' + formatDec(v.unusedDays) + '일');
+    var usedSeg = $('lv-seg-used');
+    if (usedSeg) usedSeg.style.width = (v.usedRatio * 100).toFixed(1) + '%';
+    var unusedSeg = $('lv-seg-unused');
+    if (unusedSeg) unusedSeg.style.width = (v.unusedRatio * 100).toFixed(1) + '%';
+    setText('lv-leg-used', formatDec(v.usedDays) + '일 (' + pct(v.usedRatio, 0) + ')');
+    setText('lv-leg-unused', formatDec(v.unusedDays) + '일 (' + pct(v.unusedRatio, 0) + ')');
+    setText('lv-viz-note', '1일 통상임금 ' + won(res.dailyOrdinary) + ' × 미사용 ' + formatDec(res.unusedDays) + '일 = ' + won(res.pay));
+    var stackEl = $('lv-viz-stack');
+    if (stackEl) stackEl.setAttribute('aria-label', '발생 연차 ' + formatDec(res.totalDays) + '일 중 사용 ' + formatDec(v.usedDays) + '일, 미사용 ' + formatDec(v.unusedDays) + '일');
+  }
+
+  function renderSeveranceViz(res) {
+    var v = buildSeveranceViz(res);
+    setText('sv-service-badge', '약 ' + res.years.toFixed(1) + '년');
+    setText('sv-service-label', formatInt(res.days) + '일 · 약 ' + res.years.toFixed(1) + '년');
+    var svcBar = $('sv-service-bar');
+    if (svcBar) svcBar.style.width = (v.serviceRatio * 100).toFixed(1) + '%';
+    var ticksHtml = '';
+    var steps = Math.max(2, Math.round(v.serviceScale / 5));
+    for (var i = 0; i <= steps; i++) {
+      var yr = v.serviceScale * i / steps;
+      ticksHtml += '<span>' + formatDec(yr) + (i === steps ? '년' : '') + '</span>';
+    }
+    $('sv-service-ticks').innerHTML = ticksHtml;
+
+    setText('sv-wage-total-label', won(res.threeMonthTotal));
+    var comp = {};
+    v.composition.forEach(function (c) { comp[c.key] = c; });
+    [['pay', 'sv-seg-pay', 'sv-comp-pay'], ['bonus', 'sv-seg-bonus', 'sv-comp-bonus'], ['leave', 'sv-seg-leave', 'sv-comp-leave']].forEach(function (t) {
+      var segEl = $(t[1]);
+      if (segEl) segEl.style.width = (comp[t[0]].ratio * 100).toFixed(1) + '%';
+      setText(t[2], won(comp[t[0]].value));
+    });
+    var stackEl = $('sv-wage-stack');
+    if (stackEl) stackEl.setAttribute('aria-label', '3개월 임금총액 ' + won(res.threeMonthTotal) + ' 중 급여 ' + won(res.pay3m) + ', 상여금 가산 ' + won(res.bonusAdded) + ', 연차수당 가산 ' + won(res.leaveAdded));
+
+    var avgBar = $('sv-avg-bar');
+    if (avgBar) avgBar.style.width = (v.avgRatio * 100).toFixed(1) + '%';
+    setText('sv-avg-val', won(Math.round(v.dailyAvg)));
+    var ordBar = $('sv-ord-bar');
+    if (ordBar) ordBar.style.width = (v.dailyOrdinary !== null ? v.ordinaryRatio * 100 : 0).toFixed(1) + '%';
+    setText('sv-ord-val', v.dailyOrdinary !== null ? won(v.dailyOrdinary) : '미입력');
+    setText('sv-wage-applied-label', res.appliedBy === 'ordinary' ? '통상임금 적용' : '평균임금 적용');
+    var vizEl = $('sv-viz');
+    if (vizEl) vizEl.classList.toggle('is-ordinary', res.appliedBy === 'ordinary');
   }
 
   /* ---------- 4-1. 연금 세액공제 렌더 ---------- */
@@ -508,17 +684,8 @@
     }
     $('pen-room-msg').innerHTML = msg;
 
-    // 900만원 한도 채움 비율 프로그레스 바
-    var capTotal = RATES_2026.pension.totalCap;
-    var fillRatio = capTotal > 0 ? Math.min(res.eligibleTotal / capTotal, 1) : 0;
-    var meterEl = $('pen-limit-meter');
-    if (meterEl) meterEl.classList.toggle('is-full', fillRatio >= 1);
-    var fillEl = $('pen-limit-fill');
-    if (fillEl) fillEl.style.width = (fillRatio * 100).toFixed(1) + '%';
-    var barEl = $('pen-limit-bar');
-    if (barEl) barEl.setAttribute('aria-valuenow', String(Math.round(res.eligibleTotal)));
-    var limitLabelEl = $('pen-limit-label');
-    if (limitLabelEl) limitLabelEl.textContent = manLabel(res.eligibleTotal) + ' / 900만원 · ' + pct(fillRatio, 1);
+    // 900만원 한도 기준 납입액 · 세액공제 비교 게이지
+    renderPensionGauge(res);
 
     syncPresetChips('pen-income');
     syncPresetChips('pen-savings');
@@ -549,16 +716,8 @@
     setText('sal-net', won(res.netMonthly));
     setText('sal-net-sub', '연간 실수령액 ' + won(res.netAnnual) + ' · 월 급여 총액 ' + won(res.monthlyGross));
 
-    // 비율 막대
-    if (res.monthlyGross > 0) {
-      $('sal-bar-net').style.width = (res.netMonthly / res.monthlyGross * 100).toFixed(2) + '%';
-      $('sal-bar-ins').style.width = (res.ins.total / res.monthlyGross * 100).toFixed(2) + '%';
-      $('sal-bar-tax').style.width = (res.tax.total / res.monthlyGross * 100).toFixed(2) + '%';
-    } else {
-      $('sal-bar-net').style.width = '0%';
-      $('sal-bar-ins').style.width = '0%';
-      $('sal-bar-tax').style.width = '0%';
-    }
+    // SVG 도넛 차트 (실수령 · 4대보험 · 세금)
+    renderSalaryDonut(res);
 
     $('sal-snapshot').innerHTML =
       '<span>월 급여 총액 <b>' + won(res.monthlyGross) + '</b></span>' +
@@ -629,6 +788,7 @@
 
     setText('lv-pay', won(res.pay));
     setText('lv-pay-sub', '미사용 ' + formatDec(res.unusedDays) + '일 × 1일 통상임금 ' + won(res.dailyOrdinary));
+    renderLeaveViz(res);
 
     var rows = [
       { k: '월 통상임금', sub: '기본급 + 매월 고정 수당', v: won(res.monthlyOrdinary) },
@@ -680,6 +840,7 @@
       setText('sv-pay', '—');
       setText('sv-pay-sub', '입사일과 퇴사일을 올바르게 입력해 주세요. (퇴사일은 입사일 이후)');
       $('sv-breakdown').innerHTML = '';
+      $('sv-viz').hidden = true;
       var wEl0 = $('sv-warning');
       wEl0.hidden = false;
       wEl0.className = 'callout is-danger';
@@ -691,6 +852,8 @@
     setText('sv-pay', won(res.pay));
     setText('sv-pay-sub', '재직 ' + formatInt(res.days) + '일(약 ' + res.years.toFixed(1) + '년) · 1일 ' +
       (res.appliedBy === 'ordinary' ? '통상임금' : '평균임금') + ' ' + won(Math.round(res.applied)) + ' 기준');
+    $('sv-viz').hidden = false;
+    renderSeveranceViz(res);
 
     var rows = [
       { k: '재직일수', sub: '입사일 ~ 마지막 근무일 (양일 포함)', v: formatInt(res.days) + '일 (' + res.years.toFixed(2) + '년)' },
@@ -736,6 +899,16 @@
 
   /* ---------- 4-5. 탭 · 초기화 · 이벤트 ---------- */
   var mainTabs = Array.prototype.slice.call(document.querySelectorAll('.tabs .tab'));
+  function syncBottomNav(name) {
+    // 바텀 내비게이션은 '퇴직금' 항목이 연차·퇴직금(work) 탭 전체를 대표한다.
+    var key = name === 'work' ? 'severance' : name;
+    var items = document.querySelectorAll('.bnav-item');
+    Array.prototype.slice.call(items).forEach(function (btn) {
+      var on = btn.getAttribute('data-bnav') === key;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-current', on ? 'page' : 'false');
+    });
+  }
   function activateTab(name) {
     mainTabs.forEach(function (btn) {
       var on = btn.getAttribute('data-tab') === name;
@@ -745,6 +918,7 @@
       var panel = $('panel-' + btn.getAttribute('data-tab'));
       if (panel) panel.hidden = !on;
     });
+    syncBottomNav(name);
   }
   mainTabs.forEach(function (btn, i) {
     btn.addEventListener('click', function () { activateTab(btn.getAttribute('data-tab')); });
@@ -792,6 +966,27 @@
       var next = null;
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') next = subTabs[(i + 1) % subTabs.length];
       if (next) { e.preventDefault(); activateSubTab(next.getAttribute('data-subtab')); next.focus(); }
+    });
+  });
+
+  // 모바일 앱형 바텀 내비게이션 (연금 · 실수령 · 퇴직금)
+  Array.prototype.slice.call(document.querySelectorAll('.bnav-item')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.getAttribute('data-bnav');
+      var panelId;
+      if (target === 'salary') {
+        activateTab('salary');
+        panelId = 'panel-salary';
+      } else if (target === 'severance') {
+        activateTab('work');
+        activateSubTab('severance');
+        panelId = 'panel-work';
+      } else {
+        activateTab('pension');
+        panelId = 'panel-pension';
+      }
+      var panel = $(panelId);
+      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 

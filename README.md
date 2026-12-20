@@ -7,6 +7,7 @@
 - **2. 연봉 실수령액 계산기** — 2026년 4대보험 요율(국민연금 9.5% 등), 비과세 식대(월 20만원), 2026.2.27. 개정 근로소득 간이세액표(표 전체 내장), 자녀세액공제, 지방소득세
 - **3. 연차수당·퇴직금 계산기** — 통상임금 기반 연차 미사용수당, 평균임금·통상임금 비교 기반 퇴직금(세전), 퇴직소득세 안내
 - **편의 기능** — 연금 세액공제·연봉 실수령액 입력란의 **빠른 금액 프리셋 칩**(총급여 4,000만·5,500만·8,000만·1억, 연금저축 400만·600만, IRP 300만·600만·900만 등)으로 터치 한 번에 입력·재계산
+- **시각화 · 앱형 UI** — 3D 일러스트 히어로(좌우 2단)·가이드 썸네일 카드(`assets/`), 연봉 실수령액 **실시간 SVG 도넛 차트**(실수령률 중앙 표시), 연금 납입액 vs 세액공제 환급액 **비교 게이지**, 연차 사용 비율·퇴직금 근속/임금 구성 바 차트, 모바일 전용 **앱형 바텀 내비게이션**(연금 · 실수령 · 퇴직금)
 - **디자인** — Pretendard Variable 폰트(CDN, 실패 시 system-ui 폴백), 네이비/블루 핀테크 스타일 히어로·탭 아이콘(인라인 SVG)·결과 카드
 
 ## 파일 구성
@@ -15,10 +16,12 @@
 | --- | --- |
 | `index.html` | 사이트 본문, SEO·OpenGraph 메타, JSON-LD, 광고 슬롯(연결 전 숨김) |
 | `styles.css` | 모바일·PC 반응형 스타일 (Pretendard CDN 폰트, 시스템 폰트 폴백) |
-| `app.js` | 계산 코어(순수 함수, `window.WorkplaceCalc`로 노출) + UI(탭 전환·즉시 계산·프리셋 칩·프로그레스 바·렌더링) |
+| `app.js` | 계산 코어(순수 함수, `window.WorkplaceCalc`로 노출) + UI(탭 전환·즉시 계산·프리셋 칩·SVG 도넛 차트·비교 게이지·비율 바·바텀 내비게이션·렌더링) |
+| `assets/` | 3D 일러스트 이미지 4장 — `hero-finance.png`(840×472), `guide-pension.png`·`guide-salary.png`·`guide-severance.png`(640×400, 256색 최적화 PNG, 전체 약 620KB) |
 | `payroll-table-2026.js` | 2026년 근로소득 간이세액표 원문 데이터(646개 급여 구간 × 공제대상가족 1~11명 = 7,106개 값 + 10,000천원 초과 산식용 기준값) |
 | `tests/test-calculations.py` | 계산 코어 검증 테스트 80여 항목 (quickjs로 app.js 실행) |
 | `tests/test-dom-smoke.py` | index.html의 id·기본값을 재현한 가짜 DOM으로 UI 렌더·이벤트·초기화·탭 전환 스모크 테스트 |
+| `tests/test-visual-charts.py` | 도넛 차트·게이지·연차/퇴직금 비율 바 데이터(순수 함수) 검증 테스트 |
 
 ## 로컬에서 보기
 
@@ -39,7 +42,7 @@ GitHub Pages 주소(`https://zeolog-lab.github.io/workplace-calc/`)로 `index.ht
 - `og:url`, (선택) `og:image` — 대표 이미지를 준비했다면 주석을 풀고 실제 이미지 경로 입력
 
 ### GitHub Pages
-1. GitHub에 새 저장소(Public)를 만들고 이 폴더의 파일(`index.html`, `styles.css`, `app.js`, `payroll-table-2026.js`)을 저장소 루트에 올립니다.
+1. GitHub에 새 저장소(Public)를 만들고 이 폴더의 파일(`index.html`, `styles.css`, `app.js`, `payroll-table-2026.js`, `assets/` 폴더)을 저장소 루트에 올립니다.
 2. 저장소 **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main / (root)** 저장.
 3. 잠시 후 `https://<아이디>.github.io/<저장소>/` 주소로 열립니다. (저장소 이름을 `<아이디>.github.io`로 하면 루트 주소)
 
@@ -64,6 +67,7 @@ AdSense 승인 후 슬롯을 켜려면: ① 해당 슬롯에서 `hidden` 속성�
 python3 -m pip install quickjs
 python3 web-tools/workplace-calc/tests/test-calculations.py
 python3 web-tools/workplace-calc/tests/test-dom-smoke.py
+python3 web-tools/workplace-calc/tests/test-visual-charts.py
 ```
 
 ## 2026년 적용 기준 · 출처 (최종 확인 2026-12-20)
