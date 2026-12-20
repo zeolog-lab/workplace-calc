@@ -3197,3 +3197,11 @@ select, input[type="date"], input[type="month"] { border-radius: 12px; }
 @media (max-width: 640px) {
   body.easy-read .preset-chip { padding: 9px 9px; }
 }
+
+/* 모바일 빠른 선택: 라벨은 제 줄에, 칩은 한 줄에 정렬되도록 (고아 칩 줄바꿈 제거) */
+@media (max-width: 640px) {
+  .preset-row-label { flex: 0 0 100%; margin-right: 0; line-height: 1.2; }
+  body.easy-read .preset-row { gap: 6px 5px; }
+  body.easy-read .preset-row-label { font-size: .76rem; }
+  body.easy-read .preset-chip { padding: 9px 10px; font-size: .88rem; }
+}
