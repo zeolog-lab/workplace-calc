@@ -2572,7 +2572,72 @@ a { color: #1c3866; }
     background: rgba(212, 175, 55, .12); border: 1px solid rgba(212, 175, 55, .28);
     color: #e6cf8a; font-size: .71rem; font-weight: 700;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    cursor: pointer; user-select: none; -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .15s, border-color .15s, transform .12s;
   }
+  .mobile-here:hover { background: rgba(212, 175, 55, .2); border-color: rgba(212, 175, 55, .46); }
+  .mobile-here:active {
+    background: rgba(212, 175, 55, .28); border-color: rgba(212, 175, 55, .58);
+    transform: scale(.95);
+  }
+  .mobile-here:focus-visible { outline: 2px solid #e6cf8a; outline-offset: 2px; }
+}
+
+/* ---------- 모바일 상단 헤더 바로 아래 · 단계별 계산기 스트립 (항상 펼침 · 860px 이하) ---------- */
+.mobile-stage-strip { display: none; }
+@media (max-width: 860px) {
+  .mobile-stage-strip {
+    position: sticky; top: 52px; z-index: 77;
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 7px 0 8px; max-width: 100%;
+    background: linear-gradient(180deg, #0e2142 0%, #0b1933 100%);
+    border-bottom: 1px solid rgba(212, 175, 55, .22);
+    box-shadow: 0 10px 20px -18px rgba(11, 25, 51, .8);
+  }
+  .mobile-stage-strip[hidden] { display: none !important; }
+  .mstrip-row {
+    display: flex; align-items: center; gap: 6px;
+    padding: 0 12px;
+    overflow-x: auto; overflow-y: hidden;
+    scrollbar-width: none; -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+  .mstrip-row::-webkit-scrollbar { display: none; }
+  .mstrip-stage {
+    flex: none; padding: 5px 11px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(255, 255, 255, .05);
+    color: #b9c6db; font-family: inherit; font-size: .73rem; font-weight: 700;
+    letter-spacing: -.01em; white-space: nowrap; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .15s, color .15s, border-color .15s, transform .12s;
+  }
+  .mstrip-stage.is-active {
+    background: linear-gradient(180deg, #f3e2ae 0%, #d4af37 100%);
+    border-color: rgba(212, 175, 55, .78); color: #0b1933; font-weight: 800;
+  }
+  .mstrip-stage:active { transform: scale(.96); }
+  .mstrip-tool {
+    flex: none; display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px 5px 8px; border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, .2);
+    background: rgba(255, 255, 255, .06);
+    color: #e4ebf6; font-size: .72rem; font-weight: 600;
+    text-decoration: none; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .15s, border-color .15s, transform .12s;
+  }
+  .mstrip-tool-ico { display: grid; place-items: center; width: 15px; height: 15px; flex: none; color: #e6cf8a; }
+  .mstrip-tool-ico svg { width: 15px; height: 15px; display: block; }
+  .mstrip-tool.is-current {
+    background: linear-gradient(180deg, #f3e2ae 0%, #d4af37 100%);
+    border-color: rgba(212, 175, 55, .82); color: #0b1933; font-weight: 800;
+  }
+  .mstrip-tool.is-current .mstrip-tool-ico { color: #0b1933; }
+  .mstrip-tool:active { transform: scale(.97); }
+  .mstrip-tool:focus-visible, .mstrip-stage:focus-visible { outline: 2px solid #e6cf8a; outline-offset: 2px; }
 }
 
 /* ---------- 모바일 하단 5탭 (홈 · 직장 · 퇴직 · 노후 · 전체) ---------- */
@@ -3178,6 +3243,18 @@ select, input[type="date"], input[type="month"] { border-radius: 12px; }
   .sheet-subhead, .sheet-arrow { color: #e2c46f; }
   .drawer-item .nav-ico { background: rgba(212, 175, 55, .12); color: #e2c76f; }
   .site-footer { background: linear-gradient(180deg, #0a172d 0%, #071224 100%); }
+  /* 모바일 단계 스트립: 다크모드에서 한층 어두운 남색 바탕 + 골드·아이보리 대비 */
+  .mobile-stage-strip {
+    background: linear-gradient(180deg, #0a1730 0%, #060e1c 100%);
+    border-bottom-color: rgba(226, 196, 111, .34);
+    box-shadow: 0 12px 22px -18px rgba(0, 0, 0, .9);
+  }
+  .mstrip-stage { color: #c9d6ea; border-color: rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .07); }
+  .mstrip-stage.is-active { color: #0b1933; background: linear-gradient(180deg, #f6e7b8 0%, #e2c46f 100%); border-color: #e2c46f; }
+  .mstrip-tool { color: #edf3fc; border-color: rgba(226, 196, 111, .32); background: rgba(255, 255, 255, .08); }
+  .mstrip-tool-ico { color: #e2c46f; }
+  .mstrip-tool.is-current { color: #0b1933; background: linear-gradient(180deg, #f6e7b8 0%, #e2c46f 100%); border-color: #e2c46f; }
+  .mstrip-tool.is-current .mstrip-tool-ico { color: #0b1933; }
 }
 
 /* ---------- 모바일 빠른 선택 칩: 한 줄에 4개까지 정돈 (터치 40px 유지) ---------- */

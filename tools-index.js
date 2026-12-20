@@ -357,6 +357,40 @@
       '</div>';
   }
 
+  /* ---------- 모바일 상단 헤더 바로 아래 · 단계별 계산기 스트립 (항상 펼침) ---------- */
+  function stripToolsHtml(tools, activeId) {
+    return tools.map(function (t) {
+      var on = t.id === activeId;
+      return '<a class="mstrip-tool accent-' + esc(t.accent) + (on ? ' is-current' : '') + '"' + linkAttrs(t) +
+        (on ? ' aria-current="page"' : '') + ' aria-label="' + esc(t.name) + '">' +
+        '<span class="mstrip-tool-ico" aria-hidden="true">' + icon(t.icon) + '</span>' +
+        '<span class="mstrip-tool-txt">' + esc(t.name) + '</span></a>';
+    }).join('');
+  }
+
+  function stageStripHtml(currentId, isHome, activeToolId, stage) {
+    if (isHome) {
+      var activeId = activeToolOf(currentId, isHome, activeToolId);
+      var g = getGroup(stage) || GROUPS[0];
+      var tools = toolsInGroup(g.id);
+      return '<div class="mstrip-row mstrip-stages" aria-label="단계 선택">' +
+          GROUPS.map(function (gr) {
+            var on = gr.id === g.id;
+            return '<button type="button" class="mstrip-stage accent-' + esc(gr.accent) + (on ? ' is-active' : '') + '" data-stage-chip="' + esc(gr.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(gr.name) + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="mstrip-row mstrip-tools" aria-label="' + esc(g.name) + ' 계산기 바로가기">' +
+          stripToolsHtml(tools, activeId) +
+        '</div>';
+    }
+    var cur = currentId ? getTool(currentId) : null;
+    if (!cur) return '';
+    var cg = getGroup(cur.group);
+    return '<div class="mstrip-row mstrip-tools" aria-label="' + esc(cg ? cg.name : '') + ' 계산기 바로가기">' +
+      stripToolsHtml(toolsInGroup(cur.group), cur.id) +
+      '</div>';
+  }
+
   /* ---------- 모바일 하단 5탭 (홈 · 직장 · 퇴직 · 노후 · 전체) ---------- */
   function bottomTabsHtml(currentId, isHome) {
     var cur = currentId ? getTool(currentId) : null;
@@ -375,6 +409,31 @@
       }
       return '<button type="button" class="' + cls + '" data-sheet-group="' + esc(b.sheet) + '" aria-haspopup="dialog" aria-controls="nav-sheet">' + inner + '</button>';
     }).join('');
+  }
+
+  /* 단계(group) → 빠른 선택 시트 키 (workplace · resignation · retire) */
+  function sheetKeyForGroup(groupId) {
+    if (groupId === 'workplace' || groupId === 'resignation') return groupId;
+    if (groupId === 'pre-retire' || groupId === 'retirement') return 'retire';
+    return null;
+  }
+
+  /* 모바일 상단 [현재 단계] 칩을 눌렀을 때: 홈이면 전체 지도 서랍, 계산기 페이지면 그 단계 빠른 선택 시트 */
+  function activateHere() {
+    if (!navState.isHome) {
+      var t = navState.currentId ? getTool(navState.currentId) : null;
+      var key = t ? sheetKeyForGroup(t.group) : null;
+      if (key) { openSheet(key); return; }
+    }
+    openDrawer();
+  }
+
+  function hereAriaLabel(currentTool, isHome) {
+    if (!isHome && currentTool) {
+      var g = getGroup(currentTool.group);
+      if (g) return g.name + ' · 빠른 선택 열기';
+    }
+    return '전체 지도 열기';
   }
 
   function mobileHereText(currentId, isHome) {
@@ -441,6 +500,7 @@
     getTool: getTool, getGroup: getGroup, toolsInGroup: toolsInGroup, relatedTools: relatedTools,
     sideNavHtml: sideNavHtml, drawerHtml: drawerHtml, sheetHtml: sheetHtml,
     bottomTabsHtml: bottomTabsHtml, mobileHereText: mobileHereText,
+    stripToolsHtml: stripToolsHtml, stageStripHtml: stageStripHtml,
     formatNumberText: formatNumberText
   };
   global.WorkplaceTools = API;
@@ -448,7 +508,7 @@
   if (typeof document === 'undefined') return;
 
   /* ---------- overlay / drawer / sheet 상태 ---------- */
-  var navState = { currentId: null, isHome: false, activeToolId: null, sheetKey: null };
+  var navState = { currentId: null, isHome: false, activeToolId: null, sheetKey: null, stripStage: 'workplace' };
 
   function qs(key) { return document.querySelector('[data-ia="' + key + '"]'); }
 
@@ -522,10 +582,24 @@
     setBodyLock(true);
   }
 
+  function renderStrip() {
+    var el = qs('stage-strip');
+    if (!el) return;
+    var cur = navState.currentId ? getTool(navState.currentId) : null;
+    if (!navState.isHome && !cur) { el.innerHTML = ''; el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = stageStripHtml(navState.currentId, navState.isHome, navState.activeToolId, navState.stripStage);
+  }
+
   /* ---------- 탭 계산기 연결 (메인 페이지) ---------- */
   function markActive(toolId) {
     if (!navState.isHome) return;
     navState.activeToolId = toolId || null;
+    if (toolId) {
+      var at = getTool(toolId), ag = at ? getGroup(at.group) : null;
+      if (ag) navState.stripStage = ag.id;
+    }
+    renderStrip();
     var sidebar = qs('sidebar');
     if (sidebar) sidebar.innerHTML = sideNavHtml(navState.currentId, navState.isHome, navState.activeToolId);
     var dr = document.getElementById('nav-drawer');
@@ -559,6 +633,11 @@
   function handleNavClick(e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    if (t.closest('[data-ia="mobile-here"]')) {
+      e.preventDefault();
+      activateHere();
+      return;
+    }
     if (t.closest('#nav-drawer-btn') || t.closest('[data-open-drawer]')) {
       e.preventDefault();
       openDrawer();
@@ -566,6 +645,13 @@
     }
     if (t.closest('[data-nav-close]')) {
       closeOverlays();
+      return;
+    }
+    var sc = t.closest('[data-stage-chip]');
+    if (sc) {
+      e.preventDefault();
+      var gid = sc.getAttribute('data-stage-chip');
+      if (gid && getGroup(gid)) { navState.stripStage = gid; renderStrip(); }
       return;
     }
     var sg = t.closest('[data-sheet-group]');
@@ -582,7 +668,15 @@
   }
 
   function handleNavKeydown(e) {
-    if (e.key === 'Escape' || e.keyCode === 27) closeOverlays();
+    if (e.key === 'Escape' || e.keyCode === 27) { closeOverlays(); return; }
+    var activate = e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.keyCode === 13 || e.keyCode === 32;
+    if (activate) {
+      var t = e.target;
+      if (t && t.closest && t.closest('[data-ia="mobile-here"]')) {
+        e.preventDefault();
+        activateHere();
+      }
+    }
   }
 
   function init() {
@@ -593,11 +687,24 @@
     navState.currentId = currentId;
     navState.isHome = isHome;
     navState.activeToolId = isHome && TAB_TOOL_MAP[hash] ? TAB_TOOL_MAP[hash] : null;
+    var initialStage = null;
+    if (isHome && navState.activeToolId) {
+      var initTool = getTool(navState.activeToolId), initGroup = initTool ? getGroup(initTool.group) : null;
+      if (initGroup) initialStage = initGroup.id;
+    }
+    navState.stripStage = initialStage || 'workplace';
+    renderStrip();
 
     var sidebar = qs('sidebar');
     if (sidebar) sidebar.innerHTML = sideNavHtml(currentId, isHome, navState.activeToolId);
     var here = qs('mobile-here');
-    if (here) here.textContent = mobileHereText(currentId, isHome);
+    if (here) {
+      here.textContent = mobileHereText(currentId, isHome);
+      here.setAttribute('role', 'button');
+      here.setAttribute('tabindex', '0');
+      here.setAttribute('aria-haspopup', 'dialog');
+      here.setAttribute('aria-label', hereAriaLabel(currentTool, isHome));
+    }
     var bt = qs('bottom-tabs');
     if (bt) bt.innerHTML = bottomTabsHtml(currentId, isHome);
     var dr = qs('drawer');
