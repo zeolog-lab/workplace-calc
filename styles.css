@@ -3179,3 +3179,10 @@ select, input[type="date"], input[type="month"] { border-radius: 12px; }
   .drawer-item .nav-ico { background: rgba(212, 175, 55, .12); color: #e2c76f; }
   .site-footer { background: linear-gradient(180deg, #0a172d 0%, #071224 100%); }
 }
+
+/* ---------- 모바일 빠른 선택 칩: 한 줄에 4개까지 정돈 (터치 40px 유지) ---------- */
+@media (max-width: 640px) {
+  body.easy-read .preset-row { gap: 6px; }
+  body.easy-read .preset-row-label { font-size: .78rem; }
+  body.easy-read .preset-chip { min-height: 40px; padding: 9px 12px; font-size: .88rem; }
+}
