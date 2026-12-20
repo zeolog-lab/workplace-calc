@@ -3192,3 +3192,8 @@ select, input[type="date"], input[type="month"] { border-radius: 12px; }
   body.easy-read .preset-row { gap: 5px; }
   body.easy-read .preset-chip { padding: 9px 10px; }
 }
+
+/* 모바일 빠른 선택 칩: 이자율 4개(3.0~5.5%)도 한 줄에 들어가도록 좌우 패딩 9px */
+@media (max-width: 640px) {
+  body.easy-read .preset-chip { padding: 9px 9px; }
+}
