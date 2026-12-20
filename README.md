@@ -30,10 +30,11 @@
 - **11. 노후 연금 수령·절세 설계 계산기 (`/pension-plan`)** — 국민연금(공적연금)·퇴직연금(DC/IRP 이연퇴직소득)·개인연금(연금저축·IRP 세액공제분)과 은퇴 후 추가 소득(근로·사업·임대·금융·기타)을 한 화면에서 설계. 사적연금 연 1,500만원 기준(초과 시 전액 종합과세 vs 16.5% 분리과세 비교), 연령별 연금소득세율(5.5/4.4/3.3%, 종신 3.3%), 국민연금 소득활동 감액(2026년 A값 3,193,511원+200만원, 15·20·25% 구간, 최대 5년·1/2 한도), 피부양자 판정(소득 2,000만·재산 5.4억/9억), 지역가입자 건강보험료(7.19%·211.5원·60등급·1억원 공제·전월세 평가), 임의계속가입(50% 경감·최대 36개월) 비교, 연금수령한도(평가액÷(11−연차)×120%), 정부기관 공식 조회 바로가기+숫자 위치 안내, 시나리오 프리셋 4종, 실천 가이드 자동 생성, 월별 현금흐름·문턱 게이지·과세 비교·건보료 비교 시각화
 
 ### 정보 구조(IA)와 연계 흐름
-- **상단 2단 펼침 네비게이션**(2026-12-20 사용자 지시로 개편):
-  - **1줄** — 로고 + **4단계 생애 탭**(`직장 근무 중` · `퇴직·이직할 때` · `노후 준비` · `노후 수령`) + **`전체 보기 ☰`** 버튼. `전체 보기`를 누르면 4단계 × 13종이 카드형 **전체 지도 패널**로 열립니다(바깥 클릭·Esc·× 닫기).
-  - **2줄** — 현재 페이지가 속한(또는 탭에서 고른) 단계의 계산기 **알약(아이콘 + 이름)** 이 한눈에 펼쳐져 타이핑 없이 클릭·터치 1번에 이동합니다. 탭을 누르면 2줄 알약이 그 단계로 즉시 바뀝니다.
-  - 모바일 390px: 1줄 로고 + `전체 보기 ☰`, 이어서 가로 스크롤 4단계 탭과 알약(터치 42px 이상) — 가로 넘침 0.
+- **프리미엄 반응형 레이아웃**(2026-12-20 고급 리디자인):
+  - **PC(861px 이상)** — 딥 네이비(`#0b1933`~`#102447`) **좌측 고정 세로 사이드바**(폭 264px): 최상단 **제오의 머니맵 (`Zeo's MoneyMap`)** 골드 심볼·브랜드명, 바로 아래 **홈(전체 지도)** + 4단계 생애 섹션별 13종 세로 목록(아이콘+이름). 현재 보고 있는 메뉴만 은은한 골드 알약(`is-current`)으로 강조. 오른쪽 메인 영역은 상단 여백을 넓힌 페이지 헤더 + 2열 계산기(왼쪽 입력, 오른쪽 결과·SVG 차트).
+  - **모바일(860px 이하 / 390px)** — **초슬림 1줄 상단 헤더**(`☰` 서랍 버튼 + `제오의 머니맵` 로고 + 현재 단계/화면 칩) + **하단 고정 5탭**: `홈` · `직장`(직장 근무 중 6종 빠른 선택 시트) · `퇴직`(퇴직·이직 3종) · `노후`(노후 준비·수령 4종) · `전체`(4단계 × 13종 전체 세로 서랍). 옛 2줄 메뉴바·13종 가로 스크롤 하단바는 제거, 가로 넘침 0.
+  - **색감** — 딥 네이비 + 샴페인 골드 포인트(`#d4af37`/`#c8a24b`) + 화이트/웜 아이보리 카드(`#ffffff`/`#fbfaf6`) + 넉넉한 여백의 프라이빗 뱅킹 톤. 모든 계산기의 결과 카드·요율 띠·페이지 머리말을 같은 톤으로 통일하면서 `body.easy-read` 가독성(17px 이상 본문·큰 터치 버튼)과 13종 계산 로직·SVG 차트·3D 일러스트는 그대로 유지.
+  - **PWA 홈 화면 추가** — `manifest.json`(이름 `제오의 머니맵`, 짧은 이름 `머니맵`, `theme_color` `#0b1933`, `display` `standalone`, 아이콘 192·512·maskable 512)과 `apple-touch-icon` 연결. 서비스워커 없이 단순 manifest 방식.
 - **4단계 생애·근로 시기 그룹**으로 묶어 메인 카드 목록·상단 네비게이션·하단 탭바를 `tools-index.js` 메타데이터에서 자동 렌더합니다.
   1. **직장 근무 중** (`workplace`) 6종 — 연봉 실수령액 → 건강보험료 → 주휴·연장수당 → 연말정산 환급금 → 육아휴직급여 → 대출 이자·월 상환액
   2. **퇴직·이직할 때** (`resignation`) 3종 — 중도퇴사 급여 → 연차수당·퇴직금 → 실업급여
@@ -63,12 +64,13 @@
 | 파일 | 역할 |
 | --- | --- |
 | `index.html` | 메인 페이지(기본 3종 탭 + 13종 디렉터리), SEO·OpenGraph 메타, JSON-LD, 광고 슬롯(연결 전 숨김) |
-| `styles.css` | 모바일·PC 반응형 스타일, 추가 4종 테마·컴포넌트, `easy-read` 가독성 보강 |
+| `styles.css` | 모바일·PC 반응형 스타일, 추가 4종 테마·컴포넌트, `easy-read` 가독성 보강, **2026-12-20 프라이빗 뱅킹 리디자인**(딥 네이비·골드 토큰, 좌측 사이드바, 모바일 5탭·서랍·시트) |
 | `rates-2026.js` | **2026년 공통 기준값**(`window.WORKPLACE_RATES_2026`) — 4대보험·최저임금·식대·연금계좌·간이세액표 자녀 월액·연차/퇴직·실업급여·배당·연말정산·주휴/연장·육아휴직·중도퇴사 상수. 모든 계산기가 이 객체를 공유 |
 | `app.js` | 기본 3종 코어(`window.WorkplaceCalc`) + UI (탭 전환·즉시 계산·프리셋·SVG 차트·하단 탭바) |
 | `extra-app.js` | 추가 3종 코어(`window.WorkplaceCalcExtra`) + UI (건강보험료·실업급여·배당소득세) |
 | `extra-app2.js` | 추가 4종 코어(`window.WorkplaceCalcExtra2`) + UI (연말정산 환급금·주휴·연장수당·육아휴직급여·중도퇴사 급여) |
-| `tools-index.js` | 사이트 IA 메타데이터(`window.WorkplaceTools`: 4단계 그룹·도구 13종·`relatedTools`)와 **상단 2단 네비게이션**(4단계 탭·전체 보기 버튼·전체 지도 패널·단계별 알약)·하단 탭바·메인 카드·관련 링크 렌더러 |
+| `tools-index.js` | 사이트 IA 메타데이터(`window.WorkplaceTools`: 4단계 그룹·도구 13종·`relatedTools`)와 **PC 좌측 사이드바**·**모바일 상단 현재 단계**·**하단 5탭**·**전체 서랍**·**단계별 빠른 선택 시트**·메인 카드·관련 링크 렌더러 |
+| `manifest.json` · `assets/icon-*.png` | PWA 매니페스트(`제오의 머니맵`/`머니맵`, `#0b1933`, standalone)와 앱 아이콘 4종(180·192·512·maskable 512) |
 | `health-insurance.html` · `unemployment.html` · `dividend-tax.html` | 추가 3종 정적 페이지 |
 | `year-end-tax.html` · `overtime-pay.html` · `parental-leave.html` · `mid-resignation.html` | 추가 4종 정적 페이지 (공통 헤더·푸터·개인정보처리방침 링크, 페이지별 색 주제, `easy-read`) |
 | `pension-plan.html` · `extra-app3.js` | 11번째 계산기 — 노후 연금 수령·절세 설계 페이지와 코어(`window.WorkplaceCalcExtra3`, 보라 테마, `easy-read`, 공식 조회 바로가기·시나리오 프리셋 포함) |
@@ -79,7 +81,7 @@
 | `robots.txt` | 검색 로봇 크롤링 허용 및 sitemap.xml 위치 안내 |
 | `sitemap.xml` | 메인(`/`)·계산기 페이지 10종·개인정보처리방침(`/privacy`) 사이트맵 (12개 URL) |
 | `tests/test-calculations.py` | 계산 코어 검증 (rates-2026 공통 기준 일치·4단계 그룹 IA·연계 흐름·연금 설계 코어 포함) |
-| `tests/test-dom-smoke.py` | HTML의 id·기본값·checked를 재현한 가짜 DOM으로 13종 페이지 렌더·이벤트·초기화·프리셋 칩·시나리오·2단 네비게이션(4단계 탭·전체 지도·알약)·IA 스모크 테스트 |
+| `tests/test-dom-smoke.py` | HTML의 id·기본값·checked를 재현한 가짜 DOM으로 13종 페이지 렌더·이벤트·초기화·프리셋 칩·시나리오·프리미엄 네비게이션(PC 사이드바·모바일 5탭·서랍·시트·PWA)·IA 스모크 테스트 |
 | `tests/test-visual-charts.py` | 도넛·게이지·비율 바·신규 4종 시각화 데이터(순수 함수) 검증 |
 
 ### 스크립트 로드 순서 (모든 페이지 공통)
@@ -106,7 +108,7 @@ python3 -m http.server 8000
 **Cloudflare Pages 주소(`https://workplace-calc.pages.dev/`)** 로 모든 페이지의 `canonical`·`og:url`·`og:image`와 `robots.txt`·`sitemap.xml`·`privacy.html`의 주소가 설정되어 있습니다.
 
 ### Cloudflare Pages (현재 운영)
-1. Cloudflare 대시보드 → **Compute → Workers & Pages → workplace-calc → Create deployment → Production** 에서 사이트 파일만 담은 zip(`uploads/workplace-calc-tools6.zip`: HTML·CSS·JS·`assets/`·`privacy.html`·`robots.txt`·`sitemap.xml`, README·tests 제외)을 업로드합니다.
+1. Cloudflare 대시보드 → **Compute → Workers & Pages → workplace-calc → Create deployment → Production** 에서 사이트 파일만 담은 zip(`uploads/workplace-calc-tools7.zip`: HTML·CSS·JS·`assets/`·`privacy.html`·`robots.txt`·`sitemap.xml`, README·tests 제외)을 업로드합니다.
 2. 프로젝트 이름 `workplace-calc` → `https://workplace-calc.pages.dev/` 주소에 반영됩니다.
 3. 저장소 동기화 사본은 `deploys/workplace-calc/` (GitHub `zeolog-lab/workplace-calc` `main`·`gh-pages` 브랜치).
 

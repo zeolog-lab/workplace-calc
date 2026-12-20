@@ -1,37 +1,43 @@
 /*
- * 직장인·투자자 실무 계산기 — 사이트 정보 구조(IA)와 계산기 목록 (tools-index.js)
+ * 제오의 머니맵(Zeo's MoneyMap) — 사이트 정보 구조(IA)와 계산기 목록 (tools-index.js)
  *
  * 계산기를 새로 추가할 때 고치는 곳은 두 군데뿐입니다.
- *   1) 이 파일의 GROUPS(필요하면)와 TOOLS 배열에 항목 한 개 추가
+ *   1) 이 파일의 TOOLS 배열에 항목 한 개 추가 (GROUPS는 그대로)
  *   2) 계산기 HTML 파일(+ 계산 스크립트) 추가
- * 메인 카드 목록, 상단 그룹 메뉴, 모바일 가로 스크롤 칩, 하단 탭바,
- * 페이지 하단의 함께 보기 링크가 모두 이 메타데이터에서 자동으로 만들어집니다.
+ * PC 좌측 사이드바, 모바일 상단 현재 단계 표시, 하단 5탭, 전체 서랍, 단계별 빠른 선택 시트,
+ * 메인 카드 목록, 페이지 하단의 함께 보기 링크가 모두 이 메타데이터에서 자동으로 만들어집니다.
  *
  * 각 항목 필드
  *   id      : 고유 id (페이지 <body data-tool="..."> 값과 같게)
  *   group   : GROUPS의 id
  *   name    : 카드·메뉴에 쓰는 이름
- *   nav     : 모바일 하단 탭바용 짧은 이름
+ *   nav     : 짧은 이름
  *   line    : 한 줄 설명
  *   href    : ./#pension (메인 탭) 또는 health-insurance (별도 페이지, Cloudflare Clean URL)
  *   tab     : 메인 페이지의 탭 계산기면 탭 이름(pension·salary·work). 있으면 별도 페이지가 아니라 메인 탭으로 연결
- *   bnav    : 메인 페이지 하단 탭바 버튼의 data-bnav 값 (tab 계산기만)
+ *   bnav    : (이전 바텀 내비게이션 호환용) 메인 페이지 탭 버튼의 data-bnav 값 (tab 계산기만)
  *   icon    : 아이콘 키 (ICONS 참고)
  *   image   : 카드 썸네일 (assets/)
  *   accent  : 색 강조 키 (blue·teal·indigo·mint·amber·gold 등)
  *   sample  : 카드에 미리 보여 주는 기본 계산 예시
- *   keywords: 검색·메뉴 보조용 낱말 (상세 검색이 아니라 전체 지도·탭 설명에 쓰임)
+ *   keywords: 검색·메뉴 보조용 낱말
  *   related : 함께 보기 링크에 추가할 다른 그룹 도구 id (같은 그룹 도구는 자동으로 먼저 붙음)
  *
- * 상단 네비게이션(2026-12-20 개편):
- *   1줄 — [data-ia="quick-nav"] : 4단계 생애 탭 + '전체 보기 ☰' 버튼 + 전체 지도 패널(4단계 × 전체 도구 카드)
- *   2줄 — [data-ia="stage-nav"] : 현재 페이지가 속한(또는 선택한) 단계의 계산기 알약(아이콘 + 이름)
- *   탭을 고르면 2줄 알약이 그 단계의 계산기로 즉시 바뀐다(타이핑 없이 1번 클릭/터치로 이동).
+ * 2026-12-20 프리미엄 리디자인 반영:
+ *   PC(861px 이상)   — [data-ia="sidebar"] : 딥 네이비 고정 세로 사이드바(브랜드 + 홈 + 4단계 × 13종)
+ *   모바일(860px 이하) — 초슬림 상단 헤더(#nav-drawer-btn ☰ + 로고 + [data-ia="mobile-here"] 현재 단계)
+ *                      + [data-ia="bottom-tabs"] : 하단 5개 고정 탭(홈·직장·퇴직·노후·전체)
+ *                      + #nav-drawer : 4단계 × 13종 전체 세로 서랍(☰·전체 탭)
+ *                      + #nav-sheet  : 직장(6종)·퇴직(3종)·노후(4종) 빠른 선택 시트
  */
 (function (global) {
   'use strict';
 
+  var BRAND_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6.5l4.6 5.2L12 7l3.4 4.7L20 6.5V19"/><circle cx="12" cy="18.5" r="1.5" fill="currentColor" stroke="none"/></svg>';
+
   var ICONS = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
     card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/><path d="M6.5 14.5h4"/></svg>',
     percent: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>',
     calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>',
@@ -177,6 +183,17 @@
     }
   ];
 
+  /* 하단 5개 고정 탭 (모바일) — 홈 · 직장 · 퇴직 · 노후 · 전체 */
+  var BOTTOM_TABS = [
+    { key: 'home', label: '홈', icon: 'home', href: './' },
+    { key: 'workplace', label: '직장', icon: 'briefcase', sheet: 'workplace' },
+    { key: 'resignation', label: '퇴직', icon: 'box', sheet: 'resignation' },
+    { key: 'retire', label: '노후', icon: 'bank', sheet: 'retire' },
+    { key: 'all', label: '전체', icon: 'grid', drawer: true }
+  ];
+
+  var TAB_TOOL_MAP = { salary: 'salary', pension: 'pension', work: 'leave-severance' };
+
   function getTool(id) {
     for (var i = 0; i < TOOLS.length; i++) if (TOOLS[i].id === id) return TOOLS[i];
     return null;
@@ -193,94 +210,163 @@
   }
   function icon(key) { return ICONS[key] || ''; }
 
-  var API = {
-    GROUPS: GROUPS, TOOLS: TOOLS, ICONS: ICONS,
-    getTool: getTool, getGroup: getGroup, toolsInGroup: toolsInGroup, relatedTools: relatedTools
-  };
-  global.WorkplaceTools = API;
+  // 5) 계산기 페이지 하단: '다음에 이어서 보면 좋은 계산기' 3개
+  //    각 도구의 related(추천 흐름)를 먼저 놓고, 같은 그룹 도구와 나머지 도구로 채운다.
+  function relatedTools(currentId) {
+    var cur = getTool(currentId);
+    if (!cur) return [];
+    var out = [];
+    function push(t) { if (t && t.id !== cur.id && out.indexOf(t) < 0) out.push(t); }
+    (cur.related || []).map(getTool).forEach(push);
+    toolsInGroup(cur.group).forEach(push);
+    TOOLS.forEach(push);
+    return out.slice(0, 3);
+  }
 
-  if (typeof document === 'undefined') return;
-
-  /* ---------- 렌더 ---------- */
   function linkAttrs(t) {
     return ' href="' + esc(t.href) + '" data-tool-link="' + esc(t.id) + '"' +
       (t.tab ? ' data-tab-target="' + esc(t.tab) + '"' : '');
   }
 
-  /* ---------- 상단 2단 네비게이션 상태 ---------- */
-  var navState = { currentId: null, selectedGroup: null };
-
-  // 1줄: 4단계 생애 탭 + '전체 보기 ☰' 버튼 + 전체 지도 패널(4단계 × 전체 도구 카드)
-  function stageTabsHtml(selectedGroup) {
-    return '<div class="stage-tabs" role="tablist" aria-label="생애 단계">' + GROUPS.map(function (g) {
-      var on = g.id === selectedGroup;
-      return '<button type="button" class="stage-tab accent-' + esc(g.accent) + (on ? ' is-current' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-stage="' + esc(g.id) + '">' +
-        icon(g.icon) + '<span>' + esc(g.name) + '</span></button>';
-    }).join('') + '</div>';
+  function activeToolOf(currentId, isHome, activeToolId) {
+    if (activeToolId) return activeToolId;
+    if (isHome) return null;
+    return currentId;
   }
 
-  function toolMapHtml(currentId) {
-    return '<div class="tool-map" id="tool-map-panel" role="dialog" aria-label="계산기 전체 지도" hidden>' +
-      '<div class="tool-map-head">' +
-        '<div><strong>계산기 전체 지도</strong> <span>' + TOOLS.length + '종 · ' + GROUPS.length + '단계</span></div>' +
-        '<button type="button" class="tool-map-close" id="nav-map-close" aria-label="전체 지도 닫기">×</button>' +
-      '</div>' +
-      '<div class="tool-map-grid">' + GROUPS.map(function (g) {
-        var tools = toolsInGroup(g.id);
-        return '<section class="tool-map-group accent-' + esc(g.accent) + '">' +
-          '<h3>' + icon(g.icon) + '<span>' + esc(g.name) + '</span><small>' + tools.length + '개</small></h3>' +
-          '<div class="tool-map-list">' + tools.map(function (t) {
-            return '<a class="map-item accent-' + esc(t.accent) + (t.id === currentId ? ' is-current' : '') + '"' + linkAttrs(t) +
-              (t.id === currentId ? ' aria-current="page"' : '') + '>' +
-              '<span class="map-ico" aria-hidden="true">' + icon(t.icon) + '</span>' +
-              '<span class="map-txt"><b>' + esc(t.name) + '</b><small>' + esc(t.line) + '</small></span></a>';
-          }).join('') + '</div></section>';
-      }).join('') + '</div></div>';
+  /* ---------- PC 좌측 고정 사이드바 (861px 이상) ---------- */
+  function sideNavHtml(currentId, isHome, activeToolId) {
+    var activeId = activeToolOf(currentId, isHome, activeToolId);
+    var homeCurrent = isHome && !activeId;
+    return '<a class="side-brand" href="./" aria-label="제오의 머니맵 홈">' +
+        '<span class="brand-mark brand-mark--map" aria-hidden="true">' + BRAND_SVG + '</span>' +
+        '<span class="side-brand-text"><strong>제오의 머니맵</strong><em>Zeo\'s MoneyMap</em></span>' +
+      '</a>' +
+      '<nav class="side-nav" aria-label="계산기 전체 메뉴">' +
+        '<a class="side-home' + (homeCurrent ? ' is-current' : '') + '" href="./"' + (homeCurrent ? ' aria-current="page"' : '') + '>' +
+          '<span class="side-ico" aria-hidden="true">' + icon('home') + '</span><span>홈 · 전체 지도</span>' +
+        '</a>' +
+        GROUPS.map(function (g) {
+          var tools = toolsInGroup(g.id);
+          return '<section class="side-group accent-' + esc(g.accent) + '" aria-label="' + esc(g.name) + '">' +
+            '<h2 class="side-group-title">' + icon(g.icon) + '<span>' + esc(g.name) + '</span><small>' + tools.length + '</small></h2>' +
+            '<div class="side-list">' + tools.map(function (t) {
+              var on = t.id === activeId;
+              return '<a class="side-link accent-' + esc(t.accent) + (on ? ' is-current' : '') + '"' + linkAttrs(t) +
+                (on ? ' aria-current="page"' : '') + '>' +
+                '<span class="side-ico" aria-hidden="true">' + icon(t.icon) + '</span>' +
+                '<span class="side-name">' + esc(t.name) + '</span></a>';
+            }).join('') + '</div></section>';
+        }).join('') +
+      '</nav>' +
+      '<div class="side-foot"><span>2026년 공식 기준 · 무료 13종</span><a href="privacy">개인정보처리방침</a></div>';
   }
 
-  function renderQuickNav(root) {
-    root.innerHTML = stageTabsHtml(navState.selectedGroup) +
-      '<button type="button" class="nav-map-btn" id="nav-map-btn" aria-expanded="false" aria-controls="tool-map-panel">' +
-        '<svg class="map-burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' +
-        '<span>전체 보기</span></button>' +
-      toolMapHtml(navState.currentId);
+  /* ---------- 모바일 전체 서랍 (4단계 × 13종 세로 리스트) ---------- */
+  function drawerHtml(currentId, isHome, activeToolId) {
+    var activeId = activeToolOf(currentId, isHome, activeToolId);
+    var homeCurrent = isHome && !activeId;
+    return '<div class="nav-backdrop" data-nav-close></div>' +
+      '<aside class="nav-drawer-panel" role="dialog" aria-modal="true" aria-label="전체 메뉴">' +
+        '<div class="drawer-head">' +
+          '<span class="drawer-brand"><span class="brand-mark brand-mark--map" aria-hidden="true">' + BRAND_SVG + '</span>제오의 머니맵</span>' +
+          '<button type="button" class="nav-close" data-nav-close aria-label="메뉴 닫기">×</button>' +
+        '</div>' +
+        '<div class="drawer-body">' +
+          '<a class="drawer-item drawer-home' + (homeCurrent ? ' is-current' : '') + '" href="./"' + (homeCurrent ? ' aria-current="page"' : '') + '>' +
+            '<span class="nav-ico" aria-hidden="true">' + icon('home') + '</span><span class="drawer-name">홈 · 전체 지도</span></a>' +
+          GROUPS.map(function (g) {
+            var tools = toolsInGroup(g.id);
+            return '<section class="drawer-group accent-' + esc(g.accent) + '">' +
+              '<h3>' + icon(g.icon) + '<span>' + esc(g.name) + '</span><small>' + tools.length + '</small></h3>' +
+              '<div class="drawer-list">' + tools.map(function (t) {
+                var on = t.id === activeId;
+                return '<a class="drawer-item accent-' + esc(t.accent) + (on ? ' is-current' : '') + '"' + linkAttrs(t) +
+                  (on ? ' aria-current="page"' : '') + '>' +
+                  '<span class="nav-ico" aria-hidden="true">' + icon(t.icon) + '</span>' +
+                  '<span class="drawer-name">' + esc(t.name) + '</span>' +
+                  '<span class="drawer-arrow" aria-hidden="true">' + (on ? '●' : '›') + '</span></a>';
+              }).join('') + '</div></section>';
+          }).join('') +
+        '</div>' +
+      '</aside>';
   }
 
-  // 2줄: 선택한(또는 현재 페이지가 속한) 단계의 계산기 알약(아이콘 + 이름) — 클릭/터치 1번에 이동
-  function renderStageNav(root, currentId, selectedGroup) {
-    var g = getGroup(selectedGroup) || GROUPS[0];
-    var tools = toolsInGroup(g.id);
-    root.innerHTML = '<div class="container"><div class="stage-pills accent-' + esc(g.accent) + '" role="tabpanel" aria-label="' + esc(g.name) + ' 계산기">' +
-      tools.map(function (t) {
-        var on = t.id === currentId;
-        return '<a class="stage-pill accent-' + esc(t.accent) + (on ? ' is-current' : '') + '"' + linkAttrs(t) +
-          (on ? ' aria-current="page"' : '') + '>' + icon(t.icon) + '<span>' + esc(t.name) + '</span></a>';
-      }).join('') +
-    '</div></div>';
-  }
-
-  function setToolMapOpen(open) {
-    var panel = document.getElementById('tool-map-panel');
-    var btn = document.getElementById('nav-map-btn');
-    if (!panel) return;
-    panel.hidden = !open;
-    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-
-  // 3) 모바일 하단 탭바 (메인 페이지는 탭 버튼, 별도 페이지에서는 링크)
-  function renderBottomNav(root, currentId, interactive) {
-    root.innerHTML = TOOLS.map(function (t) {
-      var active = t.id === currentId;
-      var cls = 'bnav-item' + (active ? ' is-active' : '');
-      var inner = '<span class="bnav-icon" aria-hidden="true">' + icon(t.icon) + '</span><span class="bnav-txt">' + esc(t.nav) + '</span>';
-      if (interactive && t.bnav) {
-        return '<button type="button" class="' + cls + '" data-bnav="' + esc(t.bnav) + '">' + inner + '</button>';
-      }
-      return '<a class="' + cls + '"' + linkAttrs(t) + (active ? ' aria-current="page"' : '') + '>' + inner + '</a>';
+  /* ---------- 모바일 단계별 빠른 선택 시트 (직장 6종 · 퇴직 3종 · 노후 4종) ---------- */
+  function sheetToolsHtml(tools, activeId) {
+    return tools.map(function (t) {
+      var on = t.id === activeId;
+      return '<a class="sheet-item accent-' + esc(t.accent) + (on ? ' is-current' : '') + '"' + linkAttrs(t) +
+        (on ? ' aria-current="page"' : '') + '>' +
+        '<span class="nav-ico" aria-hidden="true">' + icon(t.icon) + '</span>' +
+        '<span class="sheet-item-txt"><b>' + esc(t.name) + '</b><small>' + esc(t.line) + '</small></span>' +
+        '<span class="sheet-arrow" aria-hidden="true">→</span></a>';
     }).join('');
   }
 
-  // 4) 메인 페이지: 그룹 헤더 + 카드
+  function sheetHtml(key, currentId, isHome, activeToolId) {
+    var activeId = activeToolOf(currentId, isHome, activeToolId);
+    var title = '계산기 선택';
+    var desc = '';
+    var body = '';
+    if (key === 'retire') {
+      title = '노후 준비 · 노후 수령';
+      desc = '연금계좌 절세부터 연금 수령·절세 설계까지 4종';
+      body = ['pre-retire', 'retirement'].map(function (gid) {
+        var g = getGroup(gid);
+        var tools = toolsInGroup(gid);
+        return '<div class="sheet-subhead">' + icon(g.icon) + '<span>' + esc(g.name) + '</span><small>' + tools.length + '종</small></div>' +
+          '<div class="sheet-list">' + sheetToolsHtml(tools, activeId) + '</div>';
+      }).join('');
+    } else {
+      var g = getGroup(key) || GROUPS[0];
+      var tools = toolsInGroup(g.id);
+      title = g.name;
+      desc = g.desc + ' · ' + tools.length + '종';
+      body = '<div class="sheet-list">' + sheetToolsHtml(tools, activeId) + '</div>';
+    }
+    return '<div class="nav-backdrop" data-nav-close></div>' +
+      '<div class="nav-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="nav-sheet-title">' +
+        '<div class="sheet-head">' +
+          '<strong id="nav-sheet-title">' + esc(title) + '</strong>' +
+          '<button type="button" class="nav-close" data-nav-close aria-label="닫기">×</button>' +
+        '</div>' +
+        '<p class="sheet-desc">' + esc(desc) + '</p>' +
+        body +
+      '</div>';
+  }
+
+  /* ---------- 모바일 하단 5탭 (홈 · 직장 · 퇴직 · 노후 · 전체) ---------- */
+  function bottomTabsHtml(currentId, isHome) {
+    var cur = currentId ? getTool(currentId) : null;
+    var activeKey = null;
+    if (isHome) activeKey = 'home';
+    else if (cur) activeKey = (cur.group === 'pre-retire' || cur.group === 'retirement') ? 'retire' : cur.group;
+    return BOTTOM_TABS.map(function (b) {
+      var on = b.key === activeKey;
+      var cls = 'btab' + (on ? ' is-active' : '');
+      var inner = '<span class="btab-ico" aria-hidden="true">' + icon(b.icon) + '</span><span class="btab-txt">' + esc(b.label) + '</span>';
+      if (b.href) {
+        return '<a class="' + cls + '" href="' + esc(b.href) + '"' + (on ? ' aria-current="page"' : '') + '>' + inner + '</a>';
+      }
+      if (b.drawer) {
+        return '<button type="button" class="' + cls + '" data-open-drawer aria-haspopup="dialog" aria-controls="nav-drawer">' + inner + '</button>';
+      }
+      return '<button type="button" class="' + cls + '" data-sheet-group="' + esc(b.sheet) + '" aria-haspopup="dialog" aria-controls="nav-sheet">' + inner + '</button>';
+    }).join('');
+  }
+
+  function mobileHereText(currentId, isHome) {
+    if (isHome) return '전체 지도';
+    var t = currentId ? getTool(currentId) : null;
+    if (t) {
+      var g = getGroup(t.group);
+      return g ? g.name : t.name;
+    }
+    return '개인정보처리방침';
+  }
+
+  /* ---------- 메인 페이지: 그룹 헤더 + 카드 ---------- */
   function renderToolGroups(root) {
     root.innerHTML = GROUPS.map(function (g) {
       var tools = toolsInGroup(g.id);
@@ -309,19 +395,7 @@
     }).join('');
   }
 
-  // 5) 계산기 페이지 하단: '다음에 이어서 보면 좋은 계산기' 3개
-  //    각 도구의 related(추천 흐름)를 먼저 놓고, 같은 그룹 도구와 나머지 도구로 채운다.
-  //    예) 연봉 실수령액 → 건강보험료 → 연말정산 환급금 → 연금저축·IRP / 중도퇴사 → 연차·퇴직금 → 실업급여
-  function relatedTools(currentId) {
-    var cur = getTool(currentId);
-    if (!cur) return [];
-    var out = [];
-    function push(t) { if (t && t.id !== cur.id && out.indexOf(t) < 0) out.push(t); }
-    (cur.related || []).map(getTool).forEach(push);
-    toolsInGroup(cur.group).forEach(push);
-    TOOLS.forEach(push);
-    return out.slice(0, 3);
-  }
+  /* ---------- 계산기 페이지 하단: 함께 보면 좋은 계산기 3개 ---------- */
   function renderRelated(root, currentId) {
     var cur = getTool(currentId);
     if (!cur) return;
@@ -341,7 +415,81 @@
       '</div>';
   }
 
+  var API = {
+    GROUPS: GROUPS, TOOLS: TOOLS, ICONS: ICONS, BOTTOM_TABS: BOTTOM_TABS,
+    getTool: getTool, getGroup: getGroup, toolsInGroup: toolsInGroup, relatedTools: relatedTools,
+    sideNavHtml: sideNavHtml, drawerHtml: drawerHtml, sheetHtml: sheetHtml,
+    bottomTabsHtml: bottomTabsHtml, mobileHereText: mobileHereText
+  };
+  global.WorkplaceTools = API;
+
+  if (typeof document === 'undefined') return;
+
+  /* ---------- overlay / drawer / sheet 상태 ---------- */
+  var navState = { currentId: null, isHome: false, activeToolId: null, sheetKey: null };
+
+  function qs(key) { return document.querySelector('[data-ia="' + key + '"]'); }
+
+  function setBodyLock(lock) {
+    if (document.body && document.body.classList) document.body.classList.toggle('nav-open', !!lock);
+  }
+
+  function closeOverlays() {
+    var dr = document.getElementById('nav-drawer');
+    if (dr) dr.hidden = true;
+    var sh = document.getElementById('nav-sheet');
+    if (sh) sh.hidden = true;
+    var btn = document.getElementById('nav-drawer-btn');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    navState.sheetKey = null;
+    setBodyLock(false);
+  }
+
+  function openDrawer() {
+    var dr = document.getElementById('nav-drawer');
+    if (!dr) return;
+    var sh = document.getElementById('nav-sheet');
+    if (sh) sh.hidden = true;
+    dr.hidden = false;
+    var btn = document.getElementById('nav-drawer-btn');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    navState.sheetKey = null;
+    setBodyLock(true);
+  }
+
+  function openSheet(key) {
+    var sh = document.getElementById('nav-sheet');
+    if (!sh) return;
+    var dr = document.getElementById('nav-drawer');
+    if (dr) dr.hidden = true;
+    sh.innerHTML = sheetHtml(key, navState.currentId, navState.isHome, navState.activeToolId);
+    sh.hidden = false;
+    navState.sheetKey = key;
+    var btn = document.getElementById('nav-drawer-btn');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    setBodyLock(true);
+  }
+
   /* ---------- 탭 계산기 연결 (메인 페이지) ---------- */
+  function markActive(toolId) {
+    if (!navState.isHome) return;
+    navState.activeToolId = toolId || null;
+    var sidebar = qs('sidebar');
+    if (sidebar) sidebar.innerHTML = sideNavHtml(navState.currentId, navState.isHome, navState.activeToolId);
+    var dr = document.getElementById('nav-drawer');
+    if (dr) {
+      var wasHidden = dr.hidden;
+      dr.innerHTML = drawerHtml(navState.currentId, navState.isHome, navState.activeToolId);
+      dr.hidden = wasHidden;
+    }
+  }
+
+  function syncFromHash() {
+    if (!navState.isHome) return;
+    var h = (global.location && global.location.hash ? global.location.hash.replace('#', '') : '');
+    markActive(TAB_TOOL_MAP[h] || null);
+  }
+
   function handleTabLink(e) {
     var target = e.target && e.target.closest ? e.target.closest('a[data-tab-target]') : null;
     if (!target) return;
@@ -350,71 +498,79 @@
     if (!tabBtn) return;             // 별도 페이지에는 탭이 없으므로 일반 링크로 이동
     e.preventDefault();
     tabBtn.click();
+    markActive(target.getAttribute('data-tool-link') || TAB_TOOL_MAP[tabName] || null);
     var panel = document.getElementById('panel-' + tabName);
     if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (global.history && history.replaceState) history.replaceState(null, '', '#' + tabName);
   }
 
-  function rerenderStageNav() {
-    var qn = document.querySelector('[data-ia="quick-nav"]');
-    if (qn) renderQuickNav(qn);
-    var sn = document.querySelector('[data-ia="stage-nav"]');
-    if (sn) renderStageNav(sn, navState.currentId, navState.selectedGroup);
-  }
-
   function handleNavClick(e) {
     var t = e.target;
     if (!t || !t.closest) return;
-    if (t.closest('#nav-map-btn')) {
-      var panel = document.getElementById('tool-map-panel');
-      setToolMapOpen(!!(panel && panel.hidden));
+    if (t.closest('#nav-drawer-btn') || t.closest('[data-open-drawer]')) {
+      e.preventDefault();
+      openDrawer();
       return;
     }
-    if (t.closest('#nav-map-close')) { setToolMapOpen(false); return; }
-    var stageBtn = t.closest('[data-stage]');
-    if (stageBtn) {
-      var gid = stageBtn.getAttribute('data-stage');
-      if (gid && getGroup(gid)) {
-        navState.selectedGroup = gid;
-        rerenderStageNav();
-      }
+    if (t.closest('[data-nav-close]')) {
+      closeOverlays();
       return;
     }
-    if (t.closest('#tool-map-panel a')) { setToolMapOpen(false); return; }
-    if (!t.closest('#tool-map-panel')) setToolMapOpen(false);
+    var sg = t.closest('[data-sheet-group]');
+    if (sg) {
+      e.preventDefault();
+      var key = sg.getAttribute('data-sheet-group');
+      if (key) openSheet(key);
+      return;
+    }
+    if (t.closest('#nav-drawer a') || t.closest('#nav-sheet a')) {
+      closeOverlays();
+      return;
+    }
   }
 
   function handleNavKeydown(e) {
-    if (e.key === 'Escape' || e.keyCode === 27) setToolMapOpen(false);
+    if (e.key === 'Escape' || e.keyCode === 27) closeOverlays();
   }
 
   function init() {
     var currentId = document.body && document.body.getAttribute ? document.body.getAttribute('data-tool') : null;
     var currentTool = currentId ? getTool(currentId) : null;
-    navState.currentId = currentId;
-    navState.selectedGroup = currentTool ? currentTool.group : GROUPS[0].id;
     var isHome = !!document.getElementById('panel-pension');
-    var qn = document.querySelector('[data-ia="quick-nav"]');
-    if (qn) renderQuickNav(qn);
-    var sn = document.querySelector('[data-ia="stage-nav"]');
-    if (sn) renderStageNav(sn, currentId, navState.selectedGroup);
-    var bn = document.querySelector('[data-ia="bottom-nav"]');
-    if (bn) renderBottomNav(bn, isHome ? null : currentId, isHome);
-    var tg = document.querySelector('[data-ia="tool-groups"]');
+    var hash = (global.location && global.location.hash ? global.location.hash.replace('#', '') : '');
+    navState.currentId = currentId;
+    navState.isHome = isHome;
+    navState.activeToolId = isHome && TAB_TOOL_MAP[hash] ? TAB_TOOL_MAP[hash] : null;
+
+    var sidebar = qs('sidebar');
+    if (sidebar) sidebar.innerHTML = sideNavHtml(currentId, isHome, navState.activeToolId);
+    var here = qs('mobile-here');
+    if (here) here.textContent = mobileHereText(currentId, isHome);
+    var bt = qs('bottom-tabs');
+    if (bt) bt.innerHTML = bottomTabsHtml(currentId, isHome);
+    var dr = qs('drawer');
+    if (dr) {
+      dr.innerHTML = drawerHtml(currentId, isHome, navState.activeToolId);
+      dr.hidden = true;
+    }
+    var sh = qs('sheet');
+    if (sh) sh.hidden = true;
+    var tg = qs('tool-groups');
     if (tg) renderToolGroups(tg);
-    var rel = document.querySelector('[data-ia="related"]');
-    if (rel && currentId) renderRelated(rel, currentId);
-    var cnt = document.querySelector('[data-ia="tool-count"]');
+    var rel = qs('related');
+    if (rel && currentId && currentTool) renderRelated(rel, currentId);
+    var cnt = qs('tool-count');
     if (cnt) cnt.textContent = TOOLS.length + '개 · ' + GROUPS.length + '개 단계';
+
     if (document.addEventListener) {
-      document.addEventListener('click', handleTabLink);
       document.addEventListener('click', handleNavClick);
+      document.addEventListener('click', handleTabLink);
       document.addEventListener('keydown', handleNavKeydown);
+      if (global.addEventListener) global.addEventListener('hashchange', syncFromHash);
     }
   }
 
   // 이 스크립트는 각 페이지 본문 맨 끝(</body> 직전)에서 불러오므로 DOM이 이미 준비되어 있다.
-  // app.js가 하단 탭바 버튼에 이벤트를 걸 수 있도록 tools-index.js → app.js 순서로 동기 실행한다.
   init();
 
 })(typeof window !== 'undefined' ? window : this);

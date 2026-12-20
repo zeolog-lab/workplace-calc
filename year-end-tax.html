@@ -10,7 +10,13 @@
   <meta name="google-site-verification" content="VxrMy5hj2V1zw4_nA4YJ_HDNy-zOKI1tfYjXFeYPNVY" />
   <meta name="naver-site-verification" content="de4b0902375b68c1137bc6b010c8275ec1c0f72b" />
   <meta name="google-adsense-account" content="ca-pub-3348563419974336">
-  <meta name="theme-color" content="#0a1b3f">
+  <meta name="theme-color" content="#0b1933">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="머니맵">
   <link rel="canonical" href="https://workplace-calc.pages.dev/year-end-tax">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -27,7 +33,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="연말정산 환급금 계산기 (2026년 귀속)">
   <meta name="twitter:description" content="총급여·가족 수·신용카드·연금저축 등으로 2026년 귀속 연말정산 예상 환급액을 계산합니다.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2a4a'/%3E%3Cpath d='M18 42V26h8v16zm10 0V18h8v24zm10 0V30h8v12z' fill='%2360a5fa'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1933'/%3E%3Cpath d='M16 46V22l11 12 9-11 12 10V46' fill='none' stroke='%23d4af37' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='49' r='3.2' fill='%23d4af37'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -47,18 +53,19 @@
 <body class="theme-yearend easy-read" data-tool="year-end-tax">
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="./" aria-label="제오의 머니맵 홈">
-        <span class="brand-mark brand-mark--map" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6.5l4.6 5.2L12 7l3.4 4.7L20 6.5V19"/><circle cx="12" cy="18.5" r="1.5" fill="currentColor" stroke="none"/></svg></span>
-        <span class="brand-text">
-          <strong>제오의 머니맵 <em class="brand-en">Zeo's MoneyMap</em></strong>
-          <span>Zeo's MoneyMap · 2026 공식 기준 · 무료</span>
-        </span>
-      </a>
-      <nav class="quick-nav" data-ia="quick-nav" aria-label="생애 단계 메뉴"></nav>
-    </div>
-    <div class="stage-pills-bar" data-ia="stage-nav" aria-label="계산기 바로가기"></div>
+  <!-- PC(861px 이상) 좌측 고정 사이드바 -->
+  <aside class="app-sidebar" data-ia="sidebar" aria-label="머니맵 메뉴"></aside>
+
+  <!-- 모바일(860px 이하) 초슬림 1줄 상단 헤더 -->
+  <header class="mobile-topbar">
+    <button type="button" class="mobile-menu-btn" id="nav-drawer-btn" aria-label="전체 메뉴 열기" aria-controls="nav-drawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="mobile-brand" href="./" aria-label="제오의 머니맵 (Zeo's MoneyMap) 홈">
+      <span class="brand-mark brand-mark--map" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6.5l4.6 5.2L12 7l3.4 4.7L20 6.5V19"/><circle cx="12" cy="18.5" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+      <span class="mobile-brand-name">제오의 머니맵</span>
+    </a>
+    <span class="mobile-here" data-ia="mobile-here"></span>
   </header>
 
   <div class="container">
@@ -614,7 +621,10 @@
     </div>
   </footer>
 
-  <nav class="bottom-nav" data-ia="bottom-nav" aria-label="빠른 계산기 이동"></nav>
+  <!-- 모바일 하단 5탭: 홈 · 직장 · 퇴직 · 노후 · 전체 -->
+  <nav class="bottom-tabs" data-ia="bottom-tabs" aria-label="주요 메뉴"></nav>
+  <div class="nav-drawer" id="nav-drawer" data-ia="drawer" hidden></div>
+  <div class="nav-sheet" id="nav-sheet" data-ia="sheet" hidden></div>
 
   <script src="rates-2026.js"></script>
   <script src="payroll-table-2026.js"></script>
