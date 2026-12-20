@@ -72,6 +72,47 @@
       pension: { withdrawRate: 0.055, withdrawRateMid: 0.044, withdrawRateOld: 0.033 }
     },
 
+    /* ---------- 해외주식 양도소득세 (14번째 계산기, 2026년 귀속 기준) ----------
+     *  소득세법 제94조①2호의2(국외주식 등 양도), 제97조(필요경비), 제103조(양도소득 기본공제 연 250만원),
+     *  제104조①(세율 20%), 제110조(확정신고 다음 해 5월 1일~31일), 지방세법 제103조의13(지방소득세 10%)
+     *  손실은 같은 해(1.1.~12.31. 결제분) 해외주식·과세대상 국내주식 양도소득과 통산하며 다음 해로 이월되지 않음 */
+    overseasStock: {
+      basicDeduction: 2500000,
+      incomeTaxRate: 0.20,
+      localRate: 0.10,
+      taxRate: 0.22,
+      filingStartMonth: 5,
+      filingStartDay: 1,
+      filingEndMonth: 5,
+      filingEndDay: 31,
+      noReportPenaltyRate: 0.20,
+      latePayDailyRate: 0.00022     // 납부지연가산세 연 10.95% ÷ 365 (안내용)
+    },
+
+    /* ---------- 중개형 ISA 절세 비교 (15번째 계산기, 2026년 기준) ----------
+     *  조세특례제한법 제91조의18(개인종합자산관리계좌 과세특례), 시행령 제93조의4(손익통산)
+     *  소득세법 제129조①2호·지방세법 제103조의13 → 일반계좌 배당·이자·국내상장 해외ETF 차익 15.4%
+     *  ISA: 순이익 일반형 200만원 / 서민·농어민형 400만원 비과세 + 초과분 9.9% 분리과세
+     *  만기일부터 60일 이내 연금계좌 전환: 전환금액의 10%(최대 300만원) 추가 세액공제
+     *   — 소득세법 제59조의3①·④, 시행령 제118조의2③ */
+    isa: {
+      generalTaxRate: 0.14,
+      localOnIncome: 0.1,
+      generalTotalRate: 0.154,
+      financialThreshold: 20000000,
+      exemptGeneral: 2000000,
+      exemptLow: 4000000,
+      excessRate: 0.099,
+      annualLimit: 20000000,
+      totalLimit: 100000000,
+      lockYears: 3,
+      conversionDays: 60,
+      conversionDeductionRate: 0.10,
+      conversionCap: 3000000,
+      pensionRateLow: 0.165,
+      pensionRateHigh: 0.132
+    },
+
     /* ---------- 연말정산 (2026년 귀속) ---------- */
     yearEnd: {
       earnedDeductionCap: 20000000,

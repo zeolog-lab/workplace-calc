@@ -1,7 +1,7 @@
 {
   "name": "제오의 머니맵",
   "short_name": "머니맵",
-  "description": "직장·세금·노후 실무 계산기 13종 (2026년 공식 기준)",
+  "description": "직장·세금·투자·노후 실무 계산기 15종 (2026년 공식 기준)",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -10,10 +10,29 @@
   "background_color": "#0b1933",
   "theme_color": "#0b1933",
   "lang": "ko-KR",
-  "categories": ["finance", "productivity", "utilities"],
+  "categories": [
+    "finance",
+    "productivity",
+    "utilities"
+  ],
   "icons": [
-    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

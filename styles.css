@@ -1896,7 +1896,7 @@ body.easy-read .flow-next { font-size: .92rem; }
 
 /* ============================================================
    2026-12-20 추가 4: 11번째 계산기 — 노후 연금 수령·절세 설계
-   · 4단계 생애 시기 그룹(직장 근무 중 · 퇴직·이직할 때 · 노후 준비 · 노후 수령) 색 토큰 포함
+   · 4대메뉴 그룹(직장 근무 중 · 퇴직·이직할 때 · 투자·자산 · 노후·연금) 색 토큰 포함
    ============================================================ */
 .accent-violet { --accent: #5b21b6; --accent-soft: #f3efff; --accent-line: #d9ceff; }
 .theme-pensionplan { --accent: #5b21b6; --accent-soft: #f3efff; --accent-line: #d9ceff; }
@@ -2379,7 +2379,7 @@ body.easy-read .scenario-btn { font-size: .98rem; min-height: 46px; }
    2026-12-20 추가 7: 제오의 머니맵 — 프라이빗 뱅킹 톤 고급 리디자인
    · 딥 네이비(#0b1933~#102447) + 샴페인 골드(#d4af37/#c8a24b)
      + 화이트/웜 아이보리(#ffffff/#fbfaf6) + 충분한 여백
-   · PC(861px 이상): 좌측 고정 세로 사이드바 (홈 + 4단계 × 13종)
+   · PC(861px 이상): 좌측 고정 세로 사이드바 (홈 + 4대메뉴 × 15종)
    · 모바일(860px 이하): 초슬림 1줄 상단 + 하단 5탭 + 전체 서랍 + 단계 시트
    ============================================================ */
 
@@ -2640,7 +2640,7 @@ a { color: #1c3866; }
   .mstrip-tool:focus-visible, .mstrip-stage:focus-visible { outline: 2px solid #e6cf8a; outline-offset: 2px; }
 }
 
-/* ---------- 모바일 하단 5탭 (홈 · 직장 · 퇴직 · 노후 · 전체) ---------- */
+/* ---------- 모바일 하단 5탭 (홈 · 직장 · 퇴직 · 투자 · 노후) ---------- */
 @media (max-width: 860px) {
   body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
   .bottom-tabs {
@@ -3311,4 +3311,91 @@ select, input[type="date"], input[type="month"] { border-radius: 12px; }
   body.easy-read .preset-row { gap: 6px 5px; }
   body.easy-read .preset-row-label { font-size: .76rem; }
   body.easy-read .preset-chip { padding: 9px 10px; font-size: .88rem; }
+}
+
+/* ============================================================
+   2026-12-21 추가 7: 14·15번째 계산기 — 투자·자산 (해외주식 양도소득세 · 중개형 ISA)
+   ============================================================ */
+.accent-overseas { --accent: #8a6524; --accent-soft: #faf4e4; --accent-line: #e8d8b0; }
+.theme-overseas { --accent: #8a6524; --accent-soft: #faf4e4; --accent-line: #e8d8b0; }
+.page-head--overseas { background: linear-gradient(180deg, #f8f1e0 0%, #fcf8ee 50%, #fff 82%); border-color: #eadfbe; }
+.rate-band--overseas { border-color: #2b2410; background: linear-gradient(120deg, #16213f 0%, #3d3118 55%, #8a6524 100%); box-shadow: 0 16px 32px -22px rgba(22, 33, 63, .7); }
+.rate-band--overseas .rb-name, .rate-band--overseas small { color: #ecdcb2; }
+.grid-overseas { grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr); }
+.hero-overseas {
+  background: radial-gradient(360px 180px at 100% -10%, rgba(226, 196, 111, .34), transparent 65%), linear-gradient(135deg, #0b1933 0%, #1d2a4d 58%, #8a6524 100%);
+  box-shadow: 0 16px 32px -18px rgba(11, 25, 51, .6), inset 0 1px 0 rgba(255, 255, 255, .12);
+  border-color: rgba(212, 175, 55, .28);
+}
+.hero-overseas .result-label { color: #ecd9a2; }
+.hero-overseas .result-label span { color: #c9b077; }
+.hero-overseas .result-sub { color: #ebe1c8; }
+.hero-overseas .viz-badge { background: rgba(255, 255, 255, .16); color: #fff; border-color: rgba(228, 200, 130, .45); }
+
+.accent-isa { --accent: #0f5c66; --accent-soft: #eaf4f4; --accent-line: #c3e0e0; }
+.theme-isa { --accent: #0f5c66; --accent-soft: #eaf4f4; --accent-line: #c3e0e0; }
+.page-head--isa { background: linear-gradient(180deg, #e6f5f4 0%, #f3fbfa 50%, #fff 82%); border-color: #c4e3e0; }
+.rate-band--isa { border-color: #0b343c; background: linear-gradient(120deg, #08243a 0%, #0d4550 55%, #0f6a74 100%); box-shadow: 0 16px 32px -22px rgba(8, 36, 58, .7); }
+.rate-band--isa .rb-name, .rate-band--isa small { color: #bde9e5; }
+.grid-isa { grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr); }
+.hero-isa {
+  background: radial-gradient(360px 180px at 100% -10%, rgba(127, 211, 205, .3), transparent 65%), linear-gradient(135deg, #07242f 0%, #0d4450 58%, #0f5c66 100%);
+  box-shadow: 0 16px 32px -18px rgba(7, 36, 47, .6), inset 0 1px 0 rgba(255, 255, 255, .12);
+  border-color: rgba(212, 175, 55, .24);
+}
+.hero-isa .result-label { color: #b9ede4; }
+.hero-isa .result-label span { color: #8fd5c9; }
+.hero-isa .result-sub { color: #d5f3ec; }
+.hero-isa .viz-badge { background: rgba(255, 255, 255, .16); color: #fff; border-color: rgba(255, 255, 255, .3); }
+
+/* ---------- 14·15번째 SVG 비교 차트 ---------- */
+.svg-chart-overseas .svg-bar-before { fill: #8b98ad; }
+.svg-chart-overseas .svg-bar-after { fill: #c8a24b; }
+.svg-link-save { stroke: #8a6524; stroke-width: 1.6; stroke-dasharray: 4 4; }
+.svg-annot { font-size: 11px; font-weight: 600; fill: #64748b; }
+.svg-annot-save { font-size: 12px; font-weight: 800; fill: #8a6524; }
+.svg-bar-value { font-size: 11.5px; font-weight: 800; fill: #1e293b; font-variant-numeric: tabular-nums; }
+.svg-alloc-track { fill: #e8edf5; }
+.svg-alloc-fee { fill: #94a3b8; }
+.svg-alloc-loss { fill: #3b6fd4; }
+.svg-alloc-deduction { fill: #0f766e; }
+.svg-alloc-taxbase { fill: #c8a24b; }
+.svg-alloc-isa-loss { fill: #3b6fd4; }
+.svg-alloc-isa-exempt { fill: #0f766e; }
+.svg-alloc-isa-taxable { fill: #c8a24b; }
+.svg-alloc-label { font-size: 11px; font-weight: 800; fill: #fff; }
+.svg-chart-isa .svg-hlabel { font-size: 11.5px; font-weight: 700; fill: #475569; }
+.svg-hbar-general { fill: #8b98ad; }
+.svg-hbar-isa { fill: #0f766e; }
+.svg-hbar-pension { fill: #c8a24b; }
+.viz-legend--alloc { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.dot-os-fee { background: #94a3b8; }
+.dot-os-loss { background: #3b6fd4; }
+.dot-os-deduction { background: #0f766e; }
+.dot-os-taxbase { background: #c8a24b; }
+.dot-isa-loss { background: #3b6fd4; }
+.dot-isa-exempt { background: #0f766e; }
+.dot-isa-taxable { background: #c8a24b; }
+
+@media (max-width: 640px) {
+  .grid-overseas, .grid-isa { grid-template-columns: minmax(0, 1fr); }
+  .svg-chart-isa .svg-hlabel { font-size: 10.5px; }
+  .viz-legend--alloc { gap: 5px 10px; }
+  .viz-legend--alloc li { font-size: .78rem; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .theme-overseas { --accent: #e2c46f; --accent-soft: rgba(212, 175, 55, .12); --accent-line: rgba(212, 175, 55, .3); }
+  .theme-isa { --accent: #7fd3cd; --accent-soft: rgba(60, 160, 150, .14); --accent-line: rgba(60, 160, 150, .32); }
+  .hero-overseas { background: radial-gradient(360px 200px at 100% -10%, rgba(212, 175, 55, .22), transparent 65%), linear-gradient(135deg, #0b1933 0%, #172444 60%, #3b3018 100%); }
+  .hero-isa { background: radial-gradient(360px 200px at 100% -10%, rgba(127, 211, 205, .16), transparent 65%), linear-gradient(135deg, #0b1933 0%, #0e2a3a 60%, #0d3d45 100%); }
+  .page-head--overseas { background: linear-gradient(180deg, #16233f 0%, #101c34 60%, #0c172b 100%); border-color: rgba(212, 175, 55, .24); }
+  .page-head--isa { background: linear-gradient(180deg, #10283a 0%, #0e2135 60%, #0c172b 100%); border-color: rgba(127, 211, 205, .22); }
+  .svg-annot { fill: #b4c2d9; }
+  .svg-annot-save { fill: #e2c46f; }
+  .svg-bar-value { fill: #f1f6fd; }
+  .svg-chart-isa .svg-hlabel { fill: #c3d0e3; }
+  .svg-alloc-track { fill: #1a2c4a; }
+  .svg-alloc-label { fill: #0b1933; }
+  .kpi-card .kpi-badge { color: var(--accent, #e2c46f); }
 }

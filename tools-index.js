@@ -24,11 +24,11 @@
  *   related : 함께 보기 링크에 추가할 다른 그룹 도구 id (같은 그룹 도구는 자동으로 먼저 붙음)
  *
  * 2026-12-20 프리미엄 리디자인 반영:
- *   PC(861px 이상)   — [data-ia="sidebar"] : 딥 네이비 고정 세로 사이드바(브랜드 + 홈 + 4단계 × 13종)
+ *   PC(861px 이상)   — [data-ia="sidebar"] : 딥 네이비 고정 세로 사이드바(브랜드 + 홈 + 4대메뉴 × 15종)
  *   모바일(860px 이하) — 초슬림 상단 헤더(#nav-drawer-btn ☰ + 로고 + [data-ia="mobile-here"] 현재 단계)
- *                      + [data-ia="bottom-tabs"] : 하단 5개 고정 탭(홈·직장·퇴직·노후·전체)
- *                      + #nav-drawer : 4단계 × 13종 전체 세로 서랍(☰·전체 탭)
- *                      + #nav-sheet  : 직장(6종)·퇴직(3종)·노후(4종) 빠른 선택 시트
+ *                      + [data-ia="bottom-tabs"] : 하단 5개 고정 탭(홈·직장·퇴직·투자·노후) — 4대메뉴와 1:1
+ *                      + #nav-drawer : 4대메뉴 × 15종 전체 세로 서랍(☰·전체 지도 칩)
+ *                      + #nav-sheet  : 직장(6종)·퇴직(3종)·투자(4종)·노후(2종) 빠른 선택 시트
  */
 (function (global) {
   'use strict';
@@ -53,14 +53,16 @@
     box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 12 4l8.5 4.5v9L12 20l-8.5-2.5z"/><path d="M3.5 8.5 12 11l8.5-2.5M12 11v9"/><path d="M8 6.2 16.5 10"/></svg>',
     bank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M4.5 10v8M9.5 10v8M14.5 10v8M19.5 10v8"/><path d="M3 20.5h18"/><path d="M12 7.5v1.5"/></svg>',
     growth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><rect x="6.5" y="13" width="3" height="6.5" rx="1"/><rect x="11.5" y="9.5" width="3" height="10" rx="1"/><path d="M4.5 11 9.5 6.5l4 2.5L19 4"/><path d="M15.5 4H19v3.5"/></svg>',
-    loan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/><circle cx="17.5" cy="7" r="2.2"/><path d="M17.5 5.7v1.3l.8.6"/></svg>'
+    loan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/><circle cx="17.5" cy="7" r="2.2"/><path d="M17.5 5.7v1.3l.8.6"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 19.5 6v6.2c0 4.2-3 7.3-7.5 8.6-4.5-1.3-7.5-4.4-7.5-8.6V6z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.4"/></svg>'
   };
 
   var GROUPS = [
-    { id: 'workplace', name: '직장 근무 중', desc: '직장에 다니는 동안 받는 급여·4대보험·수당·연말정산·육아휴직', icon: 'briefcase', accent: 'blue' },
+    { id: 'workplace', name: '직장 근무 중', desc: '직장에 다니는 동안 받는 급여·4대보험·수당·연말정산·육아휴직·대출 상환', icon: 'briefcase', accent: 'blue' },
     { id: 'resignation', name: '퇴직·이직할 때', desc: '퇴직·이직할 때 정산하는 중도퇴사 급여·연차수당·퇴직금·실업급여', icon: 'box', accent: 'indigo' },
-    { id: 'pre-retire', name: '노후 준비', desc: '은퇴 전에 준비하는 연금계좌 절세와 배당소득세', icon: 'coins', accent: 'teal' },
-    { id: 'retirement', name: '노후 수령', desc: '은퇴 후 연금 수령·국민연금 감액·건강보험료·절세 설계', icon: 'bank', accent: 'violet' }
+    { id: 'investment', name: '투자·자산', desc: '투자 복리·배당소득세·해외주식 양도소득세·중개형 ISA 절세 비교', icon: 'growth', accent: 'teal' },
+    { id: 'retirement', name: '노후·연금', desc: '연금저축·IRP 세액공제와 은퇴 후 연금 수령·절세 설계', icon: 'bank', accent: 'violet' }
   ];
 
   var TOOLS = [
@@ -146,16 +148,16 @@
       related: ['leave-severance', 'mid-resignation', 'health-insurance']
     },
     {
-      id: 'pension', group: 'pre-retire', name: '연금저축·IRP 세액공제', nav: '연금',
-      line: '연금저축·IRP 납입액으로 돌려받는 세액공제 (16.5% / 13.2%)',
-      href: './#pension', tab: 'pension', bnav: 'pension',
-      icon: 'percent', image: 'assets/guide-pension.png', accent: 'blue',
-      sample: '납입 700만 → 환급 1,155,000원',
-      keywords: ['연금저축', 'IRP', '세액공제', '연금'],
-      related: ['year-end-tax', 'salary', 'dividend-tax']
+      id: 'compound-interest', group: 'investment', name: '투자 복리 계산기', nav: '복리',
+      line: '거치식·적립식 복리 수익과 ISA·연금계좌 세후 금액, 물가 뺀 실질가치',
+      href: 'compound-interest',
+      icon: 'growth', image: 'assets/guide-compound.png', accent: 'mint',
+      sample: '거치 1,000만+월 100만·7.5%·20년 → 세전 5억 7,976만원',
+      keywords: ['복리', '투자', '적립식', '거치식', 'ISA', '연금계좌', '과세이연', '물가'],
+      related: ['pension-plan', 'pension', 'dividend-tax']
     },
     {
-      id: 'dividend-tax', group: 'pre-retire', name: '배당소득세', nav: '배당세금',
+      id: 'dividend-tax', group: 'investment', name: '배당소득세', nav: '배당세금',
       line: '국내 배당금 원천징수 15.4%, ISA·연금저축 세후 비교',
       href: 'dividend-tax',
       icon: 'coins', image: 'assets/guide-dividend.png', accent: 'gold',
@@ -164,13 +166,31 @@
       related: ['pension', 'year-end-tax', 'salary']
     },
     {
-      id: 'compound-interest', group: 'pre-retire', name: '투자 복리 계산기', nav: '복리',
-      line: '거치식·적립식 복리 수익과 ISA·연금계좌 세후 금액, 물가 뺀 실질가치',
-      href: 'compound-interest',
-      icon: 'growth', image: 'assets/guide-compound.png', accent: 'mint',
-      sample: '거치 1,000만+월 100만·7.5%·20년 → 세전 5억 7,976만원',
-      keywords: ['복리', '투자', '적립식', '거치식', 'ISA', '연금계좌', '과세이연', '물가'],
-      related: ['pension-plan', 'pension', 'dividend-tax']
+      id: 'overseas-stock-tax', group: 'investment', name: '해외주식 양도소득세', nav: '해외양도세',
+      line: '해외주식 양도차익·손실 통산, 기본공제 250만원과 22% 예상 세액·절세 효과',
+      href: 'overseas-stock-tax',
+      icon: 'globe', image: 'assets/guide-overseas-stock-tax.png', accent: 'amber',
+      sample: '이익 1,000만·손실 200만 → 과세표준 550만 · 세금 1,210,000원 (440,000원 절세)',
+      keywords: ['해외주식', '양도소득세', '양도세', '손익통산', '기본공제 250만원', '22%', '해외ETF', '5월 신고'],
+      related: ['dividend-tax', 'isa-tax', 'compound-interest']
+    },
+    {
+      id: 'isa-tax', group: 'investment', name: '중개형 ISA 절세 비교', nav: 'ISA 절세',
+      line: '일반계좌 15.4% vs ISA 비과세·9.9% 비교, 손익통산과 연금계좌 전환 세액공제까지',
+      href: 'isa-tax',
+      icon: 'shield', image: 'assets/guide-isa-tax.png', accent: 'teal',
+      sample: '수익 500만·일반형 → ISA 세금 297,000원 (473,000원 절세) + 전환 세액공제 165,000원',
+      keywords: ['ISA', '중개형 ISA', '비과세', '분리과세', '절세', '손익통산', '연금계좌 전환', '서민형'],
+      related: ['dividend-tax', 'compound-interest', 'pension']
+    },
+    {
+      id: 'pension', group: 'retirement', name: '연금저축·IRP 세액공제', nav: '연금',
+      line: '연금저축·IRP 납입액으로 돌려받는 세액공제 (16.5% / 13.2%)',
+      href: './#pension', tab: 'pension', bnav: 'pension',
+      icon: 'percent', image: 'assets/guide-pension.png', accent: 'blue',
+      sample: '납입 700만 → 환급 1,155,000원',
+      keywords: ['연금저축', 'IRP', '세액공제', '연금'],
+      related: ['year-end-tax', 'salary', 'dividend-tax']
     },
     {
       id: 'pension-plan', group: 'retirement', name: '노후 연금 수령·절세 설계', nav: '연금설계',
@@ -183,13 +203,13 @@
     }
   ];
 
-  /* 하단 5개 고정 탭 (모바일) — 홈 · 직장 · 퇴직 · 노후 · 전체 */
+  /* 하단 5개 고정 탭 (모바일) — 홈 · 직장 · 퇴직 · 투자 · 노후 (4대메뉴와 1:1) */
   var BOTTOM_TABS = [
     { key: 'home', label: '홈', icon: 'home', href: './' },
     { key: 'workplace', label: '직장', icon: 'briefcase', sheet: 'workplace' },
     { key: 'resignation', label: '퇴직', icon: 'box', sheet: 'resignation' },
-    { key: 'retire', label: '노후', icon: 'bank', sheet: 'retire' },
-    { key: 'all', label: '전체', icon: 'grid', drawer: true }
+    { key: 'investment', label: '투자', icon: 'growth', sheet: 'investment' },
+    { key: 'retirement', label: '노후', icon: 'bank', sheet: 'retirement' }
   ];
 
   var TAB_TOOL_MAP = { salary: 'salary', pension: 'pension', work: 'leave-severance' };
@@ -280,10 +300,10 @@
             }).join('') + '</div></section>';
         }).join('') +
       '</nav>' +
-      '<div class="side-foot"><span>2026년 공식 기준 · 무료 13종</span><a href="privacy">개인정보처리방침</a></div>';
+      '<div class="side-foot"><span>2026년 공식 기준 · 무료 15종</span><a href="privacy">개인정보처리방침</a></div>';
   }
 
-  /* ---------- 모바일 전체 서랍 (4단계 × 13종 세로 리스트) ---------- */
+  /* ---------- 모바일 전체 서랍 (4대메뉴 × 15종 세로 리스트) ---------- */
   function drawerHtml(currentId, isHome, activeToolId) {
     var activeId = activeToolOf(currentId, isHome, activeToolId);
     var homeCurrent = isHome && !activeId;
@@ -313,7 +333,7 @@
       '</aside>';
   }
 
-  /* ---------- 모바일 단계별 빠른 선택 시트 (직장 6종 · 퇴직 3종 · 노후 4종) ---------- */
+  /* ---------- 모바일 단계별 빠른 선택 시트 (직장 6종 · 퇴직 3종 · 투자 4종 · 노후 2종) ---------- */
   function sheetToolsHtml(tools, activeId) {
     return tools.map(function (t) {
       var on = t.id === activeId;
@@ -327,25 +347,11 @@
 
   function sheetHtml(key, currentId, isHome, activeToolId) {
     var activeId = activeToolOf(currentId, isHome, activeToolId);
-    var title = '계산기 선택';
-    var desc = '';
-    var body = '';
-    if (key === 'retire') {
-      title = '노후 준비 · 노후 수령';
-      desc = '연금계좌 절세부터 연금 수령·절세 설계까지 4종';
-      body = ['pre-retire', 'retirement'].map(function (gid) {
-        var g = getGroup(gid);
-        var tools = toolsInGroup(gid);
-        return '<div class="sheet-subhead">' + icon(g.icon) + '<span>' + esc(g.name) + '</span><small>' + tools.length + '종</small></div>' +
-          '<div class="sheet-list">' + sheetToolsHtml(tools, activeId) + '</div>';
-      }).join('');
-    } else {
-      var g = getGroup(key) || GROUPS[0];
-      var tools = toolsInGroup(g.id);
-      title = g.name;
-      desc = g.desc + ' · ' + tools.length + '종';
-      body = '<div class="sheet-list">' + sheetToolsHtml(tools, activeId) + '</div>';
-    }
+    var g = getGroup(key) || GROUPS[0];
+    var tools = toolsInGroup(g.id);
+    var title = g.name;
+    var desc = g.desc + ' · ' + tools.length + '종';
+    var body = '<div class="sheet-list">' + sheetToolsHtml(tools, activeId) + '</div>';
     return '<div class="nav-backdrop" data-nav-close></div>' +
       '<div class="nav-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="nav-sheet-title">' +
         '<div class="sheet-head">' +
@@ -391,12 +397,12 @@
       '</div>';
   }
 
-  /* ---------- 모바일 하단 5탭 (홈 · 직장 · 퇴직 · 노후 · 전체) ---------- */
+  /* ---------- 모바일 하단 5탭 (홈 · 직장 · 퇴직 · 투자 · 노후) ---------- */
   function bottomTabsHtml(currentId, isHome) {
     var cur = currentId ? getTool(currentId) : null;
     var activeKey = null;
     if (isHome) activeKey = 'home';
-    else if (cur) activeKey = (cur.group === 'pre-retire' || cur.group === 'retirement') ? 'retire' : cur.group;
+    else if (cur) activeKey = cur.group;
     return BOTTOM_TABS.map(function (b) {
       var on = b.key === activeKey;
       var cls = 'btab' + (on ? ' is-active' : '');
@@ -411,11 +417,9 @@
     }).join('');
   }
 
-  /* 단계(group) → 빠른 선택 시트 키 (workplace · resignation · retire) */
+  /* 대메뉴(group) → 빠른 선택 시트 키 (workplace · resignation · investment · retirement) */
   function sheetKeyForGroup(groupId) {
-    if (groupId === 'workplace' || groupId === 'resignation') return groupId;
-    if (groupId === 'pre-retire' || groupId === 'retirement') return 'retire';
-    return null;
+    return getGroup(groupId) ? groupId : null;
   }
 
   /* 모바일 상단 [현재 단계] 칩을 눌렀을 때: 홈이면 전체 지도 서랍, 계산기 페이지면 그 단계 빠른 선택 시트 */
