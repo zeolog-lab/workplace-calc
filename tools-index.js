@@ -223,6 +223,27 @@
     return out.slice(0, 3);
   }
 
+  /* ---------- 숫자 입력 천 단위 콤마 포맷 (금액·수량) ---------- */
+  function formatNumberText(raw, decimal) {
+    var s = String(raw == null ? '' : raw).replace(/,/g, '').replace(/\s+/g, '').trim();
+    if (s === '') return '';
+    if (decimal) {
+      s = s.replace(/[^0-9.]/g, '');
+      var dot = s.indexOf('.');
+      if (dot >= 0) s = s.slice(0, dot + 1) + s.slice(dot + 1).replace(/\./g, '');
+    } else {
+      s = s.replace(/[^0-9]/g, '');
+    }
+    if (s === '') return '';
+    if (s === '.') return '0.';
+    var parts = s.split('.');
+    var digits = parts[0].replace(/^0+(?=\d)/, '');
+    if (digits === '') digits = '0';
+    var out = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (parts.length > 1) out += '.' + parts[1];
+    return out;
+  }
+
   function linkAttrs(t) {
     return ' href="' + esc(t.href) + '" data-tool-link="' + esc(t.id) + '"' +
       (t.tab ? ' data-tab-target="' + esc(t.tab) + '"' : '');
@@ -419,7 +440,8 @@
     GROUPS: GROUPS, TOOLS: TOOLS, ICONS: ICONS, BOTTOM_TABS: BOTTOM_TABS,
     getTool: getTool, getGroup: getGroup, toolsInGroup: toolsInGroup, relatedTools: relatedTools,
     sideNavHtml: sideNavHtml, drawerHtml: drawerHtml, sheetHtml: sheetHtml,
-    bottomTabsHtml: bottomTabsHtml, mobileHereText: mobileHereText
+    bottomTabsHtml: bottomTabsHtml, mobileHereText: mobileHereText,
+    formatNumberText: formatNumberText
   };
   global.WorkplaceTools = API;
 
@@ -429,6 +451,36 @@
   var navState = { currentId: null, isHome: false, activeToolId: null, sheetKey: null };
 
   function qs(key) { return document.querySelector('[data-ia="' + key + '"]'); }
+
+  function reformatNumberInput(el) {
+    if (!el || !el.getAttribute) return;
+    var decimal = el.getAttribute('data-numfmt') === 'dec';
+    var raw = el.value == null ? '' : String(el.value);
+    var caret = (typeof el.selectionStart === 'number') ? el.selectionStart : null;
+    var digitsBefore = 0;
+    if (caret !== null) {
+      for (var i = 0; i < caret && i < raw.length; i++) if (/[0-9]/.test(raw.charAt(i))) digitsBefore++;
+    }
+    var formatted = formatNumberText(raw, decimal);
+    if (el.value !== formatted) el.value = formatted;
+    if (caret !== null && typeof el.setSelectionRange === 'function' && document.activeElement === el) {
+      var pos = 0, seen = 0;
+      if (digitsBefore > 0) {
+        while (pos < formatted.length) {
+          var ch = formatted.charAt(pos);
+          if (/[0-9]/.test(ch)) { seen++; pos++; if (seen === digitsBefore) break; }
+          else pos++;
+        }
+      }
+      try { el.setSelectionRange(pos, pos); } catch (err) {}
+    }
+  }
+
+  function formatAllNumberInputs() {
+    if (!document.querySelectorAll) return;
+    var list = document.querySelectorAll('input[data-numfmt]');
+    Array.prototype.slice.call(list).forEach(function (el) { reformatNumberInput(el); });
+  }
 
   function setBodyLock(lock) {
     if (document.body && document.body.classList) document.body.classList.toggle('nav-open', !!lock);
@@ -562,10 +614,48 @@
     var cnt = qs('tool-count');
     if (cnt) cnt.textContent = TOOLS.length + '개 · ' + GROUPS.length + '개 단계';
 
+    formatAllNumberInputs();
+
     if (document.addEventListener) {
       document.addEventListener('click', handleNavClick);
       document.addEventListener('click', handleTabLink);
       document.addEventListener('keydown', handleNavKeydown);
+      document.addEventListener('compositionstart', function (e) {
+        var t = e.target;
+        if (t && t.getAttribute && t.getAttribute('data-numfmt')) t.__numfmtComposing = true;
+      });
+      document.addEventListener('compositionend', function (e) {
+        var t = e.target;
+        if (t && t.getAttribute && t.getAttribute('data-numfmt')) {
+          t.__numfmtComposing = false;
+          reformatNumberInput(t);
+        }
+      });
+      document.addEventListener('input', function (e) {
+        var t = e.target;
+        if (!t || !t.getAttribute || !t.getAttribute('data-numfmt')) return;
+        if (e.isComposing || t.__numfmtComposing) return;   // 한글·영문 IME 조합 중에는 건드리지 않음
+        reformatNumberInput(t);
+      });
+      document.addEventListener('change', function (e) {
+        var t = e.target;
+        if (t && t.getAttribute && t.getAttribute('data-numfmt') && !t.__numfmtComposing) reformatNumberInput(t);
+      });
+      document.addEventListener('keydown', function (e) {
+        var t = e.target;
+        if (e.key === 'Enter' && t && t.getAttribute && t.getAttribute('data-numfmt')) {
+          e.preventDefault();
+          if (t.blur) t.blur();   // enterkeyhint="done" — 키보드 내림
+        }
+      });
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+        if (t.closest('.preset-chip') || t.closest('[data-reset]') || t.closest('[data-scenario]')) {
+          if (typeof setTimeout === 'function') setTimeout(formatAllNumberInputs, 0);
+          else formatAllNumberInputs();
+        }
+      });
       if (global.addEventListener) global.addEventListener('hashchange', syncFromHash);
     }
   }

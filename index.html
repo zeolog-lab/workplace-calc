@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>제오의 머니맵 | 직장·세금·노후 실무 계산기 13종 — 연봉 실수령액·연말정산 환급금·대출 상환·투자 복리·연금 설계 (2026년 기준)</title>
   <meta name="description" content="2026년 국세청·고용노동부·4대보험 공식 기준으로 연봉 실수령액, 건강보험료, 주휴·연장수당, 대출 이자·월 상환액, 중도퇴사 급여, 연금저축·IRP 세액공제, 연말정산 환급금, 배당소득세, 투자 복리, 연차수당·퇴직금, 육아휴직급여, 실업급여, 노후 연금 수령·절세 설계를 입력 즉시 계산합니다. 무료, 회원가입 없음.">
   <meta name="keywords" content="연봉 실수령액 계산기, 연말정산 환급금 계산기, 2026년 귀속 연말정산, 주휴수당 계산기, 연장수당 계산기, 육아휴직급여 계산기, 중도퇴사 급여 계산기, 대출 이자 계산기, 월 상환액 계산기, 원리금균등상환, 투자 복리 계산기, ISA 세금, 연금저축 세액공제, IRP 세액공제, 연차수당, 퇴직금, 실업급여, 2026 4대보험 요율, 간이세액표">
@@ -145,7 +146,7 @@
           <div class="field">
             <label for="pen-income"><span id="pen-income-label">연간 총급여</span></label>
             <div class="input-unit">
-              <input id="pen-income" type="number" inputmode="decimal" min="0" step="100" value="5000" aria-describedby="pen-income-hint">
+              <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="pen-income" type="text" inputmode="numeric" min="0" step="100" value="5,000" aria-describedby="pen-income-hint">
               <span class="unit">만원</span>
             </div>
             <p class="hint" id="pen-income-hint">비과세 소득을 뺀 총급여액 기준입니다.</p>
@@ -161,7 +162,7 @@
           <div class="field">
             <label for="pen-savings">연금저축계좌 납입액 <small>(연간)</small></label>
             <div class="input-unit">
-              <input id="pen-savings" type="number" inputmode="decimal" min="0" step="10" value="400">
+              <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="pen-savings" type="text" inputmode="numeric" min="0" step="10" value="400">
               <span class="unit">만원</span>
             </div>
             <p class="hint">연금저축펀드·연금저축보험·연금저축신탁 납입액 합계. 세액공제 한도는 연 600만원입니다.</p>
@@ -175,7 +176,7 @@
           <div class="field">
             <label for="pen-irp">IRP · DC형 본인 추가 납입액 <small>(연간)</small></label>
             <div class="input-unit">
-              <input id="pen-irp" type="number" inputmode="decimal" min="0" step="10" value="300">
+              <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="pen-irp" type="text" inputmode="numeric" min="0" step="10" value="300">
               <span class="unit">만원</span>
             </div>
             <p class="hint">IRP 또는 DC형 퇴직연금에 <strong>본인이 추가로</strong> 넣은 금액. 회사가 넣어 준 부담금은 제외합니다.</p>
@@ -260,7 +261,7 @@
           <div class="field">
             <label for="sal-amount"><span id="sal-amount-label">세전 연봉</span></label>
             <div class="input-unit">
-              <input id="sal-amount" type="number" inputmode="decimal" min="0" step="100" value="5000">
+              <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="sal-amount" type="text" inputmode="numeric" min="0" step="100" value="5,000">
               <span class="unit">만원</span>
             </div>
             <p class="hint" id="sal-amount-hint">식대(비과세)를 포함한 계약 연봉을 입력하세요. 별도로 지급된다면 합산해서 입력합니다.</p>
@@ -276,7 +277,7 @@
           <div class="field">
             <label for="sal-meal">월 비과세 식대 <small>(식대가 없으면 0)</small></label>
             <div class="input-unit">
-              <input id="sal-meal" type="number" inputmode="decimal" min="0" max="20" step="1" value="20">
+              <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="sal-meal" type="text" inputmode="numeric" min="0" max="20" step="1" value="20">
               <span class="unit">만원</span>
             </div>
             <p class="hint">비과세 한도는 월 20만원입니다. 20만원을 넘게 입력해도 20만원까지만 비과세로 처리합니다.</p>
@@ -400,7 +401,7 @@
             <div class="field">
               <label for="lv-wage">월 통상임금 <small>(기본급 + 매월 고정 수당)</small></label>
               <div class="input-unit">
-                <input id="lv-wage" type="number" inputmode="decimal" min="0" step="10" value="350">
+                <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="lv-wage" type="text" inputmode="numeric" min="0" step="10" value="350">
                 <span class="unit">만원</span>
               </div>
               <p class="hint">연장·야간·휴일근로수당, 성과급·인센티브는 제외합니다. 정기상여금은 연간 총액 ÷ 12를 더합니다.</p>
@@ -410,14 +411,14 @@
               <div class="field">
                 <label for="lv-month-hours">월 소정근로시간</label>
                 <div class="input-unit">
-                  <input id="lv-month-hours" type="number" inputmode="numeric" min="1" step="1" value="209">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="lv-month-hours" type="text" inputmode="numeric" min="1" step="1" value="209">
                   <span class="unit">시간</span>
                 </div>
               </div>
               <div class="field">
                 <label for="lv-day-hours">1일 소정근로시간</label>
                 <div class="input-unit">
-                  <input id="lv-day-hours" type="number" inputmode="decimal" min="1" step="1" value="8">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="lv-day-hours" type="text" inputmode="numeric" min="1" step="1" value="8">
                   <span class="unit">시간</span>
                 </div>
               </div>
@@ -428,14 +429,14 @@
               <div class="field">
                 <label for="lv-total-days">발생 연차일수</label>
                 <div class="input-unit">
-                  <input id="lv-total-days" type="number" inputmode="decimal" min="0" step="0.5" value="15">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="dec" autocomplete="off" id="lv-total-days" type="text" inputmode="decimal" min="0" step="0.5" value="15">
                   <span class="unit">일</span>
                 </div>
               </div>
               <div class="field">
                 <label for="lv-used-days">사용 연차일수</label>
                 <div class="input-unit">
-                  <input id="lv-used-days" type="number" inputmode="decimal" min="0" step="0.5" value="5">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="dec" autocomplete="off" id="lv-used-days" type="text" inputmode="decimal" min="0" step="0.5" value="5">
                   <span class="unit">일</span>
                 </div>
               </div>
@@ -517,7 +518,7 @@
             <div class="field">
               <label for="sv-3m">최근 3개월 급여 총액 <small>(세전, 기본급·수당 합계)</small></label>
               <div class="input-unit">
-                <input id="sv-3m" type="number" inputmode="decimal" min="0" step="10" value="1050">
+                <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="sv-3m" type="text" inputmode="numeric" min="0" step="10" value="1,050">
                 <span class="unit">만원</span>
               </div>
               <p class="hint">퇴직 전 3개월 동안 지급된 임금 총액(기본급 + 각종 수당). 예: 월 350만원 × 3개월 = 1,050만원</p>
@@ -526,7 +527,7 @@
             <div class="field">
               <label for="sv-3m-days">최근 3개월의 총 일수</label>
               <div class="input-unit">
-                <input id="sv-3m-days" type="number" inputmode="numeric" min="28" max="92" step="1" value="92">
+                <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="sv-3m-days" type="text" inputmode="numeric" min="28" max="92" step="1" value="92">
                 <span class="unit">일</span>
               </div>
               <p class="hint">퇴사일 기준 직전 3개월의 달력 일수(보통 89~92일)입니다. 정확히 계산하려면 퇴직일로부터 거슬러 3개월의 일수를 넣으세요.</p>
@@ -536,14 +537,14 @@
               <div class="field">
                 <label for="sv-bonus">최근 1년 상여금 총액</label>
                 <div class="input-unit">
-                  <input id="sv-bonus" type="number" inputmode="decimal" min="0" step="10" value="0">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="sv-bonus" type="text" inputmode="numeric" min="0" step="10" value="0">
                   <span class="unit">만원</span>
                 </div>
               </div>
               <div class="field">
                 <label for="sv-leavepay">최근 1년 연차수당</label>
                 <div class="input-unit">
-                  <input id="sv-leavepay" type="number" inputmode="decimal" min="0" step="10" value="0">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="sv-leavepay" type="text" inputmode="numeric" min="0" step="10" value="0">
                   <span class="unit">만원</span>
                 </div>
               </div>
@@ -553,7 +554,7 @@
             <div class="field">
               <label for="sv-ordinary">월 통상임금 <small>(선택 · 입력하면 평균임금과 비교)</small></label>
               <div class="input-unit">
-                <input id="sv-ordinary" type="number" inputmode="decimal" min="0" step="10" placeholder="예: 350">
+                <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="sv-ordinary" type="text" inputmode="numeric" min="0" step="10" placeholder="예: 350">
                 <span class="unit">만원</span>
               </div>
               <p class="hint">1일 통상임금(월 통상임금 ÷ 209시간 × 8시간)이 1일 평균임금보다 크면 통상임금을 기준으로 퇴직금을 계산합니다(근로기준법 제2조 제2항).</p>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>연말정산 환급금 계산기 | 2026년 귀속 세액공제·소득공제로 예상 환급액 계산 | 제오의 머니맵</title>
   <meta name="description" content="2026년 귀속 연말정산 환급금을 미리 계산해 보세요. 총급여·가족 수·신용카드·의료비·교육비·월세·연금저축·IRP를 넣으면 2027년 초 돌려받을 세금(환급)과 더 낼 세금을 2026년 세법 기준으로 알려 드립니다. 무료, 가입 없음.">
   <meta name="keywords" content="연말정산 환급금 계산기, 2026년 귀속 연말정산, 2027 연말정산, 소득공제, 세액공제, 자녀세액공제, 혼인세액공제, 신용카드 소득공제, 월세 세액공제, 연금저축 세액공제">
@@ -131,7 +132,7 @@
             <div class="field">
               <label for="ye-gross">한 해 총급여 <small>(세전 · 비과세 빼고)</small></label>
               <div class="input-unit">
-                <input id="ye-gross" type="number" inputmode="decimal" min="0" step="100" value="5000">
+                <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-gross" type="text" inputmode="numeric" min="0" step="100" value="5,000">
                 <span class="unit">만원</span>
               </div>
               <p class="hint">1년 동안 받은 급여·상여·수당에서 <strong>비과세(식대 등)를 뺀 금액</strong>입니다. 급여명세서나 원천징수영수증의 ‘총급여’ 칸을 보세요.</p>
@@ -188,7 +189,7 @@
               <div class="field">
                 <label for="ye-elderly">70세 이상 어르신 수 <small>(경로우대)</small></label>
                 <div class="input-unit">
-                  <input id="ye-elderly" type="number" inputmode="numeric" min="0" max="6" step="1" value="0">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-elderly" type="text" inputmode="numeric" min="0" max="6" step="1" value="0">
                   <span class="unit">명</span>
                 </div>
                 <p class="hint">1명당 100만원 추가 공제</p>
@@ -196,7 +197,7 @@
               <div class="field">
                 <label for="ye-disabled">장애인 수 <small>(본인 포함)</small></label>
                 <div class="input-unit">
-                  <input id="ye-disabled" type="number" inputmode="numeric" min="0" max="6" step="1" value="0">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-disabled" type="text" inputmode="numeric" min="0" max="6" step="1" value="0">
                   <span class="unit">명</span>
                 </div>
                 <p class="hint">1명당 200만원 추가 공제</p>
@@ -239,7 +240,7 @@
               <div class="field">
                 <label for="ye-savings">연금저축 연간 납입액</label>
                 <div class="input-unit">
-                  <input id="ye-savings" type="number" inputmode="decimal" min="0" step="10" value="300">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-savings" type="text" inputmode="numeric" min="0" step="10" value="300">
                   <span class="unit">만원</span>
                 </div>
                 <div class="preset-row" role="group" aria-label="연금저축 빠른 선택">
@@ -252,7 +253,7 @@
               <div class="field">
                 <label for="ye-irp">IRP·DC형 본인 추가 납입액</label>
                 <div class="input-unit">
-                  <input id="ye-irp" type="number" inputmode="decimal" min="0" step="10" value="200">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-irp" type="text" inputmode="numeric" min="0" step="10" value="200">
                   <span class="unit">만원</span>
                 </div>
                 <div class="preset-row" role="group" aria-label="IRP 빠른 선택">
@@ -268,7 +269,7 @@
             <div class="field">
               <label for="ye-card-credit">신용카드 연간 사용액</label>
               <div class="input-unit">
-                <input id="ye-card-credit" type="number" inputmode="decimal" min="0" step="100" value="1500">
+                <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-card-credit" type="text" inputmode="numeric" min="0" step="100" value="1,500">
                 <span class="unit">만원</span>
               </div>
               <p class="hint">총급여의 <strong>25%를 넘게 쓴 금액</strong>부터 소득공제가 됩니다. 세금·공과금·보험료·신차 구입비·상품권 등은 빠집니다.</p>
@@ -285,7 +286,7 @@
               <div class="field">
                 <label for="ye-card-check">체크카드·현금영수증</label>
                 <div class="input-unit">
-                  <input id="ye-card-check" type="number" inputmode="decimal" min="0" step="100" value="500">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-card-check" type="text" inputmode="numeric" min="0" step="100" value="500">
                   <span class="unit">만원</span>
                 </div>
                 <div class="preset-row" role="group" aria-label="체크카드 빠른 선택">
@@ -298,7 +299,7 @@
               <div class="field">
                 <label for="ye-card-traditional">전통시장 사용액</label>
                 <div class="input-unit">
-                  <input id="ye-card-traditional" type="number" inputmode="decimal" min="0" step="10" value="100">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-card-traditional" type="text" inputmode="numeric" min="0" step="10" value="100">
                   <span class="unit">만원</span>
                 </div>
                 <p class="hint">공제율 40% (한도와 별도로 더 공제)</p>
@@ -309,7 +310,7 @@
               <div class="field">
                 <label for="ye-card-transit">대중교통 사용액</label>
                 <div class="input-unit">
-                  <input id="ye-card-transit" type="number" inputmode="decimal" min="0" step="10" value="60">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-card-transit" type="text" inputmode="numeric" min="0" step="10" value="60">
                   <span class="unit">만원</span>
                 </div>
                 <p class="hint">버스·지하철·철도 40% (택시·항공기 제외)</p>
@@ -317,7 +318,7 @@
               <div class="field">
                 <label for="ye-card-culture">도서·공연·영화·수영장·헬스장</label>
                 <div class="input-unit">
-                  <input id="ye-card-culture" type="number" inputmode="decimal" min="0" step="10" value="50">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-card-culture" type="text" inputmode="numeric" min="0" step="10" value="50">
                   <span class="unit">만원</span>
                 </div>
                 <p class="hint">총급여 7,000만원 이하만 30% 공제</p>
@@ -343,7 +344,7 @@
               <div class="field">
                 <label for="ye-life-insurance">보장성 보험료 <small>(연간)</small></label>
                 <div class="input-unit">
-                  <input id="ye-life-insurance" type="number" inputmode="decimal" min="0" step="10" value="50">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-life-insurance" type="text" inputmode="numeric" min="0" step="10" value="50">
                   <span class="unit">만원</span>
                 </div>
                 <p class="hint">연 100만원까지 12%</p>
@@ -351,7 +352,7 @@
               <div class="field">
                 <label for="ye-disabled-insurance">장애인전용 보장성보험료</label>
                 <div class="input-unit">
-                  <input id="ye-disabled-insurance" type="number" inputmode="decimal" min="0" step="10" value="0">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-disabled-insurance" type="text" inputmode="numeric" min="0" step="10" value="0">
                   <span class="unit">만원</span>
                 </div>
                 <p class="hint">연 100만원까지 15%</p>
@@ -362,7 +363,7 @@
               <div class="field">
                 <label for="ye-medical-self">본인·6세 이하·65세 이상·장애인 의료비</label>
                 <div class="input-unit">
-                  <input id="ye-medical-self" type="number" inputmode="decimal" min="0" step="10" value="0">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-medical-self" type="text" inputmode="numeric" min="0" step="10" value="0">
                   <span class="unit">만원</span>
                 </div>
                 <p class="hint">한도 없음 · 15%</p>
@@ -370,7 +371,7 @@
               <div class="field">
                 <label for="ye-medical-general">그 외 부양가족 의료비</label>
                 <div class="input-unit">
-                  <input id="ye-medical-general" type="number" inputmode="decimal" min="0" step="10" value="0">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-medical-general" type="text" inputmode="numeric" min="0" step="10" value="0">
                   <span class="unit">만원</span>
                 </div>
                 <p class="hint">연 700만원 한도 · 15%</p>
@@ -379,7 +380,7 @@
             <div class="field">
               <label for="ye-medical-infertility">난임시술비</label>
               <div class="input-unit">
-                <input id="ye-medical-infertility" type="number" inputmode="decimal" min="0" step="10" value="0">
+                <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-medical-infertility" type="text" inputmode="numeric" min="0" step="10" value="0">
                 <span class="unit">만원</span>
               </div>
               <p class="hint">한도 없음 · 30%. 의료비는 모두 합쳐 <strong>총급여의 3%를 넘는 금액</strong>부터 공제됩니다.</p>
@@ -389,7 +390,7 @@
               <div class="field">
                 <label for="ye-edu-pre-amount">취학 전·초·중·고 교육비</label>
                 <div class="input-unit">
-                  <input id="ye-edu-pre-amount" type="number" inputmode="decimal" min="0" step="10" value="0">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-edu-pre-amount" type="text" inputmode="numeric" min="0" step="10" value="0">
                   <span class="unit">만원</span>
                 </div>
                 <p class="hint">자녀 1명당 연 300만원 한도 · 15%</p>
@@ -409,7 +410,7 @@
               <div class="field">
                 <label for="ye-edu-uni-amount">대학생 교육비 <small>(등록금 등)</small></label>
                 <div class="input-unit">
-                  <input id="ye-edu-uni-amount" type="number" inputmode="decimal" min="0" step="10" value="0">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-edu-uni-amount" type="text" inputmode="numeric" min="0" step="10" value="0">
                   <span class="unit">만원</span>
                 </div>
                 <p class="hint">자녀 1명당 연 900만원 한도 · 15%</p>
@@ -428,7 +429,7 @@
             <div class="field">
               <label for="ye-edu-self">본인 교육비 <small>(대학원·학자금 대출 상환 등)</small></label>
               <div class="input-unit">
-                <input id="ye-edu-self" type="number" inputmode="decimal" min="0" step="10" value="0">
+                <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-edu-self" type="text" inputmode="numeric" min="0" step="10" value="0">
                 <span class="unit">만원</span>
               </div>
               <p class="hint">한도 없음 · 15%</p>
@@ -438,7 +439,7 @@
               <div class="field">
                 <label for="ye-donation">기부금 <small>(연간)</small></label>
                 <div class="input-unit">
-                  <input id="ye-donation" type="number" inputmode="decimal" min="0" step="10" value="0">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-donation" type="text" inputmode="numeric" min="0" step="10" value="0">
                   <span class="unit">만원</span>
                 </div>
                 <p class="hint">1,000만원까지 15%, 초과분 30% (근로소득금액의 30% 한도)</p>
@@ -446,7 +447,7 @@
               <div class="field">
                 <label for="ye-rent">1년 동안 낸 월세</label>
                 <div class="input-unit">
-                  <input id="ye-rent" type="number" inputmode="decimal" min="0" step="10" value="0">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-rent" type="text" inputmode="numeric" min="0" step="10" value="0">
                   <span class="unit">만원</span>
                 </div>
                 <p class="hint">총급여 8,000만원 이하 무주택 세대주 · 15%(5,500만원 이하 17%) · 연 1,000만원 한도</p>
@@ -461,7 +462,7 @@
             <div class="field">
               <label for="ye-mortgage">주택자금 이자·원리금 상환액</label>
               <div class="input-unit">
-                <input id="ye-mortgage" type="number" inputmode="decimal" min="0" step="10" value="0">
+                <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-mortgage" type="text" inputmode="numeric" min="0" step="10" value="0">
                 <span class="unit">만원</span>
               </div>
               <p class="hint">장기주택저당차입금 이자, 주택임차차입금 원리금 (한도 안에서 공제되는 금액)</p>
@@ -470,7 +471,7 @@
               <div class="field">
                 <label for="ye-other-deduction">기타 소득공제 <small>(노란우산·우리사주 등)</small></label>
                 <div class="input-unit">
-                  <input id="ye-other-deduction" type="number" inputmode="decimal" min="0" step="10" value="0">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-other-deduction" type="text" inputmode="numeric" min="0" step="10" value="0">
                   <span class="unit">만원</span>
                 </div>
                 <p class="hint">한도가 적용된 공제 금액</p>
@@ -478,7 +479,7 @@
               <div class="field">
                 <label for="ye-housing-savings">주택마련저축 소득공제 <small>(주택청약 등)</small></label>
                 <div class="input-unit">
-                  <input id="ye-housing-savings" type="number" inputmode="decimal" min="0" step="10" value="0">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-housing-savings" type="text" inputmode="numeric" min="0" step="10" value="0">
                   <span class="unit">만원</span>
                 </div>
                 <p class="hint">넣으면 표준세액공제 13만원과 함께 받을 수 없습니다.</p>
@@ -487,7 +488,7 @@
             <div class="field">
               <label for="ye-paid">실제로 뗀 소득세 총액 <small>(선택 · 원천징수영수증)</small></label>
               <div class="input-unit">
-                <input id="ye-paid" type="number" inputmode="decimal" min="0" step="10" value="" placeholder="비워 두면 자동 추정">
+                <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ye-paid" type="text" inputmode="numeric" min="0" step="10" value="" placeholder="비워 두면 자동 추정">
                 <span class="unit">만원</span>
               </div>
               <p class="hint">원천징수영수증의 ‘기납부 세액(소득세)’ 칸 금액. 비워 두면 2026년 간이세액표로 <strong>매달 똑같이 뗀 경우</strong>를 추정합니다.</p>

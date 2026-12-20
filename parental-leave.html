@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>육아휴직급여 계산기 | 2026년 월별 상한 250·200·160만원·부모함께육아휴직제(6+6) | 제오의 머니맵</title>
   <meta name="description" content="2026년 기준 육아휴직급여를 월별로 계산합니다. 1~3개월 통상임금 100%(상한 250만원), 4~6개월 100%(200만원), 7개월부터 80%(160만원). 부모가 둘 다 쓰면 부모함께육아휴직제로 첫 6개월 상한이 최대 450만원까지 오르고, 사후지급금은 없어졌습니다.">
   <meta name="keywords" content="육아휴직급여 계산기, 2026 육아휴직급여, 부모함께육아휴직제, 6+6 부모육아휴직제, 육아휴직 급여 상한, 사후지급금 폐지, 한부모 육아휴직, 육아휴직 250만원">
@@ -129,7 +130,7 @@
         <div class="field">
           <label for="pl-wage">월 통상임금 <small>(휴직 시작일 기준 · 기본급 + 매월 고정 수당)</small></label>
           <div class="input-unit">
-            <input id="pl-wage" type="number" inputmode="decimal" min="0" step="10" value="350">
+            <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="pl-wage" type="text" inputmode="numeric" min="0" step="10" value="350">
             <span class="unit">만원</span>
           </div>
           <p class="hint">휴직 중에 월급이 올라도 <strong>시작일 기준</strong>으로 계산합니다. 매달 똑같이 나오는 수당만 넣고, 연장·야간·휴일수당과 성과급은 빼세요.</p>

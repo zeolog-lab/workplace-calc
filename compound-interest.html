@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>투자 복리 계산기 | 거치식·적립식 복리 수익·ISA·연금계좌 세후 비교 (2026) | 제오의 머니맵</title>
   <meta name="description" content="거치식·적립식·거치+적립 혼합 투자를 연 수익률(예·적금 3.5% ~ 적극 성장 10%)과 기간으로 계산해 복리 수익을 보여 줍니다. 단리 기준선과 비교, 물가상승률을 뺀 실질가치, 일반과세 15.4% vs ISA(비과세 200만·초과 9.9%) vs 연금계좌(과세이연 5.5%) 세후 금액을 한눈에 비교합니다.">
   <meta name="keywords" content="복리 계산기, 투자 복리 계산기, 적립식 복리 계산기, 거치식 복리, 복리 수익률 계산, 단리 복리 차이, ISA 세금 계산, 연금계좌 과세이연, 이자 배당소득세 15.4%, 물가상승률 실질가치, 72의 법칙">
@@ -135,14 +136,15 @@
                 <option value="monthly">② 적립식 — 매월 꾸준히 납입합니다</option>
                 <option value="both" selected>③ 거치+적립 혼합 — 목돈 + 매월 납입</option>
               </select>
-              <p class="hint">고른 유형에 해당하는 금액만 계산에 들어갑니다. <span class="plain-note"><b>복리</b> = 번 이자·수익을 다시 굴려 원금과 함께 불어나는 것, <b>단리</b> = 원금에만 이자가 붙는 것(차트의 점선 기준).</span></p>
+              <p class="hint">고른 유형에 해당하는 금액만 계산에 들어갑니다.</p>
+              <details class="term-note"><summary>쉬운 말 풀이</summary><p class="plain-note"><b>복리</b> = 번 이자·수익을 다시 굴려 원금과 함께 불어나는 것, <b>단리</b> = 원금에만 이자가 붙는 것(차트의 점선 기준).</p></details>
             </div>
 
             <div class="field-row">
               <div class="field" id="ci-principal-field">
                 <label for="ci-principal">투자 원금 <small>(거치식 목돈)</small></label>
                 <div class="input-unit">
-                  <input id="ci-principal" type="number" inputmode="decimal" min="0" step="100" value="1000">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ci-principal" type="text" inputmode="numeric" min="0" step="100" value="1,000">
                   <span class="unit">만원</span>
                 </div>
                 <p class="hint">한 번에 넣는 목돈입니다. 예: 1억원 = 10,000만원.</p>
@@ -156,7 +158,7 @@
               <div class="field" id="ci-monthly-field">
                 <label for="ci-monthly">매월 적립액 <small>(적립식 납입)</small></label>
                 <div class="input-unit">
-                  <input id="ci-monthly" type="number" inputmode="decimal" min="0" step="10" value="100">
+                  <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ci-monthly" type="text" inputmode="numeric" min="0" step="10" value="100">
                   <span class="unit">만원</span>
                 </div>
                 <p class="hint">매월 말에 넣는 금액입니다(월 복리).</p>
@@ -172,7 +174,7 @@
             <div class="field">
               <label for="ci-years">투자 기간 <small>(년)</small></label>
               <div class="input-unit input-unit--narrow">
-                <input id="ci-years" type="number" inputmode="numeric" min="1" max="60" step="1" value="20">
+                <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="int" autocomplete="off" id="ci-years" type="text" inputmode="numeric" min="1" max="60" step="1" value="20">
                 <span class="unit">년</span>
               </div>
               <p class="hint">길수록 복리 효과가 커집니다.</p>
@@ -193,7 +195,7 @@
             <div class="field">
               <label for="ci-rate">연 수익률 <small>(세전 · 직접 입력 가능)</small></label>
               <div class="input-unit input-unit--narrow">
-                <input id="ci-rate" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="7.5">
+                <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="dec" autocomplete="off" id="ci-rate" type="text" inputmode="decimal" min="0" max="50" step="0.1" value="7.5">
                 <span class="unit">%</span>
               </div>
               <p class="hint">아래 프리셋은 이해를 돕기 위한 <strong>가정값</strong>입니다. 실제 수익률은 보장되지 않습니다.</p>
@@ -214,13 +216,14 @@
                 <option value="isa">ISA — 비과세 200만원 + 초과 9.9%</option>
                 <option value="pension">연금계좌 — 과세이연, 수령 시 5.5%</option>
               </select>
-              <p class="hint">아래 비교 카드에서 3가지 계좌를 나란히 비교합니다. <span class="plain-note"><b>과세이연</b> = 운용하는 동안 세금을 떼지 않고 미뤄 두었다가 연금으로 받을 때 내는 것.</span> ISA는 연 2,000만원·총 1억원·3년 만기, 연금계좌는 만 55세 이후 연금 수령을 전제로 한 계산입니다.</p>
+              <p class="hint">아래 비교 카드에서 3가지 계좌를 나란히 비교합니다. ISA는 연 2,000만원·총 1억원·3년 만기, 연금계좌는 만 55세 이후 연금 수령을 전제로 한 계산입니다.</p>
+              <details class="term-note"><summary>쉬운 말 풀이</summary><p class="plain-note"><b>과세이연</b> = 운용하는 동안 세금을 떼지 않고 미뤄 두었다가 연금으로 받을 때 내는 것.</p></details>
             </div>
 
             <div class="field">
               <label for="ci-inflation">물가상승률 <small>(실질가치 환산)</small></label>
               <div class="input-unit input-unit--narrow">
-                <input id="ci-inflation" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="2.5">
+                <input spellcheck="false" autocorrect="off" autocapitalize="off" enterkeyhint="done" data-numfmt="dec" autocomplete="off" id="ci-inflation" type="text" inputmode="decimal" min="0" max="20" step="0.1" value="2.5">
                 <span class="unit">%</span>
               </div>
               <p class="hint">세후 금액이 <strong>오늘 돈 가치로 얼마인지</strong> 계산합니다. 0%로 두면 명목 금액 그대로입니다.</p>
