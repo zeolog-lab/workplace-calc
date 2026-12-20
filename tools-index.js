@@ -18,9 +18,15 @@
  *   bnav    : 메인 페이지 하단 탭바 버튼의 data-bnav 값 (tab 계산기만)
  *   icon    : 아이콘 키 (ICONS 참고)
  *   image   : 카드 썸네일 (assets/)
- *   accent  : 색 강조 키 (blue·teal·indigo·mint·amber·gold)
+ *   accent  : 색 강조 키 (blue·teal·indigo·mint·amber·gold 등)
  *   sample  : 카드에 미리 보여 주는 기본 계산 예시
+ *   keywords: 검색·메뉴 보조용 낱말 (상세 검색이 아니라 전체 지도·탭 설명에 쓰임)
  *   related : 함께 보기 링크에 추가할 다른 그룹 도구 id (같은 그룹 도구는 자동으로 먼저 붙음)
+ *
+ * 상단 네비게이션(2026-12-20 개편):
+ *   1줄 — [data-ia="quick-nav"] : 4단계 생애 탭 + '전체 보기 ☰' 버튼 + 전체 지도 패널(4단계 × 전체 도구 카드)
+ *   2줄 — [data-ia="stage-nav"] : 현재 페이지가 속한(또는 선택한) 단계의 계산기 알약(아이콘 + 이름)
+ *   탭을 고르면 2줄 알약이 그 단계의 계산기로 즉시 바뀐다(타이핑 없이 1번 클릭/터치로 이동).
  */
 (function (global) {
   'use strict';
@@ -39,7 +45,9 @@
     clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 1.9"/><path d="M12 2.5v1.5M12 20v1.5"/></svg>',
     baby: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5a2.5 2.5 0 0 1 5 0"/><path d="M7 10h10l1.5 3.5V19a2 2 0 0 1-2 2H8.5a2 2 0 0 1-2-2v-5.5z"/><path d="M6.5 13h11"/><path d="M9.5 8.5V10M14.5 8.5V10"/><circle cx="12" cy="16" r="1.1" fill="currentColor" stroke="none"/></svg>',
     box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 12 4l8.5 4.5v9L12 20l-8.5-2.5z"/><path d="M3.5 8.5 12 11l8.5-2.5M12 11v9"/><path d="M8 6.2 16.5 10"/></svg>',
-    bank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M4.5 10v8M9.5 10v8M14.5 10v8M19.5 10v8"/><path d="M3 20.5h18"/><path d="M12 7.5v1.5"/></svg>'
+    bank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M4.5 10v8M9.5 10v8M14.5 10v8M19.5 10v8"/><path d="M3 20.5h18"/><path d="M12 7.5v1.5"/></svg>',
+    growth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><rect x="6.5" y="13" width="3" height="6.5" rx="1"/><rect x="11.5" y="9.5" width="3" height="10" rx="1"/><path d="M4.5 11 9.5 6.5l4 2.5L19 4"/><path d="M15.5 4H19v3.5"/></svg>',
+    loan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/><circle cx="17.5" cy="7" r="2.2"/><path d="M17.5 5.7v1.3l.8.6"/></svg>'
   };
 
   var GROUPS = [
@@ -56,6 +64,7 @@
       href: './#salary', tab: 'salary', bnav: 'salary',
       icon: 'card', image: 'assets/guide-salary.png', accent: 'teal',
       sample: '연봉 5,000만 → 월 3,571,577원',
+      keywords: ['연봉', '월급', '실수령', '세후'],
       related: ['health-insurance', 'year-end-tax', 'pension']
     },
     {
@@ -64,6 +73,7 @@
       href: 'health-insurance',
       icon: 'heart', image: 'assets/guide-health.png', accent: 'mint',
       sample: '연봉 6,000만 → 월 466,430원',
+      keywords: ['건강보험', '건보', '4대보험', '장기요양'],
       related: ['salary', 'mid-resignation', 'year-end-tax']
     },
     {
@@ -72,6 +82,7 @@
       href: 'overtime-pay',
       icon: 'clock', image: 'assets/guide-overtime.png', accent: 'green',
       sample: '시급 10,320원·주 40시간+연장 6시간 → 주 588,240원',
+      keywords: ['주휴', '연장', '야간', '휴일', '수당', '알바'],
       related: ['salary', 'mid-resignation', 'leave-severance']
     },
     {
@@ -80,6 +91,7 @@
       href: 'year-end-tax',
       icon: 'refund', image: 'assets/guide-year-end.png', accent: 'royal',
       sample: '총급여 5,000만·가족 3명 → 약 622,380원 환급',
+      keywords: ['연말정산', '환급', '세금', '13월의 월급'],
       related: ['pension', 'salary', 'mid-resignation']
     },
     {
@@ -88,7 +100,17 @@
       href: 'parental-leave',
       icon: 'baby', image: 'assets/guide-parental.png', accent: 'rose',
       sample: '월 통상임금 350만·12개월 → 2,310만원',
+      keywords: ['육아휴직', '출산', '부모'],
       related: ['leave-severance', 'mid-resignation', 'unemployment']
+    },
+    {
+      id: 'loan-repayment', group: 'workplace', name: '대출 이자·월 상환액', nav: '대출상환',
+      line: '원리금균등·원금균등·만기일시 3가지 상환 방식의 월 납부액과 총 이자 비교',
+      href: 'loan-repayment',
+      icon: 'loan', image: 'assets/guide-loan.png', accent: 'blue',
+      sample: '3억·4.5%·30년 원리금균등 → 월 1,520,056원 · 총 이자 2억 4,722만원',
+      keywords: ['대출', '이자', '상환', '원리금균등', '원금균등', '만기일시', '거치기간', '주택담보'],
+      related: ['salary', 'health-insurance', 'year-end-tax']
     },
     {
       id: 'mid-resignation', group: 'resignation', name: '중도퇴사 급여', nav: '중도퇴사',
@@ -96,6 +118,7 @@
       href: 'mid-resignation',
       icon: 'box', image: 'assets/guide-mid-resignation.png', accent: 'slate',
       sample: '월 350만·12월 15일 퇴사 → 세전 1,693,548원',
+      keywords: ['중도퇴사', '일할', '퇴사'],
       related: ['leave-severance', 'unemployment', 'year-end-tax']
     },
     {
@@ -104,6 +127,7 @@
       href: './#work', tab: 'work', bnav: 'severance',
       icon: 'calendar', image: 'assets/guide-severance.png', accent: 'indigo',
       sample: '월 350만·7년 근속 → 퇴직금 23,986,152원',
+      keywords: ['연차', '퇴직금', '연차수당'],
       related: ['mid-resignation', 'unemployment', 'salary']
     },
     {
@@ -112,6 +136,7 @@
       href: 'unemployment',
       icon: 'briefcase', image: 'assets/guide-unemployment.png', accent: 'amber',
       sample: '만 48세·3년 가입 → 180일 · 12,258,000원',
+      keywords: ['실업급여', '구직급여', '실직'],
       related: ['leave-severance', 'mid-resignation', 'health-insurance']
     },
     {
@@ -120,6 +145,7 @@
       href: './#pension', tab: 'pension', bnav: 'pension',
       icon: 'percent', image: 'assets/guide-pension.png', accent: 'blue',
       sample: '납입 700만 → 환급 1,155,000원',
+      keywords: ['연금저축', 'IRP', '세액공제', '연금'],
       related: ['year-end-tax', 'salary', 'dividend-tax']
     },
     {
@@ -128,7 +154,17 @@
       href: 'dividend-tax',
       icon: 'coins', image: 'assets/guide-dividend.png', accent: 'gold',
       sample: '배당 500만 → 세후 4,230,000원',
+      keywords: ['배당', '배당소득세', '배당세금', 'ISA'],
       related: ['pension', 'year-end-tax', 'salary']
+    },
+    {
+      id: 'compound-interest', group: 'pre-retire', name: '투자 복리 계산기', nav: '복리',
+      line: '거치식·적립식 복리 수익과 ISA·연금계좌 세후 금액, 물가 뺀 실질가치',
+      href: 'compound-interest',
+      icon: 'growth', image: 'assets/guide-compound.png', accent: 'mint',
+      sample: '거치 1,000만+월 100만·7.5%·20년 → 세전 5억 7,976만원',
+      keywords: ['복리', '투자', '적립식', '거치식', 'ISA', '연금계좌', '과세이연', '물가'],
+      related: ['pension-plan', 'pension', 'dividend-tax']
     },
     {
       id: 'pension-plan', group: 'retirement', name: '노후 연금 수령·절세 설계', nav: '연금설계',
@@ -136,6 +172,7 @@
       href: 'pension-plan',
       icon: 'bank', image: 'assets/guide-pension-plan.png', accent: 'violet',
       sample: '국민연금 2,100만·개인연금 1,800만 → 종합과세가 594,000원 유리',
+      keywords: ['노후', '연금', '수령', '절세', '건강보험료', '감액'],
       related: ['pension', 'health-insurance', 'dividend-tax']
     }
   ];
@@ -170,40 +207,64 @@
       (t.tab ? ' data-tab-target="' + esc(t.tab) + '"' : '');
   }
 
-  // 1) 데스크톱 상단 메뉴: 그룹별 드롭다운
-  function renderQuickNav(root, currentId) {
-    var current = currentId ? getTool(currentId) : null;
-    var html = '<a class="qnav-home' + (currentId ? '' : ' is-current') + '" href="./">홈</a>';
-    html += GROUPS.map(function (g) {
-      var tools = toolsInGroup(g.id);
-      var on = current && current.group === g.id;
-      return '<details class="qnav-group' + (on ? ' is-current' : '') + '">' +
-        '<summary>' + icon(g.icon) + '<span>' + esc(g.name) + '</span><i class="qnav-caret" aria-hidden="true"></i></summary>' +
-        '<div class="qnav-panel">' +
-          '<p class="qnav-gdesc">' + esc(g.desc) + '</p>' +
-          tools.map(function (t) {
-            return '<a class="qnav-item' + (t.id === currentId ? ' is-current' : '') + '"' + linkAttrs(t) +
-              (t.id === currentId ? ' aria-current="page"' : '') + '>' +
-              '<span class="qnav-ico" aria-hidden="true">' + icon(t.icon) + '</span>' +
-              '<span class="qnav-txt"><b>' + esc(t.name) + '</b><small>' + esc(t.line) + '</small></span></a>';
-          }).join('') +
-        '</div></details>';
-    }).join('');
-    root.innerHTML = html;
+  /* ---------- 상단 2단 네비게이션 상태 ---------- */
+  var navState = { currentId: null, selectedGroup: null };
+
+  // 1줄: 4단계 생애 탭 + '전체 보기 ☰' 버튼 + 전체 지도 패널(4단계 × 전체 도구 카드)
+  function stageTabsHtml(selectedGroup) {
+    return '<div class="stage-tabs" role="tablist" aria-label="생애 단계">' + GROUPS.map(function (g) {
+      var on = g.id === selectedGroup;
+      return '<button type="button" class="stage-tab accent-' + esc(g.accent) + (on ? ' is-current' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-stage="' + esc(g.id) + '">' +
+        icon(g.icon) + '<span>' + esc(g.name) + '</span></button>';
+    }).join('') + '</div>';
   }
 
-  // 2) 모바일 가로 스크롤 칩 (한 줄, 줄바꿈 없음)
-  function renderMobileChips(root, currentId) {
-    root.innerHTML = GROUPS.map(function (g) {
-      var tools = toolsInGroup(g.id);
-      return '<div class="mchip-group" role="group" aria-label="' + esc(g.name) + '">' +
-        '<span class="mchip-gname">' + esc(g.name) + '</span>' +
-        tools.map(function (t) {
-          return '<a class="mchip' + (t.id === currentId ? ' is-current' : '') + '"' + linkAttrs(t) +
-            (t.id === currentId ? ' aria-current="page"' : '') + '>' + esc(t.nav) + '</a>';
-        }).join('') +
-      '</div>';
-    }).join('');
+  function toolMapHtml(currentId) {
+    return '<div class="tool-map" id="tool-map-panel" role="dialog" aria-label="계산기 전체 지도" hidden>' +
+      '<div class="tool-map-head">' +
+        '<div><strong>계산기 전체 지도</strong> <span>' + TOOLS.length + '종 · ' + GROUPS.length + '단계</span></div>' +
+        '<button type="button" class="tool-map-close" id="nav-map-close" aria-label="전체 지도 닫기">×</button>' +
+      '</div>' +
+      '<div class="tool-map-grid">' + GROUPS.map(function (g) {
+        var tools = toolsInGroup(g.id);
+        return '<section class="tool-map-group accent-' + esc(g.accent) + '">' +
+          '<h3>' + icon(g.icon) + '<span>' + esc(g.name) + '</span><small>' + tools.length + '개</small></h3>' +
+          '<div class="tool-map-list">' + tools.map(function (t) {
+            return '<a class="map-item accent-' + esc(t.accent) + (t.id === currentId ? ' is-current' : '') + '"' + linkAttrs(t) +
+              (t.id === currentId ? ' aria-current="page"' : '') + '>' +
+              '<span class="map-ico" aria-hidden="true">' + icon(t.icon) + '</span>' +
+              '<span class="map-txt"><b>' + esc(t.name) + '</b><small>' + esc(t.line) + '</small></span></a>';
+          }).join('') + '</div></section>';
+      }).join('') + '</div></div>';
+  }
+
+  function renderQuickNav(root) {
+    root.innerHTML = stageTabsHtml(navState.selectedGroup) +
+      '<button type="button" class="nav-map-btn" id="nav-map-btn" aria-expanded="false" aria-controls="tool-map-panel">' +
+        '<svg class="map-burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' +
+        '<span>전체 보기</span></button>' +
+      toolMapHtml(navState.currentId);
+  }
+
+  // 2줄: 선택한(또는 현재 페이지가 속한) 단계의 계산기 알약(아이콘 + 이름) — 클릭/터치 1번에 이동
+  function renderStageNav(root, currentId, selectedGroup) {
+    var g = getGroup(selectedGroup) || GROUPS[0];
+    var tools = toolsInGroup(g.id);
+    root.innerHTML = '<div class="container"><div class="stage-pills accent-' + esc(g.accent) + '" role="tabpanel" aria-label="' + esc(g.name) + ' 계산기">' +
+      tools.map(function (t) {
+        var on = t.id === currentId;
+        return '<a class="stage-pill accent-' + esc(t.accent) + (on ? ' is-current' : '') + '"' + linkAttrs(t) +
+          (on ? ' aria-current="page"' : '') + '>' + icon(t.icon) + '<span>' + esc(t.name) + '</span></a>';
+      }).join('') +
+    '</div></div>';
+  }
+
+  function setToolMapOpen(open) {
+    var panel = document.getElementById('tool-map-panel');
+    var btn = document.getElementById('nav-map-btn');
+    if (!panel) return;
+    panel.hidden = !open;
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
   // 3) 모바일 하단 탭바 (메인 페이지는 탭 버튼, 별도 페이지에서는 링크)
@@ -294,25 +355,49 @@
     if (global.history && history.replaceState) history.replaceState(null, '', '#' + tabName);
   }
 
-  function bindDropdownClose() {
-    var groups = document.querySelectorAll('.qnav-group');
-    Array.prototype.slice.call(groups).forEach(function (d) {
-      d.addEventListener('toggle', function () {
-        if (!d.open) return;
-        Array.prototype.slice.call(groups).forEach(function (other) {
-          if (other !== d) other.open = false;
-        });
-      });
-    });
+  function rerenderStageNav() {
+    var qn = document.querySelector('[data-ia="quick-nav"]');
+    if (qn) renderQuickNav(qn);
+    var sn = document.querySelector('[data-ia="stage-nav"]');
+    if (sn) renderStageNav(sn, navState.currentId, navState.selectedGroup);
+  }
+
+  function handleNavClick(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#nav-map-btn')) {
+      var panel = document.getElementById('tool-map-panel');
+      setToolMapOpen(!!(panel && panel.hidden));
+      return;
+    }
+    if (t.closest('#nav-map-close')) { setToolMapOpen(false); return; }
+    var stageBtn = t.closest('[data-stage]');
+    if (stageBtn) {
+      var gid = stageBtn.getAttribute('data-stage');
+      if (gid && getGroup(gid)) {
+        navState.selectedGroup = gid;
+        rerenderStageNav();
+      }
+      return;
+    }
+    if (t.closest('#tool-map-panel a')) { setToolMapOpen(false); return; }
+    if (!t.closest('#tool-map-panel')) setToolMapOpen(false);
+  }
+
+  function handleNavKeydown(e) {
+    if (e.key === 'Escape' || e.keyCode === 27) setToolMapOpen(false);
   }
 
   function init() {
     var currentId = document.body && document.body.getAttribute ? document.body.getAttribute('data-tool') : null;
+    var currentTool = currentId ? getTool(currentId) : null;
+    navState.currentId = currentId;
+    navState.selectedGroup = currentTool ? currentTool.group : GROUPS[0].id;
     var isHome = !!document.getElementById('panel-pension');
     var qn = document.querySelector('[data-ia="quick-nav"]');
-    if (qn) { renderQuickNav(qn, currentId); bindDropdownClose(); }
-    var chips = document.querySelector('[data-ia="mobile-chips"]');
-    if (chips) renderMobileChips(chips, currentId);
+    if (qn) renderQuickNav(qn);
+    var sn = document.querySelector('[data-ia="stage-nav"]');
+    if (sn) renderStageNav(sn, currentId, navState.selectedGroup);
     var bn = document.querySelector('[data-ia="bottom-nav"]');
     if (bn) renderBottomNav(bn, isHome ? null : currentId, isHome);
     var tg = document.querySelector('[data-ia="tool-groups"]');
@@ -320,8 +405,12 @@
     var rel = document.querySelector('[data-ia="related"]');
     if (rel && currentId) renderRelated(rel, currentId);
     var cnt = document.querySelector('[data-ia="tool-count"]');
-    if (cnt) cnt.textContent = TOOLS.length + '개 · ' + GROUPS.length + '개 그룹';
-    if (document.addEventListener) document.addEventListener('click', handleTabLink);
+    if (cnt) cnt.textContent = TOOLS.length + '개 · ' + GROUPS.length + '개 단계';
+    if (document.addEventListener) {
+      document.addEventListener('click', handleTabLink);
+      document.addEventListener('click', handleNavClick);
+      document.addEventListener('keydown', handleNavKeydown);
+    }
   }
 
   // 이 스크립트는 각 페이지 본문 맨 끝(</body> 직전)에서 불러오므로 DOM이 이미 준비되어 있다.

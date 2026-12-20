@@ -55,6 +55,18 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://workplace-calc.pages.dev/compound-interest</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://workplace-calc.pages.dev/loan-repayment</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://workplace-calc.pages.dev/privacy</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>

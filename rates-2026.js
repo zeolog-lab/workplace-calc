@@ -277,6 +277,46 @@
         otherIncomeThreshold: 20000000,
         monthlyCap: 9183480
       }
+    },
+
+    /* ---------- 투자 복리 (12번째 계산기, 2026년 기준) ----------
+     *  이자·배당소득세 14% + 지방소득세 1.4% = 15.4% (소득세법 제129조①1호·2호, 제85조의2)
+     *  ISA: 일반형 비과세 200만원(서민형 400만원), 초과분 9.9% 분리과세 — 조세특례제한법 제91조의18
+     *  연금계좌: 과세이연 → 연금 수령 시 연금소득세 5.5%(70세 미만, 지방세 포함) — 소득세법 제129조①5호의2
+     *  물가상승률 2.5%는 한국은행 물가안정목표(2%)를 참고한 예시값(사용자 입력) */
+    compound: {
+      taxRateGeneral: 0.154,
+      isa: {
+        exemptGeneral: 2000000,
+        exemptLow: 4000000,
+        excessRate: 0.099,
+        annualLimit: 20000000,
+        totalLimit: 100000000,
+        lockYears: 3
+      },
+      pensionAccount: {
+        taxRate: 0.055
+      },
+      defaultInflation: 0.025,
+      presets: [
+        { key: 'deposit', name: '예·적금형', rate: 0.035, desc: '원금 보장 · 낮은 변동성' },
+        { key: 'dividend', name: '배당·인컴형', rate: 0.055, desc: '배당·이자 중심' },
+        { key: 'balanced', name: '균형 성장형', rate: 0.075, desc: '주식·채권 혼합' },
+        { key: 'growth', name: '적극 성장형', rate: 0.10, desc: '주식 위주 · 변동성 큼' }
+      ],
+      withdrawalRate: 0.04,
+      maxYears: 60
+    },
+
+    /* ---------- 대출 이자·월 상환액 (13번째 계산기, 2026년 기준) ----------
+     *  원리금균등·원금균등·만기일시상환은 은행권 대출 상환 방식의 표준이다.
+     *  대출이자율은 시장 상황에 따라 달라 사용자 입력값을 쓰고, 여기에는 상환 구조 상수만 둔다. */
+    loan: {
+      methods: ['annuity', 'equalPrincipal', 'bullet'],
+      maxGraceYears: 3,
+      maxYears: 50,
+      incomeRatioWarn: 0.30,
+      summaryRows: 6
     }
   };
 
