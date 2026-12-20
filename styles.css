@@ -1156,13 +1156,13 @@ input[type="date"]:focus { border-color: var(--blue); outline: none; box-shadow:
   .kv dd { text-align: left; white-space: normal; }
   .subtabs { display: flex; }
   .subtab { flex: 1; }
-  .salary-viz { grid-template-columns: 118px minmax(0, 1fr); gap: 10px; padding: 14px 12px 12px; }
-  .donut-pct { font-size: 30px; }
-  .donut-caption { font-size: 13px; }
+  .salary-viz { grid-template-columns: 110px minmax(0, 1fr); gap: 10px; padding: 14px 12px 12px; }
+  .donut-pct { font-size: 32px; }
+  .donut-caption { font-size: 15px; }
   .donut-legend { gap: 8px; }
-  .donut-legend li { column-gap: 5px; font-size: .76rem; }
-  .donut-legend b { font-size: .78rem; }
-  .donut-legend em { font-size: .72rem; min-width: 36px; }
+  .donut-legend li { column-gap: 3px; font-size: .72rem; }
+  .donut-legend b { font-size: .74rem; }
+  .donut-legend em { font-size: .68rem; min-width: 34px; }
   .gauge { padding: 12px 12px 9px; }
   .viz-card { padding: 12px 12px 10px; }
   .guide-grid { gap: 12px; }
