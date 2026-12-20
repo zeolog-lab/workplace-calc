@@ -19,9 +19,9 @@
 | `app.js` | 계산 코어(순수 함수, `window.WorkplaceCalc`로 노출) + UI(탭 전환·즉시 계산·프리셋 칩·SVG 도넛 차트·비교 게이지·비율 바·바텀 내비게이션·렌더링) |
 | `assets/` | 3D 일러스트 이미지 4장 — `hero-finance.png`(840×472), `guide-pension.png`·`guide-salary.png`·`guide-severance.png`(640×400, 256색 최적화 PNG, 전체 약 620KB) |
 | `payroll-table-2026.js` | 2026년 근로소득 간이세액표 원문 데이터(646개 급여 구간 × 공제대상가족 1~11명 = 7,106개 값 + 10,000천원 초과 산식용 기준값) |
-| `privacy.html` | 개인정보처리방침 (로컬 계산·입력값 미수집, Google AdSense 광고 쿠키 안내, 문의처) |
+| `privacy.html` | 개인정보처리방침 (로컬 계산·입력값 미수집, Google AdSense 광고 쿠키 안내, 문의처) — Cloudflare Pages의 Clean URLs로 `/privacy` 주소로도 열림 |
 | `robots.txt` | 검색 로봇 크롤링 허용 및 sitemap.xml 위치 안내 |
-| `sitemap.xml` | 메인 페이지·privacy.html 사이트맵 |
+| `sitemap.xml` | 메인 페이지(`/`)·개인정보처리방침(`/privacy`) 사이트맵 |
 | `tests/test-calculations.py` | 계산 코어 검증 테스트 80여 항목 (quickjs로 app.js 실행) |
 | `tests/test-dom-smoke.py` | index.html의 id·기본값을 재현한 가짜 DOM으로 UI 렌더·이벤트·초기화·탭 전환 스모크 테스트 |
 | `tests/test-visual-charts.py` | 도넛 차트·게이지·연차/퇴직금 비율 바 데이터(순수 함수) 검증 테스트 |
@@ -42,7 +42,7 @@ python3 -m http.server 8000
 다른 주소로 배포한다면 아래 파일들의 주소를 그 주소로 바꾸세요.
 
 - `index.html`: `<link rel="canonical" href="https://workplace-calc.pages.dev/">`, `og:url`, `og:image`
-- `privacy.html`: `canonical`, `og:url`, `og:image`
+- `privacy.html`: `canonical`, `og:url` (`https://workplace-calc.pages.dev/privacy`), `og:image`
 - `robots.txt`: `Sitemap: https://workplace-calc.pages.dev/sitemap.xml`
 - `sitemap.xml`: `<loc>` 주소 2건
 
