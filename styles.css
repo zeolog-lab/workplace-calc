@@ -3186,3 +3186,9 @@ select, input[type="date"], input[type="month"] { border-radius: 12px; }
   body.easy-read .preset-row-label { font-size: .78rem; }
   body.easy-read .preset-chip { min-height: 40px; padding: 9px 12px; font-size: .88rem; }
 }
+
+/* 모바일 빠른 선택 칩: 4개가 한 줄에 들어가도록 좌우 패딩 미세 조정 (터치 높이 40px 유지) */
+@media (max-width: 640px) {
+  body.easy-read .preset-row { gap: 5px; }
+  body.easy-read .preset-chip { padding: 9px 10px; }
+}
