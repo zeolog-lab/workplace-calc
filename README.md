@@ -3,24 +3,26 @@
 빌드 도구 없이 바로 열리고 무료 정적 호스팅(GitHub Pages, Cloudflare Pages, Netlify, Vercel 등)에 그대로 올릴 수 있는
 순수 HTML/CSS/JavaScript 계산기 사이트입니다.
 
-- **1. 연금 세액공제 계산기** — 연금저축(600만원)·IRP/DC 합산(900만원) 한도, 공제율 16.5% / 13.2%, 한도까지 남은 금액 안내
+- **1. 연금 세액공제 계산기** — 연금저축(600만원)·IRP/DC 합산(900만원) 한도, 공제율 16.5% / 13.2%, 한도까지 남은 금액 안내, 900만원 한도 채움 비율 프로그레스 바
 - **2. 연봉 실수령액 계산기** — 2026년 4대보험 요율(국민연금 9.5% 등), 비과세 식대(월 20만원), 2026.2.27. 개정 근로소득 간이세액표(표 전체 내장), 자녀세액공제, 지방소득세
 - **3. 연차수당·퇴직금 계산기** — 통상임금 기반 연차 미사용수당, 평균임금·통상임금 비교 기반 퇴직금(세전), 퇴직소득세 안내
+- **편의 기능** — 연금 세액공제·연봉 실수령액 입력란의 **빠른 금액 프리셋 칩**(총급여 4,000만·5,500만·8,000만·1억, 연금저축 400만·600만, IRP 300만·600만·900만 등)으로 터치 한 번에 입력·재계산
+- **디자인** — Pretendard Variable 폰트(CDN, 실패 시 system-ui 폴백), 네이비/블루 핀테크 스타일 히어로·탭 아이콘(인라인 SVG)·결과 카드
 
 ## 파일 구성
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 사이트 본문, SEO·OpenGraph 메타, JSON-LD, 광고 슬롯 |
-| `styles.css` | 모바일·PC 반응형 스타일 (외부 폰트·CDN 없음) |
-| `app.js` | 계산 코어(순수 함수, `window.WorkplaceCalc`로 노출) + UI(탭 전환·즉시 계산·렌더링) |
+| `index.html` | 사이트 본문, SEO·OpenGraph 메타, JSON-LD, 광고 슬롯(연결 전 숨김) |
+| `styles.css` | 모바일·PC 반응형 스타일 (Pretendard CDN 폰트, 시스템 폰트 폴백) |
+| `app.js` | 계산 코어(순수 함수, `window.WorkplaceCalc`로 노출) + UI(탭 전환·즉시 계산·프리셋 칩·프로그레스 바·렌더링) |
 | `payroll-table-2026.js` | 2026년 근로소득 간이세액표 원문 데이터(646개 급여 구간 × 공제대상가족 1~11명 = 7,106개 값 + 10,000천원 초과 산식용 기준값) |
 | `tests/test-calculations.py` | 계산 코어 검증 테스트 80여 항목 (quickjs로 app.js 실행) |
 | `tests/test-dom-smoke.py` | index.html의 id·기본값을 재현한 가짜 DOM으로 UI 렌더·이벤트·초기화·탭 전환 스모크 테스트 |
 
 ## 로컬에서 보기
 
-`index.html`을 브라우저로 열면 바로 동작합니다. 로컬 서버로 확인하려면:
+`index.html`을 브라우저로 열면 바로 동작합니다. 폰트는 `cdn.jsdelivr.net`의 Pretendard Variable을 불러오며, 오프라인이거나 CDN이 막혀도 `system-ui` 계열 시스템 폰트로 자동 대체됩니다. 로컬 서버로 확인하려면:
 
 ```bash
 cd web-tools/workplace-calc
@@ -53,7 +55,8 @@ GitHub Pages 주소(`https://zeolog-lab.github.io/workplace-calc/`)로 `index.ht
 2. 계산기 아래 배너 — `<div class="ad-slot ad-bottom" data-ad-slot="bottom">`
 3. (주석 처리됨) 푸터 위 — `ad-footer`
 
-각 슬롯의 `<span>광고 영역</span>`을 지우고 AdSense 코드를 넣으면 됩니다. `aria-hidden="true"`는 광고 코드로 교체할 때 함께 지우세요.
+**애드센스 연결 전에는 숨김 상태입니다.** `.ad-slot`은 기본 `display: none`이고 슬롯 요소에 `hidden` 속성이 붙어 있어 방문자 화면에는 빈 점선 박스가 보이지 않습니다.
+AdSense 승인 후 슬롯을 켜려면: ① 해당 슬롯에서 `hidden` 속성을 지우고 ② class에 `is-active`를 추가한 뒤(`class="ad-slot ad-top is-active"`) ③ `<span>광고 영역</span>`을 지우고 AdSense 코드를 넣으세요. `aria-hidden="true"`는 광고 코드로 교체할 때 함께 지우세요.
 
 ## 테스트 실행
 

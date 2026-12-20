@@ -507,6 +507,22 @@
       }
     }
     $('pen-room-msg').innerHTML = msg;
+
+    // 900만원 한도 채움 비율 프로그레스 바
+    var capTotal = RATES_2026.pension.totalCap;
+    var fillRatio = capTotal > 0 ? Math.min(res.eligibleTotal / capTotal, 1) : 0;
+    var meterEl = $('pen-limit-meter');
+    if (meterEl) meterEl.classList.toggle('is-full', fillRatio >= 1);
+    var fillEl = $('pen-limit-fill');
+    if (fillEl) fillEl.style.width = (fillRatio * 100).toFixed(1) + '%';
+    var barEl = $('pen-limit-bar');
+    if (barEl) barEl.setAttribute('aria-valuenow', String(Math.round(res.eligibleTotal)));
+    var limitLabelEl = $('pen-limit-label');
+    if (limitLabelEl) limitLabelEl.textContent = manLabel(res.eligibleTotal) + ' / 900만원 · ' + pct(fillRatio, 1);
+
+    syncPresetChips('pen-income');
+    syncPresetChips('pen-savings');
+    syncPresetChips('pen-irp');
   }
 
   /* ---------- 4-2. 연봉 실수령액 렌더 ---------- */
@@ -597,6 +613,8 @@
       warnEl.hidden = true;
       warnEl.innerHTML = '';
     }
+
+    syncPresetChips('sal-amount');
   }
 
   /* ---------- 4-3. 연차수당 렌더 ---------- */
@@ -806,6 +824,44 @@
   bind('panel-salary', updateSalary);
   bind('subpanel-leave', updateLeave);
   bind('subpanel-severance', updateSeverance);
+
+  /* ---------- 4-6. 빠른 금액 프리셋 칩 ---------- */
+  function presetChipValue(chip) {
+    var targetId = chip.getAttribute('data-preset-target');
+    if (targetId === 'sal-amount' && $('sal-mode') && $('sal-mode').value === 'monthly') {
+      var mv = chip.getAttribute('data-value-monthly');
+      if (mv !== null) return mv;
+    }
+    return chip.getAttribute('data-preset-value');
+  }
+  function syncPresetChips(targetId) {
+    var el = $(targetId);
+    var chips = document.querySelectorAll('.preset-chip[data-preset-target="' + targetId + '"]');
+    Array.prototype.slice.call(chips).forEach(function (chip) {
+      var v = presetChipValue(chip);
+      var raw = (el && el.value !== null && el.value !== undefined) ? String(el.value).replace(/,/g, '').trim() : '';
+      var on = !!el && v !== null && raw !== '' && String(Number(raw)) === String(Number(v));
+      chip.classList.toggle('is-active', on);
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (targetId === 'sal-amount') {
+        var monthly = $('sal-mode') && $('sal-mode').value === 'monthly';
+        var label = chip.getAttribute(monthly ? 'data-label-monthly' : 'data-label-annual');
+        if (label) chip.textContent = label;
+      }
+    });
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.preset-chip')).forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var targetId = chip.getAttribute('data-preset-target');
+      var el = $(targetId);
+      if (!el) return;
+      var v = presetChipValue(chip);
+      if (v === null) return;
+      el.value = v;
+      if (targetId === 'sal-amount') updateSalary();
+      else updatePension();
+    });
+  });
 
   function updateAll() {
     updatePension();
