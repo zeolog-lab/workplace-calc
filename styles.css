@@ -141,24 +141,29 @@ input, select, button { font-size: 1rem; }
   color: #fff;
 }
 
-/* ---------- Ad slots (AdSense 연결 전에는 숨김) ---------- */
-.ad-slot {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  min-height: 90px;
-  margin: 18px 0 0;
-  border: 1px dashed var(--line-strong);
+/* ---------- 광고 슬롯 (ADS_ENABLED=true일 때만 표시 · 높이 예약으로 CLS 방지) ----------
+   ADS_ENABLED=false인 동안에는 display:none — 빈 박스·레이아웃 점유 없음. */
+.ad-slot { display: none; }
+html.ads-enabled .ad-slot.is-active {
+  display: block;
+  margin: 18px 0 4px;
+  min-height: 250px;
   border-radius: var(--radius-sm);
-  background:
-    repeating-linear-gradient(135deg, rgba(148, 163, 184, .07) 0 10px, transparent 10px 20px),
-    #fbfcfe;
-  color: var(--muted-light);
-  font-size: .78rem;
-  letter-spacing: .06em;
+  overflow: hidden;
 }
-.ad-slot.is-active { display: flex; }
-.ad-bottom { margin: 26px 0 0; min-height: 100px; }
+html.ads-enabled .ad-slot.is-active .ad-slot-label {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--muted-light);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-align: right;
+}
+html.ads-enabled .ad-slot.is-active .adsbygoogle { width: 100%; }
+@media (min-width: 768px) {
+  html.ads-enabled .ad-slot.is-active { min-height: 280px; }
+}
 
 /* ---------- Hero (핀테크 카드) ---------- */
 .hero {
@@ -1115,6 +1120,7 @@ input[type="date"]:focus { border-color: var(--blue); outline: none; box-shadow:
 .footer-sources a { color: #b9cdf3; text-decoration: underline; text-underline-offset: 2px; }
 .footer-sources a:hover { color: #fff; }
 .footer-copy { margin-top: 18px; color: #7d90b3; font-size: .78rem; }
+.footer-copy a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------- Responsive ---------- */
 @media (min-width: 861px) {

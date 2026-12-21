@@ -71,12 +71,6 @@
   <!-- 모바일(860px 이하) 상단 헤더 바로 아래 · 단계별 계산기 스트립 (항상 펼침) -->
   <nav class="mobile-stage-strip" data-ia="stage-strip" aria-label="단계별 계산기 바로가기"></nav>
 
-  <div class="container">
-    <div class="ad-slot ad-top" data-ad-slot="top" aria-hidden="true" hidden>
-      <span>광고 영역</span>
-    </div>
-  </div>
-
   <main id="main" class="container">
 
     <!-- 내 입력값 자동 이어쓰기 안내 (브라우저 localStorage 전용 · 서버 전송 없음) -->
@@ -587,14 +581,13 @@
         </details>
 
         <p class="disclaimer-inline">※ 본 결과는 참고용 추정치입니다. 실제 연금소득세·종합소득세·건강보험료는 국세청 확정 소득, 국민연금공단의 감액 정산, 국민건강보험공단의 부과 자료에 따라 달라질 수 있습니다. 국세청 홈택스·국민연금공단·국민건강보험공단 모의계산으로 확인하세요.</p>
+        <!-- 광고 슬롯(result): 계산기 결과 카드 하단 — ADS_ENABLED=true일 때만 ads.js가 표시 -->
+        <div class="ad-slot ad-result" data-ad-slot="result" aria-hidden="true" hidden></div>
       </div>
     </section>
 
     <section class="related" data-ia="related" aria-label="함께 보면 좋은 계산기"></section>
 
-    <div class="ad-slot ad-bottom" data-ad-slot="bottom" aria-hidden="true" hidden>
-      <span>광고 영역</span>
-    </div>
   </main>
 
   <footer class="site-footer">
@@ -638,7 +631,7 @@
         </ul>
       </div>
 
-      <p class="footer-copy">© 2026 제오의 머니맵. 무료 공개 도구.</p>
+      <p class="footer-copy">© 2026 제오의 머니맵. 무료 공개 도구. · <a href="rates#about">사이트 소개</a> · <a href="privacy#contact">문의</a></p>
     </div>
   </footer>
 
@@ -651,5 +644,6 @@
   <script src="tools-index.js"></script>
   <script src="profile-sync.js"></script>
   <script src="extra-app3.js"></script>
+  <script src="ads.js"></script>
 </body>
 </html>

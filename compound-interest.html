@@ -71,12 +71,6 @@
   <!-- 모바일(860px 이하) 상단 헤더 바로 아래 · 단계별 계산기 스트립 (항상 펼침) -->
   <nav class="mobile-stage-strip" data-ia="stage-strip" aria-label="단계별 계산기 바로가기"></nav>
 
-  <div class="container">
-    <div class="ad-slot ad-top" data-ad-slot="top" aria-hidden="true" hidden>
-      <span>광고 영역</span>
-    </div>
-  </div>
-
   <main id="main" class="container">
 
     <!-- 내 입력값 자동 이어쓰기 안내 (브라우저 localStorage 전용 · 서버 전송 없음) -->
@@ -347,14 +341,13 @@
         </details>
 
         <p class="disclaimer-inline">※ 본 결과는 참고용 추정치입니다. 실제 수익률·세금은 상품 구조, 보유 기간, 금융회사·국세청 과세 처리에 따라 달라질 수 있습니다. 투자에는 원금 손실 위험이 있으며, 중요한 투자 판단 전에는 상품 설명서와 공식 기관 자료를 확인하세요.</p>
+        <!-- 광고 슬롯(result): 계산기 결과 카드 하단 — ADS_ENABLED=true일 때만 ads.js가 표시 -->
+        <div class="ad-slot ad-result" data-ad-slot="result" aria-hidden="true" hidden></div>
       </div>
     </section>
 
     <section class="related" data-ia="related" aria-label="함께 보면 좋은 계산기"></section>
 
-    <div class="ad-slot ad-bottom" data-ad-slot="bottom" aria-hidden="true" hidden>
-      <span>광고 영역</span>
-    </div>
   </main>
 
   <footer class="site-footer">
@@ -391,7 +384,7 @@
         </ul>
       </div>
 
-      <p class="footer-copy">© 2026 제오의 머니맵. 무료 공개 도구.</p>
+      <p class="footer-copy">© 2026 제오의 머니맵. 무료 공개 도구. · <a href="rates#about">사이트 소개</a> · <a href="privacy#contact">문의</a></p>
     </div>
   </footer>
 
@@ -404,5 +397,6 @@
   <script src="tools-index.js"></script>
   <script src="profile-sync.js"></script>
   <script src="extra-app4.js"></script>
+  <script src="ads.js"></script>
 </body>
 </html>
