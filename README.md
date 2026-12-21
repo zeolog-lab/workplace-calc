@@ -120,7 +120,7 @@
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 메인 페이지(기본 3종 탭 + 15종 디렉터리), SEO·OpenGraph 메타, JSON-LD, 광고 슬롯(연결 전 숨김) |
+| `index.html` | 메인 페이지(기본 3종 탭 + 15종 디렉터리), SEO·OpenGraph 메타, JSON-LD, 광고 슬롯(승인 전 숨김) |
 | `styles.css` | 모바일·PC 반응형 스타일, 추가 4종 테마·컴포넌트, `easy-read` 가독성 보강, **2026-12-20 프라이빗 뱅킹 리디자인**(딥 네이비·골드 토큰, 좌측 사이드바, 모바일 5탭·서랍·시트), **2026-12-21 허브 스타일**(로드맵 타임라인·Q&A·공식기관·용어사전·비교표·다크모드) |
 | `rates-2026.js` | **2026년 공통 기준값**(`window.WORKPLACE_RATES_2026`) — 4대보험·최저임금·식대·연금계좌·간이세액표 자녀 월액·연차/퇴직·실업급여·배당·연말정산·주휴/연장·육아휴직·중도퇴사 상수. 모든 계산기가 이 객체를 공유 |
 | `app.js` | 기본 3종 코어(`window.WorkplaceCalc`) + UI (탭 전환·즉시 계산·프리셋·SVG 차트·하단 탭바) |
@@ -141,10 +141,12 @@
 | `robots.txt` | 검색 로봇 크롤링 허용 및 sitemap.xml 위치 안내 |
 | `profile-sync.js` | **내 입력값 자동 이어쓰기** — 공통값(연봉·월급·가족·자녀·연금저축·IRP)과 각 계산기 입력값을 브라우저 `localStorage`(`zeo_moneymap_profile_v1`)에만 저장·복원, 계산기 상단 안내 바·`저장값 초기화` 버튼 |
 | `summary.html` · `summary.js` | **내 머니맵 통합 요약 (`/summary`)** — 4단계 카드(직장·퇴직·투자·노후), `이 숫자 고치러 가기 →`, `요약 텍스트 복사`, `저장값 초기화`, 2027 전환 안내 |
+| `ads.js` · `ads.txt` | **Google AdSense 준비(2026-12-21)** — 전역 상수 `ADS_ENABLED=false`·`ADSENSE_CLIENT='ca-pub-3348563419974336'`·`AD_UNITS` 하나로 제어. 승인 전에는 로더 스크립트·광고 태그·높이 예약을 전혀 만들지 않고, 승인 후 `ADS_ENABLED=true`와 광고 단위 ID 교체만으로 켜짐. 사이트 루트 `ads.txt`는 표준 1줄(`google.com, pub-3348563419974336, DIRECT, f08c47fec0942fa0`) |
 | `sitemap.xml` | 메인(`/`)·내 머니맵 통합 요약(`/summary`)·실전 가이드(`/guide`)·2026 기준표(`/rates`)·계산기 페이지 12종·개인정보처리방침(`/privacy`) 사이트맵 (**17개 URL**) |
 | `tests/test-calculations.py` | 계산 코어 검증 (rates-2026 공통 기준 일치·4대메뉴 15종+가이드 3종 IA·연계 흐름·연금 설계·해외주식 양도세·ISA 코어, `/guide`·`/rates` HTML 수치 일치, `profile-sync` 공통값 변환·`/summary` 통합 계산, 2027 시행 기준 섹션·3개년 비교표·전 페이지 2027 연계·QA 수정, sitemap 17 URL 포함 · 571 checks) |
 | `tests/test-dom-smoke.py` | HTML의 id·기본값·checked·data-numfmt를 재현한 가짜 DOM + 커서·`localStorage` 스텁으로 15종 페이지·`guide.html`·`rates.html`·`summary.html` 렌더·이벤트·초기화·프리셋 칩·프리미엄 네비게이션·연계 이어쓰기·소수점 입력/콤마 Backspace·연말정산 비우기·육아휴직 180일·모드 환산·IA 스모크 테스트 (580 checks) |
 | `tests/test-visual-charts.py` | 도넛·게이지·비율 바·SVG 비교 차트(14·15번째 포함) 시각화 데이터(순수 함수) 검증 |
+| `tests/test-ads.py` | 애드센스 준비 검증 (ads.txt 형식, `ADS_ENABLED=false` 시 생성·요청 0, 상수 교체 시 로더·`ins`·높이 예약 동작, 슬롯 배치(결과 카드 하단 1개·guide/rates 본문 중간 1개·페이지당 최대 2개·앵커/전면 없음), 개인정보처리방침·소개·문의·저작권·색인·모바일 viewport 요건 · 52 checks) |
 
 ### 스크립트 로드 순서 (모든 페이지 공통)
 ```html
@@ -153,6 +155,7 @@
 <script src="tools-index.js"></script>         <!-- 3. 메뉴·관련 링크 -->
 <script src="profile-sync.js"></script>        <!-- 3.5 내 입력값 자동 이어쓰기 (계산기 페이지·/summary) -->
 <script src="app.js"></script>                 <!-- 또는 extra-app.js / extra-app2.js -->
+<script src="ads.js"></script>                 <!-- 광고 슬롯 있는 15개 페이지(홈·계산기 12·guide·rates) 맨 끝. summary·privacy는 미로드 -->
 ```
 `rates-2026.js` 없이 계산 스크립트를 부르면 "rates-2026.js를 먼저 불러와 주세요" 오류로 바로 알립니다.
 
@@ -171,16 +174,21 @@ python3 -m http.server 8000
 **Cloudflare Pages 주소(`https://workplace-calc.pages.dev/`)** 로 모든 페이지의 `canonical`·`og:url`·`og:image`와 `robots.txt`·`sitemap.xml`·`privacy.html`의 주소가 설정되어 있습니다.
 
 ### Cloudflare Pages (현재 운영)
-1. Cloudflare 대시보드 → **Compute → Workers & Pages → workplace-calc → Create deployment → Production** 에서 사이트 파일만 담은 zip(`uploads/workplace-calc-tools8.zip`: HTML(`summary.html`·`guide.html`·`rates.html` 포함)·CSS·JS(`profile-sync.js`·`summary.js` 포함)·`assets/`·`robots.txt`·`sitemap.xml`, README·tests 제외)을 업로드합니다.
+1. Cloudflare 대시보드 → **Compute → Workers & Pages → workplace-calc → Create deployment → Production** 에서 사이트 파일만 담은 zip(`uploads/workplace-calc-tools9.zip`: HTML(`summary.html`·`guide.html`·`rates.html` 포함)·CSS·JS(`ads.js`·`profile-sync.js`·`summary.js` 포함)·`assets/`·`robots.txt`·`ads.txt`·`sitemap.xml`, README·tests 제외)을 업로드합니다.
 2. 프로젝트 이름 `workplace-calc` → `https://workplace-calc.pages.dev/` 주소에 반영됩니다.
 3. 저장소 동기화 사본은 `deploys/workplace-calc/` (GitHub `zeolog-lab/workplace-calc` `main`·`gh-pages` 브랜치).
 
 ### GitHub Pages
 저장소 **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main / (root)** 로 저장합니다.
 
-### 애드센스 광고 슬롯
-모든 페이지에 헤더 아래 상단 배너(`<div class="ad-slot ad-top" data-ad-slot="top" hidden>`)와 계산기 아래 배너(`<div class="ad-slot ad-bottom" data-ad-slot="bottom" hidden>`)가 있습니다.
-**애드센스 연결 전에는 숨김 상태입니다.** 승인 후에는 `hidden` 속성을 지우고 class에 `is-active`를 추가한 뒤 `<span>광고 영역</span>`을 AdSense 코드로 바꿉니다.
+### 애드센스 광고 슬롯 · ads.txt (2026-12-21 준비, 승인 대기)
+- **게시자 ID**: `ca-pub-3348563419974336` (`pub-3348563419974336`). 사이트 루트 `ads.txt`에 표준 1줄 `google.com, pub-3348563419974336, DIRECT, f08c47fec0942fa0`.
+- **제어 상수는 `ads.js` 한 파일에 모여 있습니다.** `window.ADS_ENABLED = false`, `window.ADSENSE_CLIENT = 'ca-pub-3348563419974336'`, `window.AD_UNITS = { result: '', article: '' }`.
+- **승인 전(현재)**: `ADS_ENABLED=false`이므로 애드센스 로더(`adsbygoogle.js`)를 요청하지 않고, 광고 영역을 만들거나 보여 주지 않으며, 높이도 예약하지 않습니다(빈 박스·CLS 없음). 모든 슬롯은 `hidden` + CSS `.ad-slot { display: none; }`.
+- **승인 후 켜는 방법(2단계)**: ① `ads.js`의 `ADS_ENABLED`를 `true`로 바꾸고 ② AdSense에서 만든 광고 단위 ID(숫자)를 `AD_UNITS.result`·`AD_UNITS.article`에 넣습니다. 단위 ID가 비어 있는 슬롯은 표시되지 않습니다.
+- **배치**: (a) 계산기 결과 카드 하단 1개 — 계산기 12종의 `.result-card` 맨 끝, 홈(`index.html`)은 보이는 탭의 `.result-card`로 옮겨 붙임 · (b) `/guide`·`/rates` 본문 중간(스크롤 약 45~55% 지점) 1개. 앵커·전면 광고 없음, 페이지당 최대 2개(현재 모든 페이지 1개).
+- **높이 예약(CLS 방지)**: `html.ads-enabled .ad-slot.is-active`에만 적용(모바일 250px·데스크톱 280px `min-height`, 광고 형식 `auto`·`data-full-width-responsive=true`).
+- `summary.html`·`privacy.html`에는 광고 슬롯이 없습니다.
 
 ## 테스트 실행
 
@@ -189,7 +197,8 @@ python3 -m pip install quickjs
 python3 web-tools/workplace-calc/tests/test-calculations.py
 python3 web-tools/workplace-calc/tests/test-dom-smoke.py
 python3 web-tools/workplace-calc/tests/test-visual-charts.py
-# 2026-12-21 기준 전체 1,281 checks PASS / 0 FAIL
+python3 web-tools/workplace-calc/tests/test-ads.py
+# 2026-12-21 기준 기존 3파일 1,281 checks + 애드센스 준비 52 checks = 1,333 PASS / 0 FAIL
 ```
 
 ## 2026년 적용 기준 · 출처 (최종 확인 2026-12-20)

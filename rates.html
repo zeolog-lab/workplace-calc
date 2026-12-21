@@ -68,12 +68,6 @@
   <!-- 모바일(860px 이하) 상단 헤더 바로 아래 · 단계별 계산기 스트립 (항상 펼침) -->
   <nav class="mobile-stage-strip" data-ia="stage-strip" aria-label="단계별 계산기 바로가기"></nav>
 
-  <div class="container">
-    <div class="ad-slot ad-top" data-ad-slot="top" aria-hidden="true" hidden>
-      <span>광고 영역</span>
-    </div>
-  </div>
-
   <main id="main" class="container">
 
     <section class="page-head page-head--rates">
@@ -517,6 +511,9 @@
         <p class="y27-foot">※ ‘국회 통과 · 공포 전’ 항목은 2026.12.2. 국회 본회의 의결 후 12.11. 정부 이송까지 마친 상태입니다. 공포·시행령으로 세부가 달라질 수 있어 중요한 결정 전에는 법령 원문과 국세청·공단 안내를 확인하세요.</p>
       </div>
 
+      <!-- 광고 슬롯(article): 본문 중간(스크롤 약 45~55% 지점) — ADS_ENABLED=true일 때만 ads.js가 표시 -->
+      <div class="ad-slot ad-article" data-ad-slot="article" aria-hidden="true" hidden></div>
+
       <div class="hub-sec-head y27-subhead">
         <span class="hub-sec-no">+</span>
         <div>
@@ -723,7 +720,7 @@
             <li><strong>하나의 공통 기준</strong> — 15종 계산기가 사이트 공통 공식 기준 하나(2026년 요율·한도·상수)를 함께 사용해 계산기마다 숫자가 어긋나지 않습니다.</li>
             <li><strong>1차 출처 표기</strong> — 각 계산기와 이 기준표에 법령 조문·기관 고시·공식 페이지를 함께 적습니다.</li>
             <li><strong>기준일과 갱신</strong> — 2026년 12월 21일 기준으로 최종 확인했으며, 법령·요율 개정이 확인되면 기준 파일과 기준표를 먼저 갱신합니다.</li>
-            <li><strong>운영 비용</strong> — 사이트는 향후 Google AdSense 등 광고 수익으로 운영 비용을 충당할 수 있으며, 광고가 연결되기 전에는 광고 영역이 표시되지 않습니다.</li>
+            <li><strong>운영 비용</strong> — 사이트는 Google AdSense 등 광고 수익으로 운영 비용을 충당할 수 있으며, 광고는 계산 결과와 무관하게 표시되고 광고가 꺼져 있는 동안에는 광고 영역이 표시되지 않습니다.</li>
           </ul>
         </article>
         <article class="card hub-card">
@@ -813,9 +810,6 @@
 
     <p class="disclaimer-inline">※ 이 기준표는 2026년 12월 21일 기준 공개된 법령·고시·공식 기관 안내를 정리한 참고 자료입니다. 실제 적용은 관할 기관의 최신 안내와 개별 사정에 따라 달라질 수 있습니다.</p>
 
-    <div class="ad-slot ad-bottom" data-ad-slot="bottom" aria-hidden="true" hidden>
-      <span>광고 영역</span>
-    </div>
   </main>
 
   <footer class="site-footer">
@@ -856,7 +850,7 @@
         </ul>
       </div>
 
-      <p class="footer-copy">© 2026 제오의 머니맵. 무료 공개 도구.</p>
+      <p class="footer-copy">© 2026 제오의 머니맵. 무료 공개 도구. · <a href="rates#about">사이트 소개</a> · <a href="privacy#contact">문의</a></p>
     </div>
   </footer>
 
@@ -867,5 +861,6 @@
 
   <script src="rates-2026.js"></script>
   <script src="tools-index.js"></script>
+  <script src="ads.js"></script>
 </body>
 </html>
